@@ -11,8 +11,10 @@
         http://www.springframework.org/schema/tx/spring-tx-3.2.xsd
         http://www.springframework.org/schema/aop
         http://www.springframework.org/schema/aop/spring-aop-3.2.xsd">
+    <!-- 自动注释配置 -->
     <context:annotation-config />
 
+    <!-- 自动扫描com.yr.net.ad下的注释的@component、@serivce -->
     <context:component-scan base-package="com.yr.net.ad">
         <context:exclude-filter type="annotation"
                                 expression="org.springframework.stereotype.Controller" />
