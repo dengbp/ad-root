@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yr.net.ad.dao.deviceInfoMapper" >
+  <resultMap id="BaseResultMap" type="com.yr.net.ad.model.deviceInfo" >
+    <id column="id" property="id" jdbcType="BIGINT" />
+    <result column="binding_status" property="bindingStatus" jdbcType="TINYINT" />
+    <result column="online_status" property="onlineStatus" jdbcType="TINYINT" />
+    <result column="binding_time" property="bindingTime" jdbcType="VARCHAR" />
+    <result column="shop_name" property="shopName" jdbcType="VARCHAR" />
+    <result column="shop_address" property="shopAddress" jdbcType="VARCHAR" />
+    <result column="device_version" property="deviceVersion" jdbcType="VARCHAR" />
+    <result column="equipment_desc" property="equipmentDesc" jdbcType="VARCHAR" />
+    <result column="actived" property="actived" jdbcType="TINYINT" />
+    <result column="last_online_time" property="lastOnlineTime" jdbcType="VARCHAR" />
+    <result column="create_time" property="createTime" jdbcType="VARCHAR" />
+    <result column="update_time" property="updateTime" jdbcType="VARCHAR" />
+    <result column="create_by_id" property="createById" jdbcType="BIGINT" />
+    <result column="create_by_name" property="createByName" jdbcType="VARCHAR" />
+    <result column="status" property="status" jdbcType="TINYINT" />
+    <result column="enabled" property="enabled" jdbcType="TINYINT" />
+    <result column="QRcode_name" property="qrcodeName" jdbcType="VARCHAR" />
+    <result column="mac_add" property="macAdd" jdbcType="VARCHAR" />
+    <result column="version" property="version" jdbcType="VARCHAR" />
+    <result column="remark" property="remark" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    id, binding_status, online_status, binding_time, shop_name, shop_address, device_version, 
+    equipment_desc, actived, last_online_time, create_time, update_time, create_by_id, 
+    create_by_name, status, enabled, QRcode_name, mac_add, version, remark
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.deviceInfoCriteria" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from device_info
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from device_info
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long" >
+    delete from device_info
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.yr.net.ad.model.deviceInfoCriteria" >
+    delete from device_info
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.yr.net.ad.model.deviceInfo" >
+    insert into device_info (id, binding_status, online_status, 
+      binding_time, shop_name, shop_address, 
+      device_version, equipment_desc, actived, 
+      last_online_time, create_time, update_time, 
+      create_by_id, create_by_name, status, 
+      enabled, QRcode_name, mac_add, 
+      version, remark)
+    values (#{id,jdbcType=BIGINT}, #{bindingStatus,jdbcType=TINYINT}, #{onlineStatus,jdbcType=TINYINT}, 
+      #{bindingTime,jdbcType=VARCHAR}, #{shopName,jdbcType=VARCHAR}, #{shopAddress,jdbcType=VARCHAR}, 
+      #{deviceVersion,jdbcType=VARCHAR}, #{equipmentDesc,jdbcType=VARCHAR}, #{actived,jdbcType=TINYINT}, 
+      #{lastOnlineTime,jdbcType=VARCHAR}, #{createTime,jdbcType=VARCHAR}, #{updateTime,jdbcType=VARCHAR}, 
+      #{createById,jdbcType=BIGINT}, #{createByName,jdbcType=VARCHAR}, #{status,jdbcType=TINYINT}, 
+      #{enabled,jdbcType=TINYINT}, #{qrcodeName,jdbcType=VARCHAR}, #{macAdd,jdbcType=VARCHAR}, 
+      #{version,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.yr.net.ad.model.deviceInfo" >
+    insert into device_info
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        id,
+      </if>
+      <if test="bindingStatus != null" >
+        binding_status,
+      </if>
+      <if test="onlineStatus != null" >
+        online_status,
+      </if>
+      <if test="bindingTime != null" >
+        binding_time,
+      </if>
+      <if test="shopName != null" >
+        shop_name,
+      </if>
+      <if test="shopAddress != null" >
+        shop_address,
+      </if>
+      <if test="deviceVersion != null" >
+        device_version,
+      </if>
+      <if test="equipmentDesc != null" >
+        equipment_desc,
+      </if>
+      <if test="actived != null" >
+        actived,
+      </if>
+      <if test="lastOnlineTime != null" >
+        last_online_time,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="updateTime != null" >
+        update_time,
+      </if>
+      <if test="createById != null" >
+        create_by_id,
+      </if>
+      <if test="createByName != null" >
+        create_by_name,
+      </if>
+      <if test="status != null" >
+        status,
+      </if>
+      <if test="enabled != null" >
+        enabled,
+      </if>
+      <if test="qrcodeName != null" >
+        QRcode_name,
+      </if>
+      <if test="macAdd != null" >
+        mac_add,
+      </if>
+      <if test="version != null" >
+        version,
+      </if>
+      <if test="remark != null" >
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="bindingStatus != null" >
+        #{bindingStatus,jdbcType=TINYINT},
+      </if>
+      <if test="onlineStatus != null" >
+        #{onlineStatus,jdbcType=TINYINT},
+      </if>
+      <if test="bindingTime != null" >
+        #{bindingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="shopName != null" >
+        #{shopName,jdbcType=VARCHAR},
+      </if>
+      <if test="shopAddress != null" >
+        #{shopAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceVersion != null" >
+        #{deviceVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentDesc != null" >
+        #{equipmentDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="actived != null" >
+        #{actived,jdbcType=TINYINT},
+      </if>
+      <if test="lastOnlineTime != null" >
+        #{lastOnlineTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null" >
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createById != null" >
+        #{createById,jdbcType=BIGINT},
+      </if>
+      <if test="createByName != null" >
+        #{createByName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="enabled != null" >
+        #{enabled,jdbcType=TINYINT},
+      </if>
+      <if test="qrcodeName != null" >
+        #{qrcodeName,jdbcType=VARCHAR},
+      </if>
+      <if test="macAdd != null" >
+        #{macAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="version != null" >
+        #{version,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.yr.net.ad.model.deviceInfoCriteria" resultType="java.lang.Integer" >
+    select count(*) from device_info
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update device_info
+    <set >
+      <if test="record.id != null" >
+        id = #{record.id,jdbcType=BIGINT},
+      </if>
+      <if test="record.bindingStatus != null" >
+        binding_status = #{record.bindingStatus,jdbcType=TINYINT},
+      </if>
+      <if test="record.onlineStatus != null" >
+        online_status = #{record.onlineStatus,jdbcType=TINYINT},
+      </if>
+      <if test="record.bindingTime != null" >
+        binding_time = #{record.bindingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.shopName != null" >
+        shop_name = #{record.shopName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.shopAddress != null" >
+        shop_address = #{record.shopAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="record.deviceVersion != null" >
+        device_version = #{record.deviceVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="record.equipmentDesc != null" >
+        equipment_desc = #{record.equipmentDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="record.actived != null" >
+        actived = #{record.actived,jdbcType=TINYINT},
+      </if>
+      <if test="record.lastOnlineTime != null" >
+        last_online_time = #{record.lastOnlineTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createTime != null" >
+        create_time = #{record.createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.updateTime != null" >
+        update_time = #{record.updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createById != null" >
+        create_by_id = #{record.createById,jdbcType=BIGINT},
+      </if>
+      <if test="record.createByName != null" >
+        create_by_name = #{record.createByName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.status != null" >
+        status = #{record.status,jdbcType=TINYINT},
+      </if>
+      <if test="record.enabled != null" >
+        enabled = #{record.enabled,jdbcType=TINYINT},
+      </if>
+      <if test="record.qrcodeName != null" >
+        QRcode_name = #{record.qrcodeName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.macAdd != null" >
+        mac_add = #{record.macAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="record.version != null" >
+        version = #{record.version,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark != null" >
+        remark = #{record.remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update device_info
+    set id = #{record.id,jdbcType=BIGINT},
+      binding_status = #{record.bindingStatus,jdbcType=TINYINT},
+      online_status = #{record.onlineStatus,jdbcType=TINYINT},
+      binding_time = #{record.bindingTime,jdbcType=VARCHAR},
+      shop_name = #{record.shopName,jdbcType=VARCHAR},
+      shop_address = #{record.shopAddress,jdbcType=VARCHAR},
+      device_version = #{record.deviceVersion,jdbcType=VARCHAR},
+      equipment_desc = #{record.equipmentDesc,jdbcType=VARCHAR},
+      actived = #{record.actived,jdbcType=TINYINT},
+      last_online_time = #{record.lastOnlineTime,jdbcType=VARCHAR},
+      create_time = #{record.createTime,jdbcType=VARCHAR},
+      update_time = #{record.updateTime,jdbcType=VARCHAR},
+      create_by_id = #{record.createById,jdbcType=BIGINT},
+      create_by_name = #{record.createByName,jdbcType=VARCHAR},
+      status = #{record.status,jdbcType=TINYINT},
+      enabled = #{record.enabled,jdbcType=TINYINT},
+      QRcode_name = #{record.qrcodeName,jdbcType=VARCHAR},
+      mac_add = #{record.macAdd,jdbcType=VARCHAR},
+      version = #{record.version,jdbcType=VARCHAR},
+      remark = #{record.remark,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.yr.net.ad.model.deviceInfo" >
+    update device_info
+    <set >
+      <if test="bindingStatus != null" >
+        binding_status = #{bindingStatus,jdbcType=TINYINT},
+      </if>
+      <if test="onlineStatus != null" >
+        online_status = #{onlineStatus,jdbcType=TINYINT},
+      </if>
+      <if test="bindingTime != null" >
+        binding_time = #{bindingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="shopName != null" >
+        shop_name = #{shopName,jdbcType=VARCHAR},
+      </if>
+      <if test="shopAddress != null" >
+        shop_address = #{shopAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceVersion != null" >
+        device_version = #{deviceVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="equipmentDesc != null" >
+        equipment_desc = #{equipmentDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="actived != null" >
+        actived = #{actived,jdbcType=TINYINT},
+      </if>
+      <if test="lastOnlineTime != null" >
+        last_online_time = #{lastOnlineTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        create_time = #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null" >
+        update_time = #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createById != null" >
+        create_by_id = #{createById,jdbcType=BIGINT},
+      </if>
+      <if test="createByName != null" >
+        create_by_name = #{createByName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        status = #{status,jdbcType=TINYINT},
+      </if>
+      <if test="enabled != null" >
+        enabled = #{enabled,jdbcType=TINYINT},
+      </if>
+      <if test="qrcodeName != null" >
+        QRcode_name = #{qrcodeName,jdbcType=VARCHAR},
+      </if>
+      <if test="macAdd != null" >
+        mac_add = #{macAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="version != null" >
+        version = #{version,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.yr.net.ad.model.deviceInfo" >
+    update device_info
+    set binding_status = #{bindingStatus,jdbcType=TINYINT},
+      online_status = #{onlineStatus,jdbcType=TINYINT},
+      binding_time = #{bindingTime,jdbcType=VARCHAR},
+      shop_name = #{shopName,jdbcType=VARCHAR},
+      shop_address = #{shopAddress,jdbcType=VARCHAR},
+      device_version = #{deviceVersion,jdbcType=VARCHAR},
+      equipment_desc = #{equipmentDesc,jdbcType=VARCHAR},
+      actived = #{actived,jdbcType=TINYINT},
+      last_online_time = #{lastOnlineTime,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=VARCHAR},
+      update_time = #{updateTime,jdbcType=VARCHAR},
+      create_by_id = #{createById,jdbcType=BIGINT},
+      create_by_name = #{createByName,jdbcType=VARCHAR},
+      status = #{status,jdbcType=TINYINT},
+      enabled = #{enabled,jdbcType=TINYINT},
+      QRcode_name = #{qrcodeName,jdbcType=VARCHAR},
+      mac_add = #{macAdd,jdbcType=VARCHAR},
+      version = #{version,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.deviceInfoCriteria" id="selectByExampleWithRowbounds" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from device_info
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+</mapper>
