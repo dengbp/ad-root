@@ -43,6 +43,18 @@ public class deviceInfo implements Serializable {
 
     private String remark;
 
+    private String wifiNameUse;
+
+    private String wifiNameUsePassword;
+
+    private String wifiNameCanuseeOne;
+
+    private String wifiNameCanuseePasswordOne;
+
+    private String wifiNameCanuseeTwo;
+
+    private String wifiNameCanuseePasswordTwo;
+
     private static final long serialVersionUID = 1L;
 
     public Long getId() {
@@ -205,6 +217,54 @@ public class deviceInfo implements Serializable {
         this.remark = remark == null ? null : remark.trim();
     }
 
+    public String getWifiNameUse() {
+        return wifiNameUse;
+    }
+
+    public void setWifiNameUse(String wifiNameUse) {
+        this.wifiNameUse = wifiNameUse == null ? null : wifiNameUse.trim();
+    }
+
+    public String getWifiNameUsePassword() {
+        return wifiNameUsePassword;
+    }
+
+    public void setWifiNameUsePassword(String wifiNameUsePassword) {
+        this.wifiNameUsePassword = wifiNameUsePassword == null ? null : wifiNameUsePassword.trim();
+    }
+
+    public String getWifiNameCanuseeOne() {
+        return wifiNameCanuseeOne;
+    }
+
+    public void setWifiNameCanuseeOne(String wifiNameCanuseeOne) {
+        this.wifiNameCanuseeOne = wifiNameCanuseeOne == null ? null : wifiNameCanuseeOne.trim();
+    }
+
+    public String getWifiNameCanuseePasswordOne() {
+        return wifiNameCanuseePasswordOne;
+    }
+
+    public void setWifiNameCanuseePasswordOne(String wifiNameCanuseePasswordOne) {
+        this.wifiNameCanuseePasswordOne = wifiNameCanuseePasswordOne == null ? null : wifiNameCanuseePasswordOne.trim();
+    }
+
+    public String getWifiNameCanuseeTwo() {
+        return wifiNameCanuseeTwo;
+    }
+
+    public void setWifiNameCanuseeTwo(String wifiNameCanuseeTwo) {
+        this.wifiNameCanuseeTwo = wifiNameCanuseeTwo == null ? null : wifiNameCanuseeTwo.trim();
+    }
+
+    public String getWifiNameCanuseePasswordTwo() {
+        return wifiNameCanuseePasswordTwo;
+    }
+
+    public void setWifiNameCanuseePasswordTwo(String wifiNameCanuseePasswordTwo) {
+        this.wifiNameCanuseePasswordTwo = wifiNameCanuseePasswordTwo == null ? null : wifiNameCanuseePasswordTwo.trim();
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -231,6 +291,12 @@ public class deviceInfo implements Serializable {
         sb.append(", macAdd=").append(macAdd);
         sb.append(", version=").append(version);
         sb.append(", remark=").append(remark);
+        sb.append(", wifiNameUse=").append(wifiNameUse);
+        sb.append(", wifiNameUsePassword=").append(wifiNameUsePassword);
+        sb.append(", wifiNameCanuseeOne=").append(wifiNameCanuseeOne);
+        sb.append(", wifiNameCanuseePasswordOne=").append(wifiNameCanuseePasswordOne);
+        sb.append(", wifiNameCanuseeTwo=").append(wifiNameCanuseeTwo);
+        sb.append(", wifiNameCanuseePasswordTwo=").append(wifiNameCanuseePasswordTwo);
         sb.append("]");
         return sb.toString();
     }

@@ -1434,6 +1434,426 @@ public class deviceInfoCriteria {
             return (Criteria) this;
         }
 
+        public Criteria andWifiNameUseIsNull() {
+            addCriterion("wifi_name_use is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseIsNotNull() {
+            addCriterion("wifi_name_use is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseEqualTo(String value) {
+            addCriterion("wifi_name_use =", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseNotEqualTo(String value) {
+            addCriterion("wifi_name_use <>", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseGreaterThan(String value) {
+            addCriterion("wifi_name_use >", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseGreaterThanOrEqualTo(String value) {
+            addCriterion("wifi_name_use >=", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseLessThan(String value) {
+            addCriterion("wifi_name_use <", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseLessThanOrEqualTo(String value) {
+            addCriterion("wifi_name_use <=", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseLike(String value) {
+            addCriterion("wifi_name_use like", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseNotLike(String value) {
+            addCriterion("wifi_name_use not like", value, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseIn(List<String> values) {
+            addCriterion("wifi_name_use in", values, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseNotIn(List<String> values) {
+            addCriterion("wifi_name_use not in", values, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseBetween(String value1, String value2) {
+            addCriterion("wifi_name_use between", value1, value2, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseNotBetween(String value1, String value2) {
+            addCriterion("wifi_name_use not between", value1, value2, "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordIsNull() {
+            addCriterion("wifi_name_use_password is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordIsNotNull() {
+            addCriterion("wifi_name_use_password is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordEqualTo(String value) {
+            addCriterion("wifi_name_use_password =", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordNotEqualTo(String value) {
+            addCriterion("wifi_name_use_password <>", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordGreaterThan(String value) {
+            addCriterion("wifi_name_use_password >", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordGreaterThanOrEqualTo(String value) {
+            addCriterion("wifi_name_use_password >=", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordLessThan(String value) {
+            addCriterion("wifi_name_use_password <", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordLessThanOrEqualTo(String value) {
+            addCriterion("wifi_name_use_password <=", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordLike(String value) {
+            addCriterion("wifi_name_use_password like", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordNotLike(String value) {
+            addCriterion("wifi_name_use_password not like", value, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordIn(List<String> values) {
+            addCriterion("wifi_name_use_password in", values, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordNotIn(List<String> values) {
+            addCriterion("wifi_name_use_password not in", values, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordBetween(String value1, String value2) {
+            addCriterion("wifi_name_use_password between", value1, value2, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordNotBetween(String value1, String value2) {
+            addCriterion("wifi_name_use_password not between", value1, value2, "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneIsNull() {
+            addCriterion("wifi_name_canusee_one is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneIsNotNull() {
+            addCriterion("wifi_name_canusee_one is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneEqualTo(String value) {
+            addCriterion("wifi_name_canusee_one =", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneNotEqualTo(String value) {
+            addCriterion("wifi_name_canusee_one <>", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneGreaterThan(String value) {
+            addCriterion("wifi_name_canusee_one >", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneGreaterThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_one >=", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneLessThan(String value) {
+            addCriterion("wifi_name_canusee_one <", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneLessThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_one <=", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneLike(String value) {
+            addCriterion("wifi_name_canusee_one like", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneNotLike(String value) {
+            addCriterion("wifi_name_canusee_one not like", value, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneIn(List<String> values) {
+            addCriterion("wifi_name_canusee_one in", values, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneNotIn(List<String> values) {
+            addCriterion("wifi_name_canusee_one not in", values, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_one between", value1, value2, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneNotBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_one not between", value1, value2, "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneIsNull() {
+            addCriterion("wifi_name_canusee_password_one is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneIsNotNull() {
+            addCriterion("wifi_name_canusee_password_one is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_one =", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneNotEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_one <>", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneGreaterThan(String value) {
+            addCriterion("wifi_name_canusee_password_one >", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneGreaterThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_one >=", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneLessThan(String value) {
+            addCriterion("wifi_name_canusee_password_one <", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneLessThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_one <=", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneLike(String value) {
+            addCriterion("wifi_name_canusee_password_one like", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneNotLike(String value) {
+            addCriterion("wifi_name_canusee_password_one not like", value, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneIn(List<String> values) {
+            addCriterion("wifi_name_canusee_password_one in", values, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneNotIn(List<String> values) {
+            addCriterion("wifi_name_canusee_password_one not in", values, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_password_one between", value1, value2, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneNotBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_password_one not between", value1, value2, "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoIsNull() {
+            addCriterion("wifi_name_canusee_two is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoIsNotNull() {
+            addCriterion("wifi_name_canusee_two is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoEqualTo(String value) {
+            addCriterion("wifi_name_canusee_two =", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoNotEqualTo(String value) {
+            addCriterion("wifi_name_canusee_two <>", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoGreaterThan(String value) {
+            addCriterion("wifi_name_canusee_two >", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoGreaterThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_two >=", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoLessThan(String value) {
+            addCriterion("wifi_name_canusee_two <", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoLessThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_two <=", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoLike(String value) {
+            addCriterion("wifi_name_canusee_two like", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoNotLike(String value) {
+            addCriterion("wifi_name_canusee_two not like", value, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoIn(List<String> values) {
+            addCriterion("wifi_name_canusee_two in", values, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoNotIn(List<String> values) {
+            addCriterion("wifi_name_canusee_two not in", values, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_two between", value1, value2, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoNotBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_two not between", value1, value2, "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoIsNull() {
+            addCriterion("wifi_name_canusee_password_two is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoIsNotNull() {
+            addCriterion("wifi_name_canusee_password_two is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_two =", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoNotEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_two <>", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoGreaterThan(String value) {
+            addCriterion("wifi_name_canusee_password_two >", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoGreaterThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_two >=", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoLessThan(String value) {
+            addCriterion("wifi_name_canusee_password_two <", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoLessThanOrEqualTo(String value) {
+            addCriterion("wifi_name_canusee_password_two <=", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoLike(String value) {
+            addCriterion("wifi_name_canusee_password_two like", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoNotLike(String value) {
+            addCriterion("wifi_name_canusee_password_two not like", value, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoIn(List<String> values) {
+            addCriterion("wifi_name_canusee_password_two in", values, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoNotIn(List<String> values) {
+            addCriterion("wifi_name_canusee_password_two not in", values, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_password_two between", value1, value2, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoNotBetween(String value1, String value2) {
+            addCriterion("wifi_name_canusee_password_two not between", value1, value2, "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
         public Criteria andBindingTimeLikeInsensitive(String value) {
             addCriterion("upper(binding_time) like", value.toUpperCase(), "bindingTime");
             return (Criteria) this;
@@ -1496,6 +1916,36 @@ public class deviceInfoCriteria {
 
         public Criteria andRemarkLikeInsensitive(String value) {
             addCriterion("upper(remark) like", value.toUpperCase(), "remark");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUseLikeInsensitive(String value) {
+            addCriterion("upper(wifi_name_use) like", value.toUpperCase(), "wifiNameUse");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameUsePasswordLikeInsensitive(String value) {
+            addCriterion("upper(wifi_name_use_password) like", value.toUpperCase(), "wifiNameUsePassword");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeOneLikeInsensitive(String value) {
+            addCriterion("upper(wifi_name_canusee_one) like", value.toUpperCase(), "wifiNameCanuseeOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordOneLikeInsensitive(String value) {
+            addCriterion("upper(wifi_name_canusee_password_one) like", value.toUpperCase(), "wifiNameCanuseePasswordOne");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseeTwoLikeInsensitive(String value) {
+            addCriterion("upper(wifi_name_canusee_two) like", value.toUpperCase(), "wifiNameCanuseeTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andWifiNameCanuseePasswordTwoLikeInsensitive(String value) {
+            addCriterion("upper(wifi_name_canusee_password_two) like", value.toUpperCase(), "wifiNameCanuseePasswordTwo");
             return (Criteria) this;
         }
     }
