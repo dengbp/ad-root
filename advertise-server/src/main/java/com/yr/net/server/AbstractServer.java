@@ -1,0 +1,69 @@
+package com.yr.net.server;
+
+import com.yr.net.handle.DeviceServerInHandler;
+import com.yr.net.handle.DeviceServerOutHandler;
+import io.netty.bootstrap.ServerBootstrap;
+import io.netty.channel.ChannelFuture;
+import io.netty.channel.ChannelInitializer;
+import io.netty.channel.ChannelOption;
+import io.netty.channel.EventLoopGroup;
+import io.netty.channel.nio.NioEventLoopGroup;
+import io.netty.channel.socket.SocketChannel;
+import io.netty.channel.socket.nio.NioServerSocketChannel;
+import io.netty.handler.logging.LogLevel;
+import io.netty.handler.logging.LoggingHandler;
+import io.netty.handler.timeout.IdleStateHandler;
+import lombok.extern.slf4j.Slf4j;
+
+import java.util.concurrent.TimeUnit;
+
+/**
+ * @author dengbp
+ * @ClassName AbstractServer
+ * @Description 服务抽象类
+ * @date 2019/1/12 10:33 AM
+ */
+@Slf4j
+public abstract class AbstractServer {
+    protected final int port;
+    private static final int TIME_OUT = 60 * 1;
+    private static final int SO_BACKLOG = 128;
+
+    protected AbstractServer(int port) {
+        this.port = port;
+    }
+
+    public void start() {
+        EventLoopGroup parentGroup = new NioEventLoopGroup();
+        EventLoopGroup childGroup = new NioEventLoopGroup();
+        try {
+            ServerBootstrap b = new ServerBootstrap();
+            b.group(parentGroup, childGroup)
+                    .channel(NioServerSocketChannel.class)
+                    .childHandler(new ChannelInitializer<SocketChannel>() {
+                        @Override
+                        public void initChannel(SocketChannel ch) throws Exception {
+                            ch.pipeline().addLast(new IdleStateHandler(TIME_OUT, 0, 0, TimeUnit.SECONDS))
+                                    .addLast(new DeviceServerInHandler("DeviceServerInHandler"),new LoggingHandler(LogLevel.INFO))
+                                    .addLast(new DeviceServerOutHandler("DeviceServerOutHandler"),new LoggingHandler(LogLevel.INFO))
+                                     ;
+                        }
+                    })
+                    .option(ChannelOption.SO_BACKLOG, SO_BACKLOG)
+                    .childOption(ChannelOption.SO_KEEPALIVE, true);
+            log.info("服务启动成功：监听端口：{}", port);
+            // Bind and start to accept incoming connections.
+            ChannelFuture f = b.bind(port).sync();
+
+            // Wait until the server socket is closed.
+            // In this example, this does not happen, but you can do that to gracefully
+            // shut down your server.
+            f.channel().closeFuture().sync();
+        } catch (InterruptedException e) {
+            log.error(e.getMessage());
+        } finally {
+            childGroup.shutdownGracefully();
+            parentGroup.shutdownGracefully();
+        }
+    }
+}
