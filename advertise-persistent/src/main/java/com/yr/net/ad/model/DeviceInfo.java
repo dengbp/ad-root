@@ -2,7 +2,7 @@ package com.yr.net.ad.model;
 
 import java.io.Serializable;
 
-public class deviceInfo implements Serializable {
+public class DeviceInfo implements Serializable {
     private Long id;
 
     private Byte bindingStatus;

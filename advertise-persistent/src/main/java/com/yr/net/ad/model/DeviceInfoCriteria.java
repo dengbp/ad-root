@@ -3,14 +3,14 @@ package com.yr.net.ad.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class deviceInfoCriteria {
+public class DeviceInfoCriteria {
     protected String orderByClause;
 
     protected boolean distinct;
 
     protected List<Criteria> oredCriteria;
 
-    public deviceInfoCriteria() {
+    public DeviceInfoCriteria() {
         oredCriteria = new ArrayList<Criteria>();
     }
 

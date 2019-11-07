@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.yr.net.ad.dao.deviceInfoMapper" >
-  <resultMap id="BaseResultMap" type="com.yr.net.ad.model.deviceInfo" >
+<mapper namespace="com.yr.net.ad.dao.DeviceInfoMapper" >
+  <resultMap id="BaseResultMap" type="com.yr.net.ad.model.DeviceInfo" >
     <id column="id" property="id" jdbcType="BIGINT" />
     <result column="binding_status" property="bindingStatus" jdbcType="TINYINT" />
     <result column="online_status" property="onlineStatus" jdbcType="TINYINT" />
@@ -94,7 +94,7 @@
     wifi_name_use_password, wifi_name_canusee_one, wifi_name_canusee_password_one, wifi_name_canusee_two, 
     wifi_name_canusee_password_two
   </sql>
-  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.deviceInfoCriteria" >
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.DeviceInfoCriteria" >
     select
     <if test="distinct" >
       distinct
@@ -118,13 +118,13 @@
     delete from device_info
     where id = #{id,jdbcType=BIGINT}
   </delete>
-  <delete id="deleteByExample" parameterType="com.yr.net.ad.model.deviceInfoCriteria" >
+  <delete id="deleteByExample" parameterType="com.yr.net.ad.model.DeviceInfoCriteria" >
     delete from device_info
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
     </if>
   </delete>
-  <insert id="insert" parameterType="com.yr.net.ad.model.deviceInfo" >
+  <insert id="insert" parameterType="com.yr.net.ad.model.DeviceInfo" >
     insert into device_info (id, binding_status, online_status, 
       binding_time, shop_name, shop_address, 
       device_version, equipment_desc, actived, 
@@ -146,7 +146,7 @@
       #{wifiNameCanuseePasswordOne,jdbcType=VARCHAR}, #{wifiNameCanuseeTwo,jdbcType=VARCHAR}, 
       #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.yr.net.ad.model.deviceInfo" >
+  <insert id="insertSelective" parameterType="com.yr.net.ad.model.DeviceInfo" >
     insert into device_info
     <trim prefix="(" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -309,7 +309,7 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="com.yr.net.ad.model.deviceInfoCriteria" resultType="java.lang.Integer" >
+  <select id="countByExample" parameterType="com.yr.net.ad.model.DeviceInfoCriteria" resultType="java.lang.Integer" >
     select count(*) from device_info
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
@@ -433,7 +433,7 @@
       <include refid="Update_By_Example_Where_Clause" />
     </if>
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="com.yr.net.ad.model.deviceInfo" >
+  <update id="updateByPrimaryKeySelective" parameterType="com.yr.net.ad.model.DeviceInfo" >
     update device_info
     <set >
       <if test="bindingStatus != null" >
@@ -514,7 +514,7 @@
     </set>
     where id = #{id,jdbcType=BIGINT}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.yr.net.ad.model.deviceInfo" >
+  <update id="updateByPrimaryKey" parameterType="com.yr.net.ad.model.DeviceInfo" >
     update device_info
     set binding_status = #{bindingStatus,jdbcType=TINYINT},
       online_status = #{onlineStatus,jdbcType=TINYINT},
@@ -543,7 +543,7 @@
       wifi_name_canusee_password_two = #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR}
     where id = #{id,jdbcType=BIGINT}
   </update>
-  <select resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.deviceInfoCriteria" id="selectByExampleWithRowbounds" >
+  <select resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.DeviceInfoCriteria" id="selectByExampleWithRowbounds" >
     select
     <if test="distinct" >
       distinct
