@@ -42,12 +42,11 @@ public abstract class AbstractConnectAuth {
      * Description doto
      * @Author dengbp
      * @Date 11:51 AM 2019/3/11
-     * @param sessionKey channelId
      * @param sessionId sessionId
      * @param terminalType 终端类型
      * @return boolean
      **/
-    protected boolean authorization(String sessionKey,Long sessionId,TerminalType terminalType){
+    protected boolean authorization(Long sessionId,TerminalType terminalType){
         /**根据id查数据库是否有该用户，没有则关闭连接，有则如下操作,设置属性等 */
 //        if(terminalType.equals(TerminalType.USER)){
 //            CustomerRepository customerRepository = SpringUtil.getBean(CustomerRepository.class);
