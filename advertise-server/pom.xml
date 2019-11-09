@@ -27,7 +27,7 @@
               <artifactId>spring-boot-starter</artifactId>
           </dependency>-->
         <!-- Use MySQL Connector-J -->
-        <dependency>
+        <!--<dependency>
             <groupId>com.yr.net</groupId>
             <artifactId>yr-core</artifactId>
             <version>${yr-version}</version>
@@ -37,11 +37,11 @@
                     <artifactId>lombok</artifactId>
                 </exclusion>
             </exclusions>
-        </dependency>
+        </dependency>-->
         <dependency>
             <groupId>com.yr.net.ad</groupId>
             <artifactId>advertise-persistent</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>mysql</groupId>
@@ -76,9 +76,9 @@
             <version>3.4.2</version>
         </dependency>
         <dependency>
-            <groupId>com.yr.net</groupId>
-            <artifactId>yr-common</artifactId>
-            <version>${yr-version}</version>
+            <groupId>com.yr.net.ad</groupId>
+            <artifactId>advertise-common</artifactId>
+            <version>${project.version}</version>
         </dependency>
 
         <!--<dependency>
@@ -186,4 +186,36 @@
             </resource>
         </resources>
     </build>
+
+    <profiles>
+        <profile>
+            <!-- 本地开发环境 -->
+            <id>development</id>
+            <properties>
+                <profiles.active>development</profiles.active>
+                <!--发布服务器的地址-->
+                <!-- <deploy.url>http://host:port/manager/conf</deploy.url>-->
+            </properties>
+        </profile>
+        <profile>
+            <!-- 发布环境 -->
+            <id>production</id>
+            <properties>
+                <profiles.active>production</profiles.active>
+                <!-- <deploy.url>http://host:port/manager/conf</deploy.url>-->
+            </properties>
+            <activation>
+                <!-- 设置默认激活这个配置 -->
+                <activeByDefault>true</activeByDefault>
+            </activation>
+        </profile>
+        <profile>
+            <!-- 测试环境 -->
+            <id>test</id>
+            <properties>
+                <profiles.active>test</profiles.active>
+                <!--<deploy.url>http://host:port/manager/conf</deploy.url>-->
+            </properties>
+        </profile>
+    </profiles>
 </project>
