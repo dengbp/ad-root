@@ -51,7 +51,8 @@ public class DeviceParseMessageFilter extends IoFilterAdapter {
 
     @Override
     public void messageReceived(NextFilter nextFilter, IoSession session, AbstractPacket packet) throws Exception {
-        ByteBuf in = (ByteBuf) packet.getBody().getPayload();
+        log.info("receive mesage={}",JSONObject.toJSONString(packet));
+        /*ByteBuf in = (ByteBuf) packet.getBody().getPayload();
         byte[] receiveMsgBytes = new byte[in.readableBytes()];
         in.readBytes(receiveMsgBytes);
         final String hexMsg = Hex.encodeHexString(receiveMsgBytes);
@@ -108,7 +109,7 @@ public class DeviceParseMessageFilter extends IoFilterAdapter {
                     nextFilter.exchange(session,packet);
                 }
             }
-        }
+        }*/
     }
 
     private void publish(NextFilter nextFilter, IoSession session,AbstractPacket packet,String msgStr,String to) throws Exception {

@@ -40,7 +40,6 @@ public class BootApplication {
         PropertiesConfig propertiesConfig = (PropertiesConfig)ApplicationContextProvider.getBean("propertiesConfig");
         if (propertiesConfig!=null){
             DEVICE_PORT = propertiesConfig.getPort().getDevice();
-            WS_PORT = propertiesConfig.getPort().getWebSocket();
         }
         log.info("begin start server...");
         Thread deviceServerT = new Thread(() -> {

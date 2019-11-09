@@ -11,7 +11,7 @@
     <modules>
         <module>advertise-server</module>
         <module>advertise-persistent</module>
-        <module>yr-common</module>
+        <module>advertise-common</module>
     </modules>
 
     <properties>
