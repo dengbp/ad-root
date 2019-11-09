@@ -20,7 +20,8 @@ public enum ErrorCode {
     target_unLine_error("003", "该终端不在线"),
     packet_type_error("004", "认证成功后只处理指令和跳的数据包"),
     auth_packet_type_error("005", "认证失败,认证包类型错误(关闭连接)"),
-    auth_unregistered_error("006", "认证失败,用户未注册(关闭连接)");
+    auth_unregistered_error("401", "认证失败,用户未注册(关闭连接)");
+
 
     ErrorCode(String code, String desc) {
 		this.code = code;

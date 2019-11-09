@@ -46,6 +46,8 @@ public class Head {
     /** 相应结果对statusCode描述 */
     private String desc;
 
+    private String sessionID;
+
     public Head(long packetId, int packetSize, String contentCode, Long createTime, Long id, String type, String from, String to, long time, String version, int length, String payloadEndTag, String statusCode) {
         this.packetId = packetId;
         this.packetSize = packetSize;

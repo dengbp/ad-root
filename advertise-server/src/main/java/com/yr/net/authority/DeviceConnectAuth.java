@@ -17,6 +17,7 @@ import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Date;
+import java.util.Map;
 
 /**
  * @author dengbp
@@ -39,32 +40,19 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
             return true;
         }
         AbstractPacket packet = (AbstractPacket) msg;
-        log.info("设备连接安全认证,认证报文={}", JSONObject.toJSONString(packet));
-        ByteBuf byteBuf = (ByteBuf) packet.getBody().getPayload();
-        byte[] receiveMsgBytes = new byte[byteBuf.readableBytes()];
-        byteBuf.readBytes(receiveMsgBytes);
-        String msgStr = Hex.encodeHexString(receiveMsgBytes);
-        String commandType = msgStr.substring(0, 2);
-        if (StringUtils.equals(PacketType.gps.getCode(), commandType)) {
-            try {
-                DeviceGpsLog deviceGpsLog = MsgDecoder.getInstance().byte2PackageData(msgStr).convertLocationMsg();
-                return this.process(channel,packet,Long.parseLong(deviceGpsLog.getDeviceId()));
-            }catch (Exception e) {
-                e.printStackTrace();
-                return false;
-            }
-        } else {
-            msgStr = org.apache.commons.codec.binary.StringUtils.newStringUtf8(receiveMsgBytes);
-            String[] temp = msgStr.replace("(", "").replace(")", "").split(",");
-            long sessionId = Long.parseLong(temp[0]);
-            return this.process(channel,packet,sessionId);
+        if (PacketType.auth.getCode().equals(packet.getHead().getType())){
+            log.info("设备连接安全认证,认证报文={}", JSONObject.toJSONString(packet));
+            Map mapType = (Map)packet.getBody().getPayload();
+            return this.process(channel,packet,mapType.get("device").toString());
         }
+        return false;
     }
 
-    private boolean process(Channel channel,AbstractPacket packet,Long sessionId){
+    private boolean process(Channel channel,AbstractPacket packet,String macAddr){
+        Long sessionId = 1001L;
         /** 判断该设备是否在数据库中存在 */
-        if (authorization(channel.id().asLongText(), sessionId,TerminalType.DEVICE)) {
-            AbstractIoSession session = this.initSession(channel, sessionId);
+        if (authorization(channel.id().asLongText(), macAddr,TerminalType.DEVICE)) {
+            AbstractIoSession session = this.initSession(channel,sessionId);
             if (session == null){
                 return false;
             }

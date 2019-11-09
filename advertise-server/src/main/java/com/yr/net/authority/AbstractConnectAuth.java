@@ -9,6 +9,8 @@ import com.yr.net.util.DateUtil;
 import com.yr.net.util.SpringUtil;
 import io.netty.channel.Channel;
 
+import java.util.List;
+
 
 /**
  * @author dengbp
@@ -43,11 +45,11 @@ public abstract class AbstractConnectAuth {
      * @Author dengbp
      * @Date 11:51 AM 2019/3/11
      * @param sessionKey channelId
-     * @param sessionId sessionId
+     * @param macAddr macAddr
      * @param terminalType 终端类型
      * @return boolean
      **/
-    protected boolean authorization(String sessionKey,Long sessionId,TerminalType terminalType){
+    protected boolean authorization(String sessionKey,String macAddr,TerminalType terminalType){
         /**根据id查数据库是否有该用户，没有则关闭连接，有则如下操作,设置属性等 */
 //        if(terminalType.equals(TerminalType.USER)){
 //            CustomerRepository customerRepository = SpringUtil.getBean(CustomerRepository.class);
@@ -59,8 +61,12 @@ public abstract class AbstractConnectAuth {
             DeviceInfoMapper deviceInfoMapper = SpringUtil.getBean(DeviceInfoMapper.class);
             DeviceInfoCriteria deviceInfoCriteria = new DeviceInfoCriteria();
             DeviceInfoCriteria.Criteria criteria = deviceInfoCriteria.createCriteria();
-            criteria.andMacAddEqualTo(sessionId.toString());
+            criteria.andMacAddEqualTo(macAddr.toString());
             criteria.andEnabledEqualTo(new Byte("1"));
+            List<DeviceInfo> list =  deviceInfoMapper.selectByExample(deviceInfoCriteria);
+            if (list==null || list.isEmpty()){
+                return false;
+            }
             DeviceInfo deviceInfo = deviceInfoMapper.selectByExample(deviceInfoCriteria).get(0);
             if (deviceInfo != null){
                 deviceInfo.setOnlineStatus(Byte.valueOf("2"));

@@ -43,7 +43,7 @@ public abstract class AbstractServer {
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
-                            ch.pipeline().addLast(new IdleStateHandler(TIME_OUT, 0, 0, TimeUnit.SECONDS))
+                            ch.pipeline().addLast(new IdleStateHandler(TIME_OUT, 5*60, 5*60, TimeUnit.SECONDS))
                                     .addLast(new DeviceServerInHandler("DeviceServerInHandler"),new LoggingHandler(LogLevel.INFO))
                                     .addLast(new DeviceServerOutHandler("DeviceServerOutHandler"),new LoggingHandler(LogLevel.INFO))
                                      ;

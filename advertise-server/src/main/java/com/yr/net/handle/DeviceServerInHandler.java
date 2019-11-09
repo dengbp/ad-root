@@ -1,19 +1,20 @@
 package com.yr.net.handle;
 
+import com.alibaba.fastjson.JSONObject;
 import com.yr.net.authority.DeviceConnectAuth;
 import com.yr.net.monitor.BeanServer;
-import com.yr.net.packet.AbstractPacket;
-import com.yr.net.packet.Body;
-import com.yr.net.packet.Head;
-import com.yr.net.packet.ReceivePacket;
+import com.yr.net.packet.*;
 import com.yr.net.session.AbstractIoSession;
 import com.yr.net.session.SessionFactory;
 import com.yr.net.util.UUIdGenerator;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.handler.timeout.IdleState;
 import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.util.AttributeKey;
+import io.netty.util.CharsetUtil;
 import io.netty.util.ReferenceCountUtil;
 import lombok.extern.slf4j.Slf4j;
 
@@ -64,17 +65,37 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter 
      */
     @Override
     public void channelRead(ChannelHandlerContext ctx, Object msg){
+        boolean auth = true;
+        AbstractPacket packet = null;
         try{
-            AbstractPacket packet = new ReceivePacket();
-            Head head = new Head(UUIdGenerator.getId().longValue(),new Long(0),null,null,null);
-            packet.setHead(head);
-            Body body = new Body(msg);
-            packet.setBody(body);
-            DeviceConnectAuth.getInstance.auth(ctx.channel(),packet);
+            ByteBuf bb = (ByteBuf)msg;
+            byte[] reqByte = new byte[bb.readableBytes()];
+            bb.readBytes(reqByte);
+            String message = new String(reqByte, "UTF-8");
+            packet = JSONObject.parseObject((String)message,ReceivePacket.class);
+            auth = DeviceConnectAuth.getInstance.auth(ctx.channel(),packet);
+            if(!auth){
+                packet.getHead().setSessionID("1001");
+                packet.getHead().setStatusCode(ErrorCode.auth_unregistered_error.getCode());
+                packet.getBody().setPayload("");
+                String authResp = JSONObject.toJSONString(packet);
+                ctx.channel().writeAndFlush(Unpooled.copiedBuffer(authResp, CharsetUtil.UTF_8));
+                log.info("认证失败响应:{}",authResp);
+            }
         }catch (Exception e){
+            e.printStackTrace();
             log.error("数据包转换异常：{}",e.getMessage());
         } finally {
             ReferenceCountUtil.release(msg);
+            if (!auth && packet != null){
+                try {
+                    Thread.sleep(3000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                ctx.channel().close();
+                ctx.close();
+            }
         }
     }
 

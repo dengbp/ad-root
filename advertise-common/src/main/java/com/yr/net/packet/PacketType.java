@@ -21,6 +21,7 @@ public enum PacketType {
 	timeSyn("S52","时间同步");
 
 
+
 	PacketType(String code, String name) {
 		this.code = code;
 		this.name = name;

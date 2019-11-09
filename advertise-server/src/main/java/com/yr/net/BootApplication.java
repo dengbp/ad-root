@@ -29,7 +29,6 @@ public class BootApplication {
      */
     static Logger log = LoggerFactory.getLogger(BootApplication.class);
     private static int DEVICE_PORT = 9001;
-    private static int WS_PORT = 9002;
 
     /**
      * The entry point of application.
