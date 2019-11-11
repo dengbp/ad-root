@@ -1,7 +1,6 @@
 package com.yr.net;
 
 import io.netty.bootstrap.Bootstrap;
-import io.netty.buffer.Unpooled;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelInitializer;
@@ -9,13 +8,8 @@ import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioSocketChannel;
-import io.netty.handler.codec.http.websocketx.CloseWebSocketFrame;
-import io.netty.handler.codec.http.websocketx.PingWebSocketFrame;
-import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
-import io.netty.handler.codec.http.websocketx.WebSocketFrame;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
-import org.apache.poi.util.StringUtil;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -75,14 +69,14 @@ public class TcpClient {
             Channel ch = channelFuture.channel();
 
             BufferedReader console = new BufferedReader(new InputStreamReader(System.in));
-           int i =0;
+            int i =0;
             while (i<100) {
                 String msg = console.readLine();
                 if (StringUtils.isBlank(msg)) {
                     continue;
                 }  else {
-                    System.out.println("(客户端发送指令)："+ msg);
                     ch.writeAndFlush(msg);
+                    System.out.println("(客户端发送指令)："+ msg);
                 }
                 i++;
             }
