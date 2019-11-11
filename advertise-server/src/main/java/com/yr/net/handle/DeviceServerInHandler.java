@@ -75,9 +75,8 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter 
             packet = JSONObject.parseObject((String)message,ReceivePacket.class);
             auth = DeviceConnectAuth.getInstance.auth(ctx.channel(),packet);
             if(!auth){
-                packet.getHead().setSessionID("1001");
                 packet.getHead().setStatusCode(ErrorCode.auth_unregistered_error.getCode());
-                packet.getBody().setPayload("");
+                packet.getBody().setPayload(null);
                 String authResp = JSONObject.toJSONString(packet);
                 ctx.channel().writeAndFlush(Unpooled.copiedBuffer(authResp, CharsetUtil.UTF_8));
                 log.info("认证失败响应:{}",authResp);
@@ -89,7 +88,7 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter 
             ReferenceCountUtil.release(msg);
             if (!auth && packet != null){
                 try {
-                    Thread.sleep(3000);
+                    Thread.sleep(30000);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }

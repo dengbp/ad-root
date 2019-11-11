@@ -49,7 +49,7 @@ public abstract class AbstractConnectAuth {
      * @param terminalType 终端类型
      * @return boolean
      **/
-    protected boolean authorization(String sessionKey,String macAddr,TerminalType terminalType){
+    protected boolean authorization(String sessionKey,String macAddr,TerminalType terminalType,DeviceInfo temp){
         /**根据id查数据库是否有该用户，没有则关闭连接，有则如下操作,设置属性等 */
 //        if(terminalType.equals(TerminalType.USER)){
 //            CustomerRepository customerRepository = SpringUtil.getBean(CustomerRepository.class);
@@ -73,6 +73,7 @@ public abstract class AbstractConnectAuth {
                 deviceInfo.setLastOnlineTime(DateUtil.getCurrentDateTimeToStr());
                 /** 更新状态 */
                 deviceInfoMapper.updateByPrimaryKeySelective(deviceInfo);
+                temp.setId(deviceInfo.getId());
                 return true;
             }
         }

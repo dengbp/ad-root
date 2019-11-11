@@ -49,19 +49,19 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
     }
 
     private boolean process(Channel channel,AbstractPacket packet,String macAddr){
-        Long sessionId = 1001L;
+        com.yr.net.ad.model.DeviceInfo temp = new com.yr.net.ad.model.DeviceInfo();
         /** 判断该设备是否在数据库中存在 */
-        if (authorization(channel.id().asLongText(), macAddr,TerminalType.DEVICE)) {
-            AbstractIoSession session = this.initSession(channel,sessionId);
+        if (authorization(channel.id().asLongText(), macAddr,TerminalType.DEVICE,temp)) {
+            AbstractIoSession session = this.initSession(channel,temp.getId());
             if (session == null){
                 return false;
             }
             SessionFactory.sink(channel,packet);
-            log.info("设备连接绑定成功,设备id={}...",sessionId);
+            log.info("设备连接绑定成功,设备mac={}...",macAddr);
             return true;
         } else {
             channel.close();
-            log.warn("设备连接绑定失败,没有该设备id={}...",sessionId);
+            log.warn("设备连接绑定失败,没有该设备id={}...",macAddr);
             return false;
         }
     }

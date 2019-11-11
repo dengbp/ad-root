@@ -42,9 +42,8 @@ public class DeviceParseMessageFilter extends IoFilterAdapter {
     public void messageReceived(NextFilter nextFilter, IoSession session, AbstractPacket packet) throws Exception {
         switch (PacketType.getTypeByCode(packet.getHead().getType())) {
             case auth:
-                packet.getHead().setSessionID("1001");
                 packet.getHead().setStatusCode(ErrorCode.success.getCode());
-                packet.getBody().setPayload("");
+                packet.getBody().setPayload(null);
                 String authResp = JSONObject.toJSONString(packet);
                 session.getChannel().writeAndFlush(Unpooled.copiedBuffer(authResp, CharsetUtil.UTF_8));
                 log.info("认证成功响应:{}",authResp);
@@ -66,7 +65,7 @@ public class DeviceParseMessageFilter extends IoFilterAdapter {
 //                unSubscribe(packet);
                 break;
             default:
-                log.warn("认证成功后只处理指令和跳的数据包:{}", packet);
+                log.warn("认证成功后只处理指令有效的数据包:{}", packet);
                 SendPacket sendPacket = (SendPacket) AbstractPacket.createFailPacket(packet.getHead().getPacketId(), ErrorCode.packet_type_error);
                 nextFilter.messageSent(session, sendPacket);
         }
