@@ -1,5 +1,7 @@
 package com.yr.net;
 
+import com.yr.net.queue.HttpReqQueue;
+import com.yr.net.queue.Queue;
 import com.yr.net.queue.QueueManager;
 
 /**
@@ -11,6 +13,7 @@ import com.yr.net.queue.QueueManager;
 public class GetQueue {
 
     public static void main(String[] args) {
-        QueueManager.getQueue(QueueManager.QueueType.HttpQueue);
+        Queue queue = (HttpReqQueue)QueueManager.getQueue(QueueManager.QueueType.HTTP_QUEUE);
+        System.out.printf(queue.size()+"");
     }
 }

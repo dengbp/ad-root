@@ -1,5 +1,7 @@
 package com.yr.net.queue;
 
+import com.yr.net.packet.Body;
+
 import java.util.concurrent.LinkedTransferQueue;
 
 /**
@@ -8,7 +10,7 @@ import java.util.concurrent.LinkedTransferQueue;
  * @Description TODO
  * @date 2019-11-12 18:13
  */
-public final class HttpReqQueue extends Queue {
+public final class HttpReqQueue extends Queue<Body> {
 
     protected HttpReqQueue(){
 

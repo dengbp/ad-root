@@ -1,5 +1,9 @@
 package com.yr.net.handle;
 
+import com.yr.net.packet.Body;
+import com.yr.net.queue.HttpReqQueue;
+import com.yr.net.queue.Queue;
+import com.yr.net.queue.QueueManager;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelFutureListener;
@@ -44,14 +48,19 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         String message = new String(reqByte, "UTF-8");
         log.info("request content:{}",message);
 
-        if(HttpMethod.GET.equals(method)){
+       /* if(HttpMethod.GET.equals(method)){
 
-        }
+        }*/
 
         if(HttpMethod.POST.equals(method)){
-
+            HttpReqQueue queue = (HttpReqQueue)QueueManager.getQueue(QueueManager.QueueType.HTTP_QUEUE);
+            queue.offer(new Body(message));
+            response("{ok:200}",ctx,"text/json;charset=UTF-8", HttpResponseStatus.OK);
+        }else{
+            responseData = "only support post request："+uri;
+            response(responseData,ctx,"text/json;charset=UTF-8", HttpResponseStatus.METHOD_NOT_ALLOWED);
+            return;
         }
-        response("{ok:200}",ctx,"text/json;charset=UTF-8", HttpResponseStatus.OK);
     }
 
     private void response(String content, ChannelHandlerContext ctx,String contentType,

@@ -11,6 +11,6 @@ import java.util.concurrent.TransferQueue;
  * @Description TODO
  * @date 2019/1/9 11:22 AM
  */
-public abstract class Queue extends LinkedTransferQueue{
+public abstract class Queue<T> extends LinkedTransferQueue<T>{
 
 }
