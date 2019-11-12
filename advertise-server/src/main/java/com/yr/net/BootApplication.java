@@ -5,6 +5,7 @@ import com.yr.net.config.PropertiesConfig;
 import com.yr.net.monitor.BeanServer;
 import com.yr.net.server.AbstractServer;
 import com.yr.net.server.DeviceServer;
+import com.yr.net.server.HttpServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
@@ -29,6 +30,7 @@ public class BootApplication {
      */
     static Logger log = LoggerFactory.getLogger(BootApplication.class);
     private static int DEVICE_PORT = 9001;
+    private static int HTTP_PORT = 8081;
 
     /**
      * The entry point of application.
@@ -41,6 +43,7 @@ public class BootApplication {
         PropertiesConfig propertiesConfig = (PropertiesConfig)ApplicationContextProvider.getBean("propertiesConfig");
         if (propertiesConfig!=null){
             DEVICE_PORT = propertiesConfig.getPort().getDevice();
+            HTTP_PORT = propertiesConfig.getPort().getHttp();
         }
         log.info("begin start server...");
         Thread deviceServerT = new Thread(() -> {
@@ -48,7 +51,11 @@ public class BootApplication {
             deviceServer.start();
         }, "deviceServerT");
         deviceServerT.start();
-
+        Thread appServerT = new Thread(() -> {
+            AbstractServer appServer = new HttpServer(HTTP_PORT);
+            appServer.start();
+        }, "appServerT");
+        appServerT.start();
         log.info("start server success...");
         new Thread(() -> print()).start();
     }

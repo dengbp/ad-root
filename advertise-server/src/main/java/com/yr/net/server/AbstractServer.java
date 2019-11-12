@@ -51,7 +51,7 @@ public abstract class AbstractServer {
                     })
                     .option(ChannelOption.SO_BACKLOG, SO_BACKLOG)
                     .childOption(ChannelOption.SO_KEEPALIVE, true);
-            log.info("服务启动成功：监听端口：{}", port);
+            log.info("TCP服务启动成功：监听端口：{}", port);
             // Bind and start to accept incoming connections.
             ChannelFuture f = b.bind(port).sync();
 

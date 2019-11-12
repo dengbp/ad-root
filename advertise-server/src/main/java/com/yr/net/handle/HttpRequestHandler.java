@@ -1,86 +1,67 @@
-/*
- * Copyright 2012 The Netty Project
- *
- * The Netty Project licenses this file to you under the Apache License,
- * version 2.0 (the "License"); you may not use this file except in compliance
- * with the License. You may obtain a copy of the License at:
- *
- *   http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
- * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
- * License for the specific language governing permissions and limitations
- * under the License.
- */
 package com.yr.net.handle;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import io.netty.channel.*;
+import io.netty.channel.ChannelFutureListener;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.http.*;
-import io.netty.handler.ssl.SslHandler;
 import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
 
-import static io.netty.handler.codec.http.HttpMethod.GET;
-import static io.netty.handler.codec.http.HttpResponseStatus.*;
-import static io.netty.handler.codec.http.HttpVersion.HTTP_1_1;
-
+import java.util.HashMap;
+import java.util.Map;
 /**
- * Outputs index page content.
+ * @author dengbp
+ * @ClassName HttpServerRequestHandler
+ * @Description TODO
+ * @date 2019-11-12 16:27
  */
 @Slf4j
-public class HttpRequestHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
+public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpRequest> {
 
-    private final String websocketPath;
-
-    public HttpRequestHandler(String websocketPath) {
-        this.websocketPath = websocketPath;
+    @Override
+    public void channelReadComplete(ChannelHandlerContext ctx) {
+        ctx.flush();
     }
 
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, FullHttpRequest req) throws Exception {
-        log.info("fullHttp request from client,uri[{}]",req.uri());
-        // Handle a bad request.
-        if (!req.decoderResult().isSuccess()) {
-            log.warn("Bad Request...");
-            sendHttpResponse(ctx, req, new DefaultFullHttpResponse(HTTP_1_1, BAD_REQUEST));
+        String responseData = "";
+        String uri = req.uri();
+        if(!"/index".equalsIgnoreCase(uri)){
+            responseData = "非法请求："+uri;
+            response(responseData,ctx,"text/json;charset=UTF-8", HttpResponseStatus.BAD_REQUEST);
             return;
         }
-        if (websocketPath.equalsIgnoreCase(req.uri().substring(0, 3))) {
-            /*String userId = findUserIdByUri(req.uri());
-            if (userId != null && userId.trim() != null && userId.trim().length() > 0) {
-                ctx.channel().attr(AttributeKey.valueOf(ctx.channel().id().asShortText())).set(userId);// 写userid值
-                UserIdToWebSocketChannelShare.userIdToWebSocketChannelMap.put(userId, ctx.channel()); // 用户Id与Channel绑定
-                loginTimeService.onLine(userId, new Date());// 统计上线记录
+        Map<String,String> resMap = new HashMap<>();
+        String method = req.method().name();
+        resMap.put("method",req.method().name());
+        resMap.put("uri",uri);
+        ByteBuf body = req.content();
+        byte[] reqByte = new byte[body.readableBytes()];
+        body.readBytes(reqByte);
+        String message = new String(reqByte, "UTF-8");
+        log.info("request content:{}",message);
 
-            } else {
-                // 没有获取到用户Id
-            }*/
-            ctx.fireChannelRead(req.setUri(websocketPath).retain());
+        if(HttpMethod.GET.equals(method)){
+
         }
+
+        if(HttpMethod.POST.equals(method)){
+
+        }
+        response("{ok:200}",ctx,"text/json;charset=UTF-8", HttpResponseStatus.OK);
     }
 
-    @Override
-    public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-       log.error(cause.getMessage());
-        ctx.close();
-    }
+    private void response(String content, ChannelHandlerContext ctx,String contentType,
+                          HttpResponseStatus status){
+        FullHttpResponse response = new DefaultFullHttpResponse(
+                HttpVersion.HTTP_1_1,
+                HttpResponseStatus.OK,
+                Unpooled.copiedBuffer(content, CharsetUtil.UTF_8));
+        response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
+        ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
 
-    private static void sendHttpResponse(ChannelHandlerContext ctx, FullHttpRequest req, FullHttpResponse res) {
-        // Generate an error page if response getStatus code is not OK (200).
-        if (res.status().code() != 200) {
-            ByteBuf buf = Unpooled.copiedBuffer(res.status().toString(), CharsetUtil.UTF_8);
-            res.content().writeBytes(buf);
-            buf.release();
-            HttpUtil.setContentLength(res, res.content().readableBytes());
-        }
-
-        // Send the response and close the connection if necessary.
-        ChannelFuture f = ctx.channel().writeAndFlush(res);
-        if (!HttpUtil.isKeepAlive(req) || res.status().code() != 200) {
-            f.addListener(ChannelFutureListener.CLOSE);
-        }
     }
 }

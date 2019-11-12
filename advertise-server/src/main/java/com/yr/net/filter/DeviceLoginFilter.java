@@ -13,6 +13,7 @@ import com.yr.net.session.IoSession;
 import io.netty.buffer.Unpooled;
 import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 
 /**
  * @author dengbp
@@ -21,7 +22,7 @@ import lombok.extern.slf4j.Slf4j;
  * @date 2019/2/20 2:32 PM
  */
 @Slf4j
-public class DeviceParseMessageFilter extends IoFilterAdapter {
+public class DeviceLoginFilter extends IoFilterAdapter {
 
     private final String SPLIT = ",";
     @Override
@@ -45,29 +46,14 @@ public class DeviceParseMessageFilter extends IoFilterAdapter {
                 packet.getHead().setStatusCode(ErrorCode.success.getCode());
                 packet.getBody().setPayload(null);
                 String authResp = JSONObject.toJSONString(packet);
-                session.getChannel().writeAndFlush(Unpooled.copiedBuffer(authResp, CharsetUtil.UTF_8));
+                nextFilter.messageSent(session,packet);
                 log.info("认证成功响应:{}",authResp);
                 break;
             case heartBeat:
                 log.info("received heart-beat from client:{}", JSONObject.toJSON(packet));
                 break;
-            case commandReq:
-                if (!session.isClosing()) {
-                    nextFilter.exchange(session, packet);
-                }
-                break;
-            case gpsReqB:
-                session.setAttribute(IoSession.REQ_TYPE, packet.getHead().getType());
-                //subscribe(packet);
-                break;
-            case gpsReqBE:
-//                this.addAttribute(session,IoSession.REQ_TYPE,packet.getHead().getType());
-//                unSubscribe(packet);
-                break;
             default:
-                log.warn("认证成功后只处理指令有效的数据包:{}", packet);
-                SendPacket sendPacket = (SendPacket) AbstractPacket.createFailPacket(packet.getHead().getPacketId(), ErrorCode.packet_type_error);
-                nextFilter.messageSent(session, sendPacket);
+                nextFilter.messageReceived(session, packet);
         }
     }
 

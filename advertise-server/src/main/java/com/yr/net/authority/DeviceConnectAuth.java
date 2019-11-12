@@ -1,20 +1,15 @@
 package com.yr.net.authority;
 
 import com.alibaba.fastjson.JSONObject;
-import com.yr.net.device.codec.MsgDecoder;
-import com.yr.net.entity.DeviceGpsLog;
 import com.yr.net.filter.*;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.PacketType;
 import com.yr.net.session.*;
-import io.netty.buffer.ByteBuf;
 import io.netty.channel.Channel;
 import io.netty.util.Attribute;
 import io.netty.util.AttributeKey;
 import io.netty.util.AttributeMap;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.codec.binary.Hex;
-import org.apache.commons.lang3.StringUtils;
 
 import java.util.Date;
 import java.util.Map;
@@ -88,9 +83,11 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
         session.setAttribute("connectTime",new Date());
         session.getFilterChain()
                 .addLast("SessionAttributeInitializingFilter",new SessionAttributeInitializingFilter())
-                .addLast("ParseMessageFilter",new DeviceParseMessageFilter())
+                .addLast("ParseMessageFilter",new DeviceLoginFilter())
                 .addLast("KeepAliveFilter",new KeepAliveFilter())
                 .addLast("ExchangeFilter",new ExchangeFilter())
+
+
                 .addLast("SendFilter",new DeviceSendFilter())
                 .addLast("CloseSessionFilter",new CloseSessionFilter());
         session.setConfig(new AbstractIoSessionConfig() {

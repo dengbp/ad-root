@@ -22,6 +22,7 @@ public class PropertiesConfig {
     public static class Port {
         private int device;
         private int webSocket;
+        private int http;
     }
 
     @Data
