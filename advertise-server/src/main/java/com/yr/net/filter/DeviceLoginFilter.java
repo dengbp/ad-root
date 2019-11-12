@@ -41,20 +41,15 @@ public class DeviceLoginFilter extends IoFilterAdapter {
 
     @Override
     public void messageReceived(NextFilter nextFilter, IoSession session, AbstractPacket packet) throws Exception {
-        switch (PacketType.getTypeByCode(packet.getHead().getType())) {
-            case auth:
-                packet.getHead().setStatusCode(ErrorCode.success.getCode());
-                packet.getBody().setPayload(null);
-                String authResp = JSONObject.toJSONString(packet);
-                nextFilter.messageSent(session,packet);
-                log.info("认证成功响应:{}",authResp);
-                break;
-            case heartBeat:
-                log.info("received heart-beat from client:{}", JSONObject.toJSON(packet));
-                break;
-            default:
-                nextFilter.messageReceived(session, packet);
+        if (StringUtils.equals(PacketType.auth.getCode(),packet.getHead().getType())){
+            packet.getHead().setStatusCode(ErrorCode.success.getCode());
+            packet.getBody().setPayload(null);
+            String authResp = JSONObject.toJSONString(packet);
+            nextFilter.messageSent(session,packet);
+            log.info("认证成功响应:{}",authResp);
+            return;
         }
+        nextFilter.messageReceived(session, packet);
     }
 
     private void publish(NextFilter nextFilter, IoSession session,AbstractPacket packet,String msgStr,String to) throws Exception {

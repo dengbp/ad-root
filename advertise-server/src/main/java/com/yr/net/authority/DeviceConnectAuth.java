@@ -85,6 +85,7 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
                 /* 每个业务类型一个filter **/
                 .addLast("SessionAttributeInitializingFilter",new SessionAttributeInitializingFilter())
                 .addLast("ParseMessageFilter",new DeviceLoginFilter())
+                .addLast("HeartBeatFilter",new HeartBeatFilter())
                 .addLast("KeepAliveFilter",new KeepAliveFilter())
                 .addLast("ExchangeFilter",new ExchangeFilter())
 

@@ -1,0 +1,29 @@
+package com.yr.net.filter;
+
+import com.alibaba.fastjson.JSONObject;
+import com.yr.net.filterchain.IoFilterAdapter;
+import com.yr.net.filterchain.NextFilter;
+import com.yr.net.packet.AbstractPacket;
+import com.yr.net.packet.ErrorCode;
+import com.yr.net.packet.PacketType;
+import com.yr.net.session.IoSession;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
+
+/**
+ * @author dengbp
+ * @ClassName HeartBeatFilter
+ * @Description TODO
+ * @date 2019-11-12 19:38
+ */
+@Slf4j
+public class HeartBeatFilter extends IoFilterAdapter {
+    @Override
+    public void messageReceived(NextFilter nextFilter, IoSession session, AbstractPacket message) throws Exception {
+        if (StringUtils.equals(PacketType.heartBeat.getCode(),message.getHead().getType())){
+            log.info("received heart-beat from client:{}", JSONObject.toJSON(message));
+            return;
+        }
+        nextFilter.messageReceived(session, message);
+    }
+}
