@@ -34,7 +34,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         String responseData = "";
         String uri = req.uri();
         if(!"/index".equalsIgnoreCase(uri)){
-            responseData = "非法请求："+uri;
+            responseData = "illegal request："+uri;
             response(responseData,ctx,"text/json;charset=UTF-8", HttpResponseStatus.BAD_REQUEST);
             return;
         }
