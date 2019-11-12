@@ -82,6 +82,7 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
         session.setAttributeMap(new DefaultIoSessionAttributeMap());
         session.setAttribute("connectTime",new Date());
         session.getFilterChain()
+                /* 每个业务类型一个filter **/
                 .addLast("SessionAttributeInitializingFilter",new SessionAttributeInitializingFilter())
                 .addLast("ParseMessageFilter",new DeviceLoginFilter())
                 .addLast("KeepAliveFilter",new KeepAliveFilter())
