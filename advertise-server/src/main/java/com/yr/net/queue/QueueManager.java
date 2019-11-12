@@ -14,12 +14,15 @@ public final class QueueManager {
 
 
     public static Queue getQueue(QueueType type){
-        httpReqQueueAtomicReference.compareAndSet(null,new HttpReqQueue());
-        return httpReqQueueAtomicReference.get();
+        if(QueueType.HTTP_QUEUE==type){
+            httpReqQueueAtomicReference.compareAndSet(null,new HttpReqQueue());
+            return httpReqQueueAtomicReference.get();
+        }
+        return null;
     }
 
     public enum QueueType{
-        HttpQueue;
+        HTTP_QUEUE;
 
     }
 }
