@@ -1,5 +1,6 @@
 package com.yr.net.handle;
 
+import com.yr.net.analysis.HttpAnalysis;
 import com.yr.net.packet.Body;
 import com.yr.net.queue.HttpReqQueue;
 import com.yr.net.queue.Queue;
@@ -52,7 +53,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
 
         }*/
 
-        if(HttpMethod.POST.equals(method)){
+        if(HttpMethod.POST.name().equals(method)){
             HttpReqQueue queue = (HttpReqQueue)QueueManager.getQueue(QueueManager.QueueType.HTTP_QUEUE);
             queue.offer(new Body(message));
             response("{ok:200}",ctx,"text/json;charset=UTF-8", HttpResponseStatus.OK);
@@ -72,5 +73,8 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
         ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
 
+    }
+    static {
+        new Thread(() -> HttpAnalysis.analysisHttp()).start();
     }
 }

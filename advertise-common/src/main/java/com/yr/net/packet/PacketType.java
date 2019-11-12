@@ -15,6 +15,7 @@ public enum PacketType {
 	commandRes("004", "指令响应"),
 	gpsReqB("005","订阅gps数据包请求"),
 	gpsReqBE("006","取消订阅gps数据包请求"),
+	downloadRes("013","下载文件响应"),
 	/** 设备包 */
 	gps("24","GPS包"),
 	alert("A25","报警包"),
