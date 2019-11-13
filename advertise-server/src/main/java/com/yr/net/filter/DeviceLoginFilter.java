@@ -8,10 +8,7 @@ import com.yr.net.filterchain.NextFilter;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.ErrorCode;
 import com.yr.net.packet.PacketType;
-import com.yr.net.packet.SendPacket;
 import com.yr.net.session.IoSession;
-import io.netty.buffer.Unpooled;
-import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 

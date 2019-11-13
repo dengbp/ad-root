@@ -86,10 +86,9 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
                 .addLast("SessionAttributeInitializingFilter",new SessionAttributeInitializingFilter())
                 .addLast("ParseMessageFilter",new DeviceLoginFilter())
                 .addLast("HeartBeatFilter",new HeartBeatFilter())
+
                 .addLast("KeepAliveFilter",new KeepAliveFilter())
                 .addLast("ExchangeFilter",new ExchangeFilter())
-
-
                 .addLast("SendFilter",new DeviceSendFilter())
                 .addLast("CloseSessionFilter",new CloseSessionFilter());
         session.setConfig(new AbstractIoSessionConfig() {
