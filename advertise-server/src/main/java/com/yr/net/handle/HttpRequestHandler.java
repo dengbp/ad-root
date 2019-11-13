@@ -19,10 +19,7 @@ import io.netty.handler.codec.http.*;
 import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -35,8 +32,8 @@ import java.util.concurrent.TimeUnit;
  * @date 2019-11-12 16:27
  */
 @Slf4j
-public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpRequest> {
-    private final List<HttpHandleListener> listeners = new ArrayList<>();
+public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpRequest> implements ObserverAble {
+    private final List<HttpHandleListener> listeners = new Vector<>();
     private final ExecutorService executor;
     /* /index **/
     private final String uri;
@@ -50,10 +47,6 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         this.uri = uri;
          executor = new ThreadPoolExecutor(Runtime.getRuntime().availableProcessors(), Runtime.getRuntime().availableProcessors()+1, 10, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>(),new ThreadPoolExecutor.DiscardOldestPolicy());
         new Thread(() -> consumer()).start();
-    }
-
-    public void addListen(HttpHandleListener listener){
-        listeners.add(listener);
     }
 
     @Override
@@ -108,14 +101,8 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
                     e.printStackTrace();
                 }
             }
-            executor.execute(()->inform(packet));
+            executor.execute(()->notifyObserver(packet));
         }
-    }
-
-    private void inform(AbstractPacket packet){
-        listeners.forEach(listener -> {
-            listener.listen(packet);
-        });
     }
 
     private void response(com.yr.net.http.HttpResponse resp, ChannelHandlerContext ctx,String contentType,
@@ -127,5 +114,22 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
         ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
 
+    }
+
+    @Override
+    public void register(HttpHandleListener listener) {
+        listeners.add(listener);
+    }
+
+    @Override
+    public void unRegister(HttpHandleListener listener) {
+        listeners.remove(listener);
+    }
+
+    @Override
+    public void notifyObserver(AbstractPacket packet) {
+        listeners.forEach(listener -> {
+            listener.listen(packet);
+        });
     }
 }

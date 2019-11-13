@@ -29,7 +29,7 @@ public class HttpServerInitializer extends ChannelInitializer<SocketChannel> {
         pipeline.addLast("httpAggregator",new HttpObjectAggregator(512*1024));
         /* 请求处理器 **/
         HttpRequestHandler httpRequestHandler = new HttpRequestHandler(uri);
-        httpRequestHandler.addListen(new DownloadListener());
+        httpRequestHandler.register(new DownloadListener());
         pipeline.addLast(httpRequestHandler);
 
     }
