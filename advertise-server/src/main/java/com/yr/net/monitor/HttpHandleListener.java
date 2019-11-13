@@ -6,7 +6,7 @@ package com.yr.net.monitor;
  * @Description TODO
  * @date 2019-11-13 11:53
  */
-public interface Listener<T> {
+public interface HttpHandleListener<T> {
 
     /**
      * Description todo

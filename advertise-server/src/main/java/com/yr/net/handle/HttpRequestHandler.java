@@ -1,7 +1,7 @@
 package com.yr.net.handle;
 
 import com.alibaba.fastjson.JSONObject;
-import com.yr.net.monitor.Listener;
+import com.yr.net.monitor.HttpHandleListener;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.Body;
 import com.yr.net.packet.Head;
@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit;
  */
 @Slf4j
 public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpRequest> {
-    private final List<Listener> listeners = new ArrayList<>();
+    private final List<HttpHandleListener> listeners = new ArrayList<>();
     private final ExecutorService executor;
     /* /index **/
     private final String uri;
@@ -52,7 +52,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         new Thread(() -> consumer()).start();
     }
 
-    public void addListen(Listener listener){
+    public void addListen(HttpHandleListener listener){
         listeners.add(listener);
     }
 

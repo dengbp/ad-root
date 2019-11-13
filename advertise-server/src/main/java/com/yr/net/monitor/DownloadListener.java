@@ -26,7 +26,7 @@ import java.util.List;
  * @date 2019-11-13 11:57
  */
 @Slf4j
-public class DownloadListener implements Listener<AbstractPacket>{
+public class DownloadListener implements HttpHandleListener<AbstractPacket> {
     private DeviceInfoMapper deviceInfoMapper = SpringUtil.getBean(DeviceInfoMapper.class);
     @Override
     public void listen(AbstractPacket packet) {
