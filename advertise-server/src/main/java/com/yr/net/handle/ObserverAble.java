@@ -18,7 +18,7 @@ public interface ObserverAble {
      * @param listener listener
      * @return void
      **/
-    void register(HttpHandleListener listener);
+    ObserverAble register(HttpHandleListener listener);
 
     /**
      * Description todo

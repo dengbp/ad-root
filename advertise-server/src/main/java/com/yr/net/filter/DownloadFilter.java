@@ -40,7 +40,7 @@ public class DownloadFilter extends IoFilterAdapter {
 
     @Override
     public void messageReceived(NextFilter nextFilter, IoSession session, AbstractPacket packet) throws Exception {
-        if(PacketType.downloadRes == PacketType.getTypeByCode(packet.getHead().getType())){
+        if(PacketType.download == PacketType.getTypeByCode(packet.getHead().getType())){
             log.info("下载文件成功响应:{}",JSONObject.toJSONString(packet));
         }
         nextFilter.messageReceived(session, packet);

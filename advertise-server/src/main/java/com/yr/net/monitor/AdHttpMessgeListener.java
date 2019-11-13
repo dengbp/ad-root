@@ -1,0 +1,107 @@
+package com.yr.net.monitor;
+
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.yr.net.ad.model.DeviceInfo;
+import com.yr.net.packet.AbstractPacket;
+import com.yr.net.packet.PacketType;
+import com.yr.net.session.AbstractIoSession;
+import com.yr.net.session.SessionFactory;
+import io.netty.buffer.Unpooled;
+import io.netty.channel.Channel;
+import io.netty.util.Attribute;
+import io.netty.util.AttributeKey;
+import io.netty.util.AttributeMap;
+import io.netty.util.CharsetUtil;
+import lombok.extern.slf4j.Slf4j;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * @author dengbp
+ * @ClassName AdHttpMessgeListener
+ * @Description TODO
+ * @date 2019-11-13 11:57
+ */
+@Slf4j
+public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> {
+
+    @Override
+    public void listen(AbstractPacket packet) {
+        List<String> exclude = new ArrayList<>();
+        JSONObject payload = (JSONObject)packet.getBody().getPayload();
+        if(PacketType.getTypeByCode(packet.getHead().getType()) == null){
+            log.warn("不识别报文信息 {}",packet.toString());
+            return;
+        }
+        switch (PacketType.getTypeByCode(packet.getHead().getType())) {
+            case download:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.download);
+                break;
+            case playList:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.playList);
+                break;
+            case subtitleList:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.subtitleList);
+                break;
+            case background:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.background);
+                break;
+            case volume:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.volume);
+                break;
+        }
+    }
+
+
+    /**
+     * @param payload body信息
+     * @param packet  packet信息包
+     * @param exclude 需要被移除的key信息 不希望设备接收的信息
+     * @param type 对应编码
+     */
+    public void dealWithListen(JSONObject payload,AbstractPacket packet,List<String> exclude, PacketType type){
+        JSONArray macAdd = payload.getJSONArray("macAdd");
+        for(int i = 0; i < macAdd.size();i++ ) {
+            List<DeviceInfo> list = this.getDevices(macAdd,i);
+            if(list.size() < 1){
+                log.warn("设备[{}]不存在或已弃用",macAdd.get(i).toString());
+                continue;
+            }
+         getChanel(macAdd,i,list,packet,exclude,type);
+        }
+    }
+
+    /**
+     * 获取通道信息 参数参考AdHttpMessgeListener.dealWithListen
+     * @param macAdd
+     * @param i
+     * @param deviceInfoList
+     * @param packet
+     * @param exclude
+     * @param type
+     */
+    public void getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList,AbstractPacket packet,List<String> exclude, PacketType type){
+        AttributeMap sessionIdMapChannelId = SessionFactory.getAttributeMap();
+        Attribute attribute = sessionIdMapChannelId.attr(AttributeKey.valueOf(deviceInfoList.get(0).getId().toString()));
+        Object channelId = attribute.get();
+        if(channelId == null){
+            log.warn("设备[{}]没有上线",macAdd.get(i).toString());
+            return;
+        }
+        AbstractIoSession abstractIoSession = SessionFactory.get((String) channelId);
+        Channel channel = abstractIoSession.getChannel();
+        channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,type)), CharsetUtil.UTF_8));
+    }
+}

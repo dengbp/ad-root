@@ -115,8 +115,9 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
     }
 
     @Override
-    public void register(HttpHandleListener listener) {
+    public ObserverAble register(HttpHandleListener listener) {
         listeners.add(listener);
+        return this;
     }
 
     @Override

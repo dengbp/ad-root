@@ -1,6 +1,6 @@
 package com.yr.net.handle;
 
-import com.yr.net.monitor.DownloadListener;
+import com.yr.net.monitor.AdHttpMessgeListener;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.ChannelPipeline;
 import io.netty.channel.socket.SocketChannel;
@@ -29,7 +29,9 @@ public class HttpServerInitializer extends ChannelInitializer<SocketChannel> {
         pipeline.addLast("httpAggregator",new HttpObjectAggregator(512*1024));
         /* 请求处理器 **/
         HttpRequestHandler httpRequestHandler = new HttpRequestHandler(uri);
-        httpRequestHandler.register(new DownloadListener());
+        httpRequestHandler.register(new AdHttpMessgeListener())
+        ;
+
         pipeline.addLast(httpRequestHandler);
 
     }
