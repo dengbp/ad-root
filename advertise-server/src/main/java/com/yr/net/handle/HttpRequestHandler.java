@@ -78,6 +78,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
             packet.setHead(head);
             Body body = new Body();
             body.setPayload(payload);
+            packet.setBody(body);
             HttpReqQueue queue = (HttpReqQueue)QueueManager.getQueue(QueueManager.QueueType.HTTP_QUEUE);
             queue.offer(packet);
             response(com.yr.net.http.HttpResponse.success(),ctx,"text/json;charset=UTF-8", HttpResponseStatus.OK);
@@ -90,18 +91,15 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
 
     private void consumer(){
         Queue queue = QueueManager.getQueue(QueueManager.QueueType.HTTP_QUEUE);
+        AbstractPacket packet = null;
         for ( ;; ){
-            AbstractPacket packet = (AbstractPacket) queue.poll();
-            if(packet == null){
-                log.info("queue is empty...");
-                try {
-                    Thread.sleep(3000);
-                    continue;
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+            try {
+                packet = (AbstractPacket) queue.take();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
-            executor.execute(()->notifyObserver(packet));
+            AbstractPacket finalPacket = packet;
+            executor.execute(()->notifyObserver(finalPacket));
         }
     }
 
