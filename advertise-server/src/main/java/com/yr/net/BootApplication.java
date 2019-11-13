@@ -31,6 +31,7 @@ public class BootApplication {
     static Logger log = LoggerFactory.getLogger(BootApplication.class);
     private static int DEVICE_PORT = 9001;
     private static int HTTP_PORT = 8081;
+    private static String uri = "/index";
 
     /**
      * The entry point of application.
@@ -44,6 +45,7 @@ public class BootApplication {
         if (propertiesConfig!=null){
             DEVICE_PORT = propertiesConfig.getPort().getDevice();
             HTTP_PORT = propertiesConfig.getPort().getHttp();
+            uri = propertiesConfig.getHttp_uri()==null?uri:propertiesConfig.getHttp_uri();
         }
         log.info("begin start server...");
         Thread deviceServerT = new Thread(() -> {
@@ -52,7 +54,7 @@ public class BootApplication {
         }, "deviceServerT");
         deviceServerT.start();
         Thread appServerT = new Thread(() -> {
-            AbstractServer appServer = new HttpServer(HTTP_PORT);
+            AbstractServer appServer = new HttpServer(HTTP_PORT, uri);
             appServer.start();
         }, "appServerT");
         appServerT.start();

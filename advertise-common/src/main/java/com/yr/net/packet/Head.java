@@ -34,7 +34,7 @@ public class Head {
     private long time;
 
     /** 版本号，当前版本：1.0 */
-    private String version;
+    private final String version = "1.0";
 
     /** payload 大小 */
     private int length;
@@ -43,10 +43,10 @@ public class Head {
     private String payloadEndTag;
     /** 服务端响应给终端的异常码ErrorCode*/
     private String statusCode;
-    /** 相应结果对statusCode描述 */
-    private String desc;
+    /** 包序列,响应包seq一样 */
+    private Long seq;
 
-    public Head(long packetId, int packetSize, String contentCode, Long createTime, Long id, String type, String from, String to, long time, String version, int length, String payloadEndTag, String statusCode) {
+    public Head(long packetId, int packetSize, String contentCode, Long createTime, Long id, String type, String from, String to, long time,  int length, String payloadEndTag, String statusCode) {
         this.packetId = packetId;
         this.packetSize = packetSize;
         this.contentCode = contentCode;
@@ -56,7 +56,6 @@ public class Head {
         this.from = from;
         this.to = to;
         this.time = time;
-        this.version = version;
         this.length = length;
         this.payloadEndTag = payloadEndTag;
         this.statusCode = statusCode;

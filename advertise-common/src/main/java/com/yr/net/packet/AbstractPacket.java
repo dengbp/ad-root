@@ -44,7 +44,6 @@ public class AbstractPacket implements Packet{
 	public static Packet createFailPacket(long packetId,ErrorCode errorCode){
 		Head head = new Head();
 		head.setStatusCode(errorCode.getCode());
-		head.setDesc(errorCode.getDesc());
 		Packet packet = new SendPacket();
 		((SendPacket) packet).setHead(head);
 		return packet;
@@ -53,7 +52,6 @@ public class AbstractPacket implements Packet{
 	public static Packet createSuccessPacket(long packetId){
 		Head head = new Head();
 		head.setStatusCode(ErrorCode.success.getCode());
-		head.setDesc(ErrorCode.success.getDesc());
 		Packet packet = new SendPacket();
 		((SendPacket)packet).setHead(head);
 		return packet;

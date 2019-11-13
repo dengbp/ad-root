@@ -268,6 +268,12 @@ public class DateUtil {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
     return sdf.format(getCurrentDateTime());
   }
+
+  public static Long getCurrentDateTimeToLong() {
+    SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+    return new Long(sdf.format(getCurrentDateTime()));
+  }
+
   public static String getCurrentDateTimeToStr2() {
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     return sdf.format(getCurrentDateTime());
@@ -581,7 +587,6 @@ public class DateUtil {
 
   /**
    * @Description：判断2个时间是否在同一天
-   * @param args: 返回结果描述
    * @return void: 返回值类型
    * @throws
    */
@@ -665,14 +670,15 @@ public class DateUtil {
   /** 
    * 时间戳转换成日期格式字符串 
    * @param seconds 精确到秒的字符串 
-   * @param formatStr 
-   * @return 
+   * @return
    */  
   public static String timeStamp2Date(String seconds,String format) {  
       if(seconds == null || seconds.isEmpty() || seconds.equals("null")){  
           return "";  
       }  
-      if(format == null || format.isEmpty()) format = "yyyy-MM-dd HH:mm:ss";  
+      if(format == null || format.isEmpty()){
+        format = "yyyy-MM-dd HH:mm:ss";
+      }
       SimpleDateFormat sdf = new SimpleDateFormat(format);
       if(seconds.length()==10){
     	  seconds+="000";
@@ -682,8 +688,7 @@ public class DateUtil {
   
   /** 
    * 日期格式字符串转换成时间戳 
-   * @param date 字符串日期 
-   * @param format 如：yyyy-MM-dd HH:mm:ss 
+   * @param format 如：yyyy-MM-dd HH:mm:ss
    * @return 
    */  
   public static String date2TimeStamp(String date_str,String format){  
