@@ -1,26 +1,12 @@
 package com.yr.net.filter;
 
-import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.yr.net.filterchain.IoFilterAdapter;
 import com.yr.net.filterchain.NextFilter;
-import com.yr.net.packet.*;
-import com.yr.net.queue.HttpReqQueue;
-import com.yr.net.queue.Queue;
-import com.yr.net.queue.QueueManager;
-import com.yr.net.session.AbstractIoSession;
+import com.yr.net.packet.AbstractPacket;
+import com.yr.net.packet.PacketType;
 import com.yr.net.session.IoSession;
-import com.yr.net.session.SessionFactory;
-import io.netty.buffer.Unpooled;
-import io.netty.channel.Channel;
-import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
-import io.netty.util.Attribute;
-import io.netty.util.AttributeKey;
-import io.netty.util.AttributeMap;
-import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
-
-import java.util.concurrent.TimeUnit;
 
 @Slf4j
 public class DownloadFilter extends IoFilterAdapter {
