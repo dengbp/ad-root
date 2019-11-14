@@ -31,10 +31,6 @@ public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> 
     public void listen(AbstractPacket packet) {
         List<String> exclude = new ArrayList<>();
         JSONObject payload = (JSONObject)packet.getBody().getPayload();
-        if(PacketType.getTypeByCode(packet.getHead().getType()) == null){
-            log.warn("不识别报文信息 {}",packet.toString());
-            return;
-        }
         switch (PacketType.getTypeByCode(packet.getHead().getType())) {
             case download:
                 exclude.clear();
@@ -61,6 +57,9 @@ public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> 
                 exclude.add("macAdd");
                 dealWithListen(payload,packet,exclude, PacketType.volume);
                 break;
+                default:
+                    log.warn("unavailable packet[{}]",packet.toString());
+                    break;
         }
     }
 

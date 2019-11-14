@@ -8,18 +8,8 @@ import com.yr.net.ad.model.DeviceInfoCriteria;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.Packet;
 import com.yr.net.packet.PacketType;
-import com.yr.net.session.AbstractIoSession;
-import com.yr.net.session.SessionFactory;
 import com.yr.net.util.SpringUtil;
-import io.netty.buffer.Unpooled;
-import io.netty.channel.Channel;
-import io.netty.util.Attribute;
-import io.netty.util.AttributeKey;
-import io.netty.util.AttributeMap;
-import io.netty.util.CharsetUtil;
-import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -66,28 +56,5 @@ public interface HttpHandleListener<T> {
         criteria.andMacAddEqualTo(macAdd.get(i).toString());
         criteria.andEnabledEqualTo(new Byte("1"));
         return deviceInfoMapper.selectByExample(deviceInfoCriteria);
-    }
-
-    default void tests(JSONArray macAdd, AbstractPacket packet){
-        for(int i = 0; i < macAdd.size();i++ ) {
-            List<DeviceInfo> list = this.getDevices(macAdd,0);
-            if(list.size() < 1){
-    //            log.warn("设备[{}]不存在或已弃用",macAdd.get(i).toString());
-                continue;
-            }
-            AttributeMap sessionIdMapChannelId = SessionFactory.getAttributeMap();
-            Attribute attribute = sessionIdMapChannelId.attr(AttributeKey.valueOf(list.get(0).getId().toString()));
-            Object channelId = attribute.get();
-            if(channelId == null){
-    //            log.warn("设备[{}]没有上线",macAdd.get(i).toString());
-                continue;
-            }
-            AbstractIoSession abstractIoSession = SessionFactory.get((String) channelId);
-            Channel channel = abstractIoSession.getChannel();
-            List<String> exclude = new ArrayList<>();
-            exclude.add("macAdd");
-            channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,PacketType.playList)), CharsetUtil.UTF_8));
-        }
-
     }
 }
