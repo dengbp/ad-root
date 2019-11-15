@@ -61,6 +61,51 @@ public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> 
                 exclude.add("macAdd");
                 dealWithListen(payload,packet,exclude, PacketType.volume);
                 break;
+            case play:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.play);
+                break;
+            case pause:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.pause);
+                break;
+            case reset:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.reset);
+                break;
+            case obtainVolume:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.obtainVolume);
+                break;
+            case obtainPlayList:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.obtainPlayList);
+                break;
+            case obtainVideo:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.obtainVideo);
+                break;
+            case deleteVideo:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.deleteVideo);
+                break;
+            case obtainSubtitle:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.obtainSubtitle);
+                break;
+            case obtainBackground:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.obtainBackground);
+                break;
                 default:
                     log.warn("unavailable packet[{}]",packet.toString());
                     break;
