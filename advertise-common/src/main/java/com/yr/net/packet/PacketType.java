@@ -29,6 +29,7 @@ public enum PacketType {
 	deleteVideo("012","删除视频下发"),
 	obtainSubtitle("015","字幕获取下发"),
 	obtainBackground("017","背光获取下发"),
+	obtainCaptureScreen("024","截屏获取下发"),
 
 	/** 设备包 */
 	gps("24","GPS包"),

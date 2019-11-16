@@ -106,6 +106,10 @@ public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> 
                 exclude.add("macAdd");
                 dealWithListen(payload,packet,exclude, PacketType.obtainBackground);
                 break;
+            case obtainCaptureScreen:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.obtainBackground);
                 default:
                     log.warn("unavailable packet[{}]",packet.toString());
                     break;
