@@ -1,5 +1,6 @@
 package com.yr.net;
 
+import com.yr.net.packet.PacketType;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFuture;
@@ -10,6 +11,7 @@ import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioSocketChannel;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
+import org.junit.Test;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -85,5 +87,11 @@ public class TcpClient {
         } finally {
             group.shutdownGracefully().sync();
         }
+    }
+
+    @Test
+    public void tessst(){
+        PacketType typeByCode = PacketType.getTypeByCode("003");
+
     }
 }
