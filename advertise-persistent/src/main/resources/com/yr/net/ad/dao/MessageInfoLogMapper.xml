@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yr.net.ad.dao.MessageInfoLogMapper" >
+  <resultMap id="BaseResultMap" type="com.yr.net.ad.model.MessageInfoLog" >
+    <id column="message_id" property="messageId" jdbcType="BIGINT" />
+    <result column="http_message" property="httpMessage" jdbcType="VARCHAR" />
+    <result column="payload" property="payload" jdbcType="VARCHAR" />
+    <result column="type" property="type" jdbcType="VARCHAR" />
+    <result column="status_code" property="statusCode" jdbcType="VARCHAR" />
+    <result column="source_code" property="sourceCode" jdbcType="VARCHAR" />
+    <result column="session_id" property="sessionId" jdbcType="VARCHAR" />
+    <result column="packet_id" property="packetId" jdbcType="VARCHAR" />
+    <result column="seq" property="seq" jdbcType="VARCHAR" />
+    <result column="content_code" property="contentCode" jdbcType="VARCHAR" />
+    <result column="mac_add" property="macAdd" jdbcType="VARCHAR" />
+    <result column="version" property="version" jdbcType="VARCHAR" />
+    <result column="pack_size" property="packSize" jdbcType="INTEGER" />
+    <result column="create_time" property="createTime" jdbcType="VARCHAR" />
+    <result column="send_time" property="sendTime" jdbcType="VARCHAR" />
+    <result column="update_time" property="updateTime" jdbcType="VARCHAR" />
+    <result column="remark" property="remark" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    message_id, http_message, payload, type, status_code, source_code, session_id, packet_id, 
+    seq, content_code, mac_add, version, pack_size, create_time, send_time, update_time, 
+    remark
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.MessageInfoLogCriteria" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from message_info_log
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from message_info_log
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long" >
+    delete from message_info_log
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.yr.net.ad.model.MessageInfoLogCriteria" >
+    delete from message_info_log
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.yr.net.ad.model.MessageInfoLog" >
+    insert into message_info_log (message_id, http_message, payload, 
+      type, status_code, source_code, 
+      session_id, packet_id, seq, 
+      content_code, mac_add, version, 
+      pack_size, create_time, send_time, 
+      update_time, remark)
+    values (#{messageId,jdbcType=BIGINT}, #{httpMessage,jdbcType=VARCHAR}, #{payload,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{statusCode,jdbcType=VARCHAR}, #{sourceCode,jdbcType=VARCHAR}, 
+      #{sessionId,jdbcType=VARCHAR}, #{packetId,jdbcType=VARCHAR}, #{seq,jdbcType=VARCHAR}, 
+      #{contentCode,jdbcType=VARCHAR}, #{macAdd,jdbcType=VARCHAR}, #{version,jdbcType=VARCHAR}, 
+      #{packSize,jdbcType=INTEGER}, #{createTime,jdbcType=VARCHAR}, #{sendTime,jdbcType=VARCHAR}, 
+      #{updateTime,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.yr.net.ad.model.MessageInfoLog" >
+    insert into message_info_log
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="messageId != null" >
+        message_id,
+      </if>
+      <if test="httpMessage != null" >
+        http_message,
+      </if>
+      <if test="payload != null" >
+        payload,
+      </if>
+      <if test="type != null" >
+        type,
+      </if>
+      <if test="statusCode != null" >
+        status_code,
+      </if>
+      <if test="sourceCode != null" >
+        source_code,
+      </if>
+      <if test="sessionId != null" >
+        session_id,
+      </if>
+      <if test="packetId != null" >
+        packet_id,
+      </if>
+      <if test="seq != null" >
+        seq,
+      </if>
+      <if test="contentCode != null" >
+        content_code,
+      </if>
+      <if test="macAdd != null" >
+        mac_add,
+      </if>
+      <if test="version != null" >
+        version,
+      </if>
+      <if test="packSize != null" >
+        pack_size,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="sendTime != null" >
+        send_time,
+      </if>
+      <if test="updateTime != null" >
+        update_time,
+      </if>
+      <if test="remark != null" >
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="messageId != null" >
+        #{messageId,jdbcType=BIGINT},
+      </if>
+      <if test="httpMessage != null" >
+        #{httpMessage,jdbcType=VARCHAR},
+      </if>
+      <if test="payload != null" >
+        #{payload,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="statusCode != null" >
+        #{statusCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceCode != null" >
+        #{sourceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sessionId != null" >
+        #{sessionId,jdbcType=VARCHAR},
+      </if>
+      <if test="packetId != null" >
+        #{packetId,jdbcType=VARCHAR},
+      </if>
+      <if test="seq != null" >
+        #{seq,jdbcType=VARCHAR},
+      </if>
+      <if test="contentCode != null" >
+        #{contentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="macAdd != null" >
+        #{macAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="version != null" >
+        #{version,jdbcType=VARCHAR},
+      </if>
+      <if test="packSize != null" >
+        #{packSize,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="sendTime != null" >
+        #{sendTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null" >
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.yr.net.ad.model.MessageInfoLogCriteria" resultType="java.lang.Integer" >
+    select count(*) from message_info_log
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update message_info_log
+    <set >
+      <if test="record.messageId != null" >
+        message_id = #{record.messageId,jdbcType=BIGINT},
+      </if>
+      <if test="record.httpMessage != null" >
+        http_message = #{record.httpMessage,jdbcType=VARCHAR},
+      </if>
+      <if test="record.payload != null" >
+        payload = #{record.payload,jdbcType=VARCHAR},
+      </if>
+      <if test="record.type != null" >
+        type = #{record.type,jdbcType=VARCHAR},
+      </if>
+      <if test="record.statusCode != null" >
+        status_code = #{record.statusCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.sourceCode != null" >
+        source_code = #{record.sourceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.sessionId != null" >
+        session_id = #{record.sessionId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.packetId != null" >
+        packet_id = #{record.packetId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.seq != null" >
+        seq = #{record.seq,jdbcType=VARCHAR},
+      </if>
+      <if test="record.contentCode != null" >
+        content_code = #{record.contentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.macAdd != null" >
+        mac_add = #{record.macAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="record.version != null" >
+        version = #{record.version,jdbcType=VARCHAR},
+      </if>
+      <if test="record.packSize != null" >
+        pack_size = #{record.packSize,jdbcType=INTEGER},
+      </if>
+      <if test="record.createTime != null" >
+        create_time = #{record.createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.sendTime != null" >
+        send_time = #{record.sendTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.updateTime != null" >
+        update_time = #{record.updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark != null" >
+        remark = #{record.remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update message_info_log
+    set message_id = #{record.messageId,jdbcType=BIGINT},
+      http_message = #{record.httpMessage,jdbcType=VARCHAR},
+      payload = #{record.payload,jdbcType=VARCHAR},
+      type = #{record.type,jdbcType=VARCHAR},
+      status_code = #{record.statusCode,jdbcType=VARCHAR},
+      source_code = #{record.sourceCode,jdbcType=VARCHAR},
+      session_id = #{record.sessionId,jdbcType=VARCHAR},
+      packet_id = #{record.packetId,jdbcType=VARCHAR},
+      seq = #{record.seq,jdbcType=VARCHAR},
+      content_code = #{record.contentCode,jdbcType=VARCHAR},
+      mac_add = #{record.macAdd,jdbcType=VARCHAR},
+      version = #{record.version,jdbcType=VARCHAR},
+      pack_size = #{record.packSize,jdbcType=INTEGER},
+      create_time = #{record.createTime,jdbcType=VARCHAR},
+      send_time = #{record.sendTime,jdbcType=VARCHAR},
+      update_time = #{record.updateTime,jdbcType=VARCHAR},
+      remark = #{record.remark,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.yr.net.ad.model.MessageInfoLog" >
+    update message_info_log
+    <set >
+      <if test="httpMessage != null" >
+        http_message = #{httpMessage,jdbcType=VARCHAR},
+      </if>
+      <if test="payload != null" >
+        payload = #{payload,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="statusCode != null" >
+        status_code = #{statusCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceCode != null" >
+        source_code = #{sourceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sessionId != null" >
+        session_id = #{sessionId,jdbcType=VARCHAR},
+      </if>
+      <if test="packetId != null" >
+        packet_id = #{packetId,jdbcType=VARCHAR},
+      </if>
+      <if test="seq != null" >
+        seq = #{seq,jdbcType=VARCHAR},
+      </if>
+      <if test="contentCode != null" >
+        content_code = #{contentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="macAdd != null" >
+        mac_add = #{macAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="version != null" >
+        version = #{version,jdbcType=VARCHAR},
+      </if>
+      <if test="packSize != null" >
+        pack_size = #{packSize,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null" >
+        create_time = #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="sendTime != null" >
+        send_time = #{sendTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null" >
+        update_time = #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.yr.net.ad.model.MessageInfoLog" >
+    update message_info_log
+    set http_message = #{httpMessage,jdbcType=VARCHAR},
+      payload = #{payload,jdbcType=VARCHAR},
+      type = #{type,jdbcType=VARCHAR},
+      status_code = #{statusCode,jdbcType=VARCHAR},
+      source_code = #{sourceCode,jdbcType=VARCHAR},
+      session_id = #{sessionId,jdbcType=VARCHAR},
+      packet_id = #{packetId,jdbcType=VARCHAR},
+      seq = #{seq,jdbcType=VARCHAR},
+      content_code = #{contentCode,jdbcType=VARCHAR},
+      mac_add = #{macAdd,jdbcType=VARCHAR},
+      version = #{version,jdbcType=VARCHAR},
+      pack_size = #{packSize,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=VARCHAR},
+      send_time = #{sendTime,jdbcType=VARCHAR},
+      update_time = #{updateTime,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR}
+    where message_id = #{messageId,jdbcType=BIGINT}
+  </update>
+  <select resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.MessageInfoLogCriteria" id="selectByExampleWithRowbounds" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from message_info_log
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+  </select>
+</mapper>
