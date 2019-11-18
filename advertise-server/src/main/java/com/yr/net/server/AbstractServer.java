@@ -2,6 +2,7 @@ package com.yr.net.server;
 
 import com.yr.net.handle.DeviceServerInHandler;
 import com.yr.net.handle.DeviceServerOutHandler;
+import com.yr.net.monitor.TcpCommandListener;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelInitializer;
@@ -15,6 +16,8 @@ import io.netty.handler.logging.LoggingHandler;
 import io.netty.handler.timeout.IdleStateHandler;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -38,19 +41,21 @@ public abstract class AbstractServer {
         EventLoopGroup childGroup = new NioEventLoopGroup();
         try {
             ServerBootstrap b = new ServerBootstrap();
+            DeviceServerInHandler deviceServerInHandler = new DeviceServerInHandler("DeviceServerInHandler");
             b.group(parentGroup, childGroup)
                     .channel(NioServerSocketChannel.class)
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
                             ch.pipeline().addLast(new IdleStateHandler(TIME_OUT, 5*60, 5*60, TimeUnit.SECONDS))
-                                    .addLast(new DeviceServerInHandler("DeviceServerInHandler"),new LoggingHandler(LogLevel.INFO))
+                                    .addLast(deviceServerInHandler,new LoggingHandler(LogLevel.INFO))
                                     .addLast(new DeviceServerOutHandler("DeviceServerOutHandler"),new LoggingHandler(LogLevel.INFO))
                                      ;
                         }
                     })
                     .option(ChannelOption.SO_BACKLOG, SO_BACKLOG)
                     .childOption(ChannelOption.SO_KEEPALIVE, true);
+            deviceServerInHandler.register(new TcpCommandListener());
             log.info("TCP服务启动成功：监听端口：{}", port);
             // Bind and start to accept incoming connections.
             ChannelFuture f = b.bind(port).sync();

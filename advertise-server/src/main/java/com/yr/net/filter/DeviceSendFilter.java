@@ -4,6 +4,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.yr.net.filterchain.IoFilterAdapter;
 import com.yr.net.filterchain.NextFilter;
 import com.yr.net.packet.AbstractPacket;
+import com.yr.net.queue.QueueManager;
+import com.yr.net.queue.TcpCommandQueue;
 import com.yr.net.session.IoSession;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
@@ -27,5 +29,7 @@ public class DeviceSendFilter extends IoFilterAdapter {
         log.info("服务器发送内容：{}",message);
         session.getChannel().writeAndFlush(Unpooled.copiedBuffer(new String(message), CharsetUtil.UTF_8));
         //nextFilter.messageSent(session,packet);
+        TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
+        queue.offer(packet);
     }
 }

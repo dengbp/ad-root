@@ -3,22 +3,23 @@ package com.yr.net.handle;
 import com.alibaba.fastjson.JSONObject;
 import com.yr.net.authority.DeviceConnectAuth;
 import com.yr.net.monitor.BeanServer;
-import com.yr.net.packet.*;
-import com.yr.net.session.AbstractIoSession;
+import com.yr.net.packet.AbstractPacket;
+import com.yr.net.packet.ErrorCode;
+import com.yr.net.packet.ReceivePacket;
+import com.yr.net.queue.QueueManager;
+import com.yr.net.queue.TcpCommandQueue;
 import com.yr.net.session.SessionFactory;
-import com.yr.net.util.UUIdGenerator;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelHandlerContext;
-import io.netty.channel.ChannelInboundHandlerAdapter;
-import io.netty.handler.timeout.IdleState;
-import io.netty.handler.timeout.IdleStateEvent;
-import io.netty.util.AttributeKey;
 import io.netty.util.CharsetUtil;
 import io.netty.util.ReferenceCountUtil;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 /**
  * The type Device server handler.
@@ -29,12 +30,14 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @date 2018 /12/24 上午10:06
  */
 @Slf4j
-public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter {
-
+public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
     private final String name;
+    private final ExecutorService executor;
 
     public DeviceServerInHandler(String name) {
         this.name = name;
+        executor = new ThreadPoolExecutor(Runtime.getRuntime().availableProcessors(), Runtime.getRuntime().availableProcessors()+1, 10, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>(),new ThreadPoolExecutor.DiscardOldestPolicy());
+        new Thread(() -> consumer(executor,QueueManager.QueueType.TCP_COMMAND_QUEUE)).start();
     }
 
     @Override
@@ -81,6 +84,8 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter 
                 ctx.channel().writeAndFlush(Unpooled.copiedBuffer(authResp, CharsetUtil.UTF_8));
                 log.info("认证失败响应:{}",authResp);
             }
+            TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
+            queue.offer(packet);
         }catch (Exception e){
             e.printStackTrace();
             log.error("数据包转换异常：{}",e.getMessage());

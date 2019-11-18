@@ -11,6 +11,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class QueueManager {
 
     private static volatile AtomicReference<HttpReqQueue> httpReqQueueAtomicReference = new AtomicReference<>();
+    private static volatile AtomicReference<TcpCommandQueue> tcpCommandQueueAtomicReference = new AtomicReference<>();
 
 
     public static Queue getQueue(QueueType type){
@@ -18,11 +19,16 @@ public final class QueueManager {
             httpReqQueueAtomicReference.compareAndSet(null,new HttpReqQueue());
             return httpReqQueueAtomicReference.get();
         }
+        if(QueueType.TCP_COMMAND_QUEUE==type){
+            tcpCommandQueueAtomicReference.compareAndSet(null,new TcpCommandQueue());
+            return tcpCommandQueueAtomicReference.get();
+        }
         return null;
     }
 
     public enum QueueType{
-        HTTP_QUEUE;
+        HTTP_QUEUE,
+        TCP_COMMAND_QUEUE;
 
     }
 }

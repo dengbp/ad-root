@@ -1,7 +1,11 @@
 package com.yr.net.handle;
 
-import com.yr.net.monitor.HttpHandleListener;
+import com.yr.net.monitor.HandleListener;
 import com.yr.net.packet.AbstractPacket;
+import com.yr.net.queue.Queue;
+import com.yr.net.queue.QueueManager;
+
+import java.util.concurrent.ExecutorService;
 
 /**
  * @author dengbp
@@ -11,31 +15,54 @@ import com.yr.net.packet.AbstractPacket;
  */
 public interface ObserverAble {
 
-    /**
-     * Description todo
-     * @Author dengbp
-     * @Date 7:34 PM 2019/3/21
-     * @param listener listener
-     * @return void
-     **/
-    ObserverAble register(HttpHandleListener listener);
+
 
     /**
-     * Description todo
+     * Description register
+     * @param listener	 listener
+     * @return com.yr.net.handle.ObserverAble
      * @Author dengbp
-     * @Date 7:35 PM 2019/3/21
-     * @param listener listener
-     * @return void
+     * @Date 15:37 2019-11-18
      **/
-    void unRegister(HttpHandleListener listener);
+    ObserverAble register(HandleListener listener);
 
     /**
-     * Description todo
+     * Description unRegister
+     * @param listener	 listener
+     * @Author dengbp
+     * @Date 15:37 2019-11-18
+     **/
+    void unRegister(HandleListener listener);
+
+    /**
+     * Description notifyObserver
      * @param packet	packet
-     * @return void void
      * @Author dengbp
-     * @Date 16:57 2019-11-13
+     * @Date 15:38 2019-11-18
      **/
     void notifyObserver(AbstractPacket packet);
 
+    /**
+     * Description consumer
+     * @param executor	 executor
+     * @param type	 type
+     * @Author dengbp
+     * @Date 15:38 2019-11-18
+     **/
+    default void consumer(ExecutorService executor,QueueManager.QueueType type){
+        if (executor==null){
+            throw new NullPointerException("parameter executor is null...");
+        }
+        Queue queue = QueueManager.getQueue(type);
+        AbstractPacket packet = null;
+        for ( ;; ){
+            try {
+                packet = (AbstractPacket) queue.take();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            AbstractPacket finalPacket = packet;
+            executor.execute(()->notifyObserver(finalPacket));
+        }
+    }
 }

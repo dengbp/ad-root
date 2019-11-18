@@ -47,6 +47,7 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
         com.yr.net.ad.model.DeviceInfo temp = new com.yr.net.ad.model.DeviceInfo();
         /** 判断该设备是否在数据库中存在 */
         if (authorization(channel.id().asLongText(), macAddr,TerminalType.DEVICE,temp)) {
+            packet.getHead().setSessionID(temp.getId());
             AbstractIoSession session = this.initSession(channel,temp.getId());
             if (session == null){
                 return false;

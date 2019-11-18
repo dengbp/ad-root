@@ -18,7 +18,7 @@ import java.util.List;
  * @Description TODO
  * @date 2019-11-13 11:53
  */
-public interface HttpHandleListener<T> {
+public interface HandleListener<T> {
 
     /**
      * Description todo

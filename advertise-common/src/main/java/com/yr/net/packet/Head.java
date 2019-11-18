@@ -45,6 +45,8 @@ public class Head {
     private String statusCode;
     /** 包序列,响应包seq一样 */
     private Long seq;
+    /** 对应设备主键 */
+    private Long sessionID;
 
     public Head(long packetId, int packetSize, String contentCode, Long createTime, Long id, String type, String from, String to, long time,  int length, String payloadEndTag, String statusCode) {
         this.packetId = packetId;

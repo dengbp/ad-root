@@ -5,6 +5,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.yr.net.ad.model.DeviceInfo;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.PacketType;
+import com.yr.net.queue.QueueManager;
+import com.yr.net.queue.TcpCommandQueue;
 import com.yr.net.session.AbstractIoSession;
 import com.yr.net.session.SessionFactory;
 import io.netty.buffer.Unpooled;
@@ -25,7 +27,7 @@ import java.util.List;
  * @date 2019-11-13 11:57
  */
 @Slf4j
-public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> {
+public class HttpCommandListener implements HandleListener<AbstractPacket> {
 
     @Override
     public void listen(AbstractPacket packet) {
@@ -152,7 +154,9 @@ public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> 
      */
     public void getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList,AbstractPacket packet,List<String> exclude, PacketType type){
         AttributeMap sessionIdMapChannelId = SessionFactory.getAttributeMap();
-        Attribute attribute = sessionIdMapChannelId.attr(AttributeKey.valueOf(deviceInfoList.get(0).getId().toString()));
+        Long id = deviceInfoList.get(0).getId();
+        packet.getHead().setSessionID(id);
+        Attribute attribute = sessionIdMapChannelId.attr(AttributeKey.valueOf(id.toString()));
         Object channelId = attribute.get();
         if(channelId == null){
             log.warn("设备[{}]没有上线",macAdd.get(i).toString());
@@ -161,5 +165,7 @@ public class AdHttpMessgeListener implements HttpHandleListener<AbstractPacket> 
         AbstractIoSession abstractIoSession = SessionFactory.get((String) channelId);
         Channel channel = abstractIoSession.getChannel();
         channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,type)), CharsetUtil.UTF_8));
+        TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
+        queue.offer(packet);
     }
 }

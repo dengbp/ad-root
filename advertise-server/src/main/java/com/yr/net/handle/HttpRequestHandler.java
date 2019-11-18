@@ -1,12 +1,11 @@
 package com.yr.net.handle;
 
 import com.alibaba.fastjson.JSONObject;
-import com.yr.net.monitor.HttpHandleListener;
+import com.yr.net.monitor.HandleListener;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.Body;
 import com.yr.net.packet.Head;
 import com.yr.net.queue.HttpReqQueue;
-import com.yr.net.queue.Queue;
 import com.yr.net.queue.QueueManager;
 import com.yr.net.util.DateUtil;
 import com.yr.net.util.UUIdGenerator;
@@ -33,7 +32,8 @@ import java.util.concurrent.TimeUnit;
  */
 @Slf4j
 public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpRequest> implements ObserverAble {
-    private final List<HttpHandleListener> listeners = new Vector<>();
+
+    private final List<HandleListener> listeners = new Vector<>();
     private final ExecutorService executor;
     /* /index **/
     private final String uri;
@@ -46,7 +46,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
     public HttpRequestHandler(String uri){
         this.uri = uri;
          executor = new ThreadPoolExecutor(Runtime.getRuntime().availableProcessors(), Runtime.getRuntime().availableProcessors()+1, 10, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>(),new ThreadPoolExecutor.DiscardOldestPolicy());
-        new Thread(() -> consumer()).start();
+        new Thread(() -> consumer(executor,QueueManager.QueueType.HTTP_QUEUE)).start();
     }
 
     @Override
@@ -89,20 +89,6 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         }
     }
 
-    private void consumer(){
-        Queue queue = QueueManager.getQueue(QueueManager.QueueType.HTTP_QUEUE);
-        AbstractPacket packet = null;
-        for ( ;; ){
-            try {
-                packet = (AbstractPacket) queue.take();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            AbstractPacket finalPacket = packet;
-            executor.execute(()->notifyObserver(finalPacket));
-        }
-    }
-
     private void response(com.yr.net.http.HttpResponse resp, ChannelHandlerContext ctx,String contentType,
                           HttpResponseStatus status){
         FullHttpResponse response = new DefaultFullHttpResponse(
@@ -114,14 +100,15 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
 
     }
 
+
     @Override
-    public ObserverAble register(HttpHandleListener listener) {
+    public ObserverAble register(HandleListener listener) {
         listeners.add(listener);
         return this;
     }
 
     @Override
-    public void unRegister(HttpHandleListener listener) {
+    public void unRegister(HandleListener listener) {
         listeners.remove(listener);
     }
 
