@@ -164,76 +164,6 @@ public class MessageInfoLogCriteria {
             return (Criteria) this;
         }
 
-        public Criteria andHttpMessageIsNull() {
-            addCriterion("http_message is null");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageIsNotNull() {
-            addCriterion("http_message is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageEqualTo(String value) {
-            addCriterion("http_message =", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageNotEqualTo(String value) {
-            addCriterion("http_message <>", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageGreaterThan(String value) {
-            addCriterion("http_message >", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageGreaterThanOrEqualTo(String value) {
-            addCriterion("http_message >=", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageLessThan(String value) {
-            addCriterion("http_message <", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageLessThanOrEqualTo(String value) {
-            addCriterion("http_message <=", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageLike(String value) {
-            addCriterion("http_message like", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageNotLike(String value) {
-            addCriterion("http_message not like", value, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageIn(List<String> values) {
-            addCriterion("http_message in", values, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageNotIn(List<String> values) {
-            addCriterion("http_message not in", values, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageBetween(String value1, String value2) {
-            addCriterion("http_message between", value1, value2, "httpMessage");
-            return (Criteria) this;
-        }
-
-        public Criteria andHttpMessageNotBetween(String value1, String value2) {
-            addCriterion("http_message not between", value1, value2, "httpMessage");
-            return (Criteria) this;
-        }
-
         public Criteria andPayloadIsNull() {
             addCriterion("payload is null");
             return (Criteria) this;
@@ -441,76 +371,6 @@ public class MessageInfoLogCriteria {
 
         public Criteria andStatusCodeNotBetween(String value1, String value2) {
             addCriterion("status_code not between", value1, value2, "statusCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeIsNull() {
-            addCriterion("source_code is null");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeIsNotNull() {
-            addCriterion("source_code is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeEqualTo(String value) {
-            addCriterion("source_code =", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeNotEqualTo(String value) {
-            addCriterion("source_code <>", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeGreaterThan(String value) {
-            addCriterion("source_code >", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeGreaterThanOrEqualTo(String value) {
-            addCriterion("source_code >=", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeLessThan(String value) {
-            addCriterion("source_code <", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeLessThanOrEqualTo(String value) {
-            addCriterion("source_code <=", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeLike(String value) {
-            addCriterion("source_code like", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeNotLike(String value) {
-            addCriterion("source_code not like", value, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeIn(List<String> values) {
-            addCriterion("source_code in", values, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeNotIn(List<String> values) {
-            addCriterion("source_code not in", values, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeBetween(String value1, String value2) {
-            addCriterion("source_code between", value1, value2, "sourceCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeNotBetween(String value1, String value2) {
-            addCriterion("source_code not between", value1, value2, "sourceCode");
             return (Criteria) this;
         }
 
@@ -794,76 +654,6 @@ public class MessageInfoLogCriteria {
             return (Criteria) this;
         }
 
-        public Criteria andMacAddIsNull() {
-            addCriterion("mac_add is null");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddIsNotNull() {
-            addCriterion("mac_add is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddEqualTo(String value) {
-            addCriterion("mac_add =", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddNotEqualTo(String value) {
-            addCriterion("mac_add <>", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddGreaterThan(String value) {
-            addCriterion("mac_add >", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddGreaterThanOrEqualTo(String value) {
-            addCriterion("mac_add >=", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddLessThan(String value) {
-            addCriterion("mac_add <", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddLessThanOrEqualTo(String value) {
-            addCriterion("mac_add <=", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddLike(String value) {
-            addCriterion("mac_add like", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddNotLike(String value) {
-            addCriterion("mac_add not like", value, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddIn(List<String> values) {
-            addCriterion("mac_add in", values, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddNotIn(List<String> values) {
-            addCriterion("mac_add not in", values, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddBetween(String value1, String value2) {
-            addCriterion("mac_add between", value1, value2, "macAdd");
-            return (Criteria) this;
-        }
-
-        public Criteria andMacAddNotBetween(String value1, String value2) {
-            addCriterion("mac_add not between", value1, value2, "macAdd");
-            return (Criteria) this;
-        }
-
         public Criteria andVersionIsNull() {
             addCriterion("version is null");
             return (Criteria) this;
@@ -1134,76 +924,6 @@ public class MessageInfoLogCriteria {
             return (Criteria) this;
         }
 
-        public Criteria andUpdateTimeIsNull() {
-            addCriterion("update_time is null");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeIsNotNull() {
-            addCriterion("update_time is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeEqualTo(String value) {
-            addCriterion("update_time =", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeNotEqualTo(String value) {
-            addCriterion("update_time <>", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeGreaterThan(String value) {
-            addCriterion("update_time >", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeGreaterThanOrEqualTo(String value) {
-            addCriterion("update_time >=", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeLessThan(String value) {
-            addCriterion("update_time <", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeLessThanOrEqualTo(String value) {
-            addCriterion("update_time <=", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeLike(String value) {
-            addCriterion("update_time like", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeNotLike(String value) {
-            addCriterion("update_time not like", value, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeIn(List<String> values) {
-            addCriterion("update_time in", values, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeNotIn(List<String> values) {
-            addCriterion("update_time not in", values, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeBetween(String value1, String value2) {
-            addCriterion("update_time between", value1, value2, "updateTime");
-            return (Criteria) this;
-        }
-
-        public Criteria andUpdateTimeNotBetween(String value1, String value2) {
-            addCriterion("update_time not between", value1, value2, "updateTime");
-            return (Criteria) this;
-        }
-
         public Criteria andRemarkIsNull() {
             addCriterion("remark is null");
             return (Criteria) this;
@@ -1274,8 +994,73 @@ public class MessageInfoLogCriteria {
             return (Criteria) this;
         }
 
-        public Criteria andHttpMessageLikeInsensitive(String value) {
-            addCriterion("upper(http_message) like", value.toUpperCase(), "httpMessage");
+        public Criteria andServerIpIsNull() {
+            addCriterion("server_ip is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpIsNotNull() {
+            addCriterion("server_ip is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpEqualTo(String value) {
+            addCriterion("server_ip =", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpNotEqualTo(String value) {
+            addCriterion("server_ip <>", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpGreaterThan(String value) {
+            addCriterion("server_ip >", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpGreaterThanOrEqualTo(String value) {
+            addCriterion("server_ip >=", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpLessThan(String value) {
+            addCriterion("server_ip <", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpLessThanOrEqualTo(String value) {
+            addCriterion("server_ip <=", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpLike(String value) {
+            addCriterion("server_ip like", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpNotLike(String value) {
+            addCriterion("server_ip not like", value, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpIn(List<String> values) {
+            addCriterion("server_ip in", values, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpNotIn(List<String> values) {
+            addCriterion("server_ip not in", values, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpBetween(String value1, String value2) {
+            addCriterion("server_ip between", value1, value2, "serverIp");
+            return (Criteria) this;
+        }
+
+        public Criteria andServerIpNotBetween(String value1, String value2) {
+            addCriterion("server_ip not between", value1, value2, "serverIp");
             return (Criteria) this;
         }
 
@@ -1291,11 +1076,6 @@ public class MessageInfoLogCriteria {
 
         public Criteria andStatusCodeLikeInsensitive(String value) {
             addCriterion("upper(status_code) like", value.toUpperCase(), "statusCode");
-            return (Criteria) this;
-        }
-
-        public Criteria andSourceCodeLikeInsensitive(String value) {
-            addCriterion("upper(source_code) like", value.toUpperCase(), "sourceCode");
             return (Criteria) this;
         }
 
@@ -1319,11 +1099,6 @@ public class MessageInfoLogCriteria {
             return (Criteria) this;
         }
 
-        public Criteria andMacAddLikeInsensitive(String value) {
-            addCriterion("upper(mac_add) like", value.toUpperCase(), "macAdd");
-            return (Criteria) this;
-        }
-
         public Criteria andVersionLikeInsensitive(String value) {
             addCriterion("upper(version) like", value.toUpperCase(), "version");
             return (Criteria) this;
@@ -1339,13 +1114,13 @@ public class MessageInfoLogCriteria {
             return (Criteria) this;
         }
 
-        public Criteria andUpdateTimeLikeInsensitive(String value) {
-            addCriterion("upper(update_time) like", value.toUpperCase(), "updateTime");
+        public Criteria andRemarkLikeInsensitive(String value) {
+            addCriterion("upper(remark) like", value.toUpperCase(), "remark");
             return (Criteria) this;
         }
 
-        public Criteria andRemarkLikeInsensitive(String value) {
-            addCriterion("upper(remark) like", value.toUpperCase(), "remark");
+        public Criteria andServerIpLikeInsensitive(String value) {
+            addCriterion("upper(server_ip) like", value.toUpperCase(), "serverIp");
             return (Criteria) this;
         }
     }

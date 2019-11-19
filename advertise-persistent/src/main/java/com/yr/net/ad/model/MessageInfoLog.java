@@ -5,15 +5,11 @@ import java.io.Serializable;
 public class MessageInfoLog implements Serializable {
     private Long messageId;
 
-    private String httpMessage;
-
     private String payload;
 
     private String type;
 
     private String statusCode;
-
-    private String sourceCode;
 
     private String sessionId;
 
@@ -23,8 +19,6 @@ public class MessageInfoLog implements Serializable {
 
     private String contentCode;
 
-    private String macAdd;
-
     private String version;
 
     private Integer packSize;
@@ -33,9 +27,9 @@ public class MessageInfoLog implements Serializable {
 
     private String sendTime;
 
-    private String updateTime;
-
     private String remark;
+
+    private String serverIp;
 
     private static final long serialVersionUID = 1L;
 
@@ -45,14 +39,6 @@ public class MessageInfoLog implements Serializable {
 
     public void setMessageId(Long messageId) {
         this.messageId = messageId;
-    }
-
-    public String getHttpMessage() {
-        return httpMessage;
-    }
-
-    public void setHttpMessage(String httpMessage) {
-        this.httpMessage = httpMessage == null ? null : httpMessage.trim();
     }
 
     public String getPayload() {
@@ -77,14 +63,6 @@ public class MessageInfoLog implements Serializable {
 
     public void setStatusCode(String statusCode) {
         this.statusCode = statusCode == null ? null : statusCode.trim();
-    }
-
-    public String getSourceCode() {
-        return sourceCode;
-    }
-
-    public void setSourceCode(String sourceCode) {
-        this.sourceCode = sourceCode == null ? null : sourceCode.trim();
     }
 
     public String getSessionId() {
@@ -119,14 +97,6 @@ public class MessageInfoLog implements Serializable {
         this.contentCode = contentCode == null ? null : contentCode.trim();
     }
 
-    public String getMacAdd() {
-        return macAdd;
-    }
-
-    public void setMacAdd(String macAdd) {
-        this.macAdd = macAdd == null ? null : macAdd.trim();
-    }
-
     public String getVersion() {
         return version;
     }
@@ -159,20 +129,20 @@ public class MessageInfoLog implements Serializable {
         this.sendTime = sendTime == null ? null : sendTime.trim();
     }
 
-    public String getUpdateTime() {
-        return updateTime;
-    }
-
-    public void setUpdateTime(String updateTime) {
-        this.updateTime = updateTime == null ? null : updateTime.trim();
-    }
-
     public String getRemark() {
         return remark;
     }
 
     public void setRemark(String remark) {
         this.remark = remark == null ? null : remark.trim();
+    }
+
+    public String getServerIp() {
+        return serverIp;
+    }
+
+    public void setServerIp(String serverIp) {
+        this.serverIp = serverIp == null ? null : serverIp.trim();
     }
 
     @Override
@@ -182,22 +152,19 @@ public class MessageInfoLog implements Serializable {
         sb.append(" [");
         sb.append("Hash = ").append(hashCode());
         sb.append(", messageId=").append(messageId);
-        sb.append(", httpMessage=").append(httpMessage);
         sb.append(", payload=").append(payload);
         sb.append(", type=").append(type);
         sb.append(", statusCode=").append(statusCode);
-        sb.append(", sourceCode=").append(sourceCode);
         sb.append(", sessionId=").append(sessionId);
         sb.append(", packetId=").append(packetId);
         sb.append(", seq=").append(seq);
         sb.append(", contentCode=").append(contentCode);
-        sb.append(", macAdd=").append(macAdd);
         sb.append(", version=").append(version);
         sb.append(", packSize=").append(packSize);
         sb.append(", createTime=").append(createTime);
         sb.append(", sendTime=").append(sendTime);
-        sb.append(", updateTime=").append(updateTime);
         sb.append(", remark=").append(remark);
+        sb.append(", serverIp=").append(serverIp);
         sb.append("]");
         return sb.toString();
     }

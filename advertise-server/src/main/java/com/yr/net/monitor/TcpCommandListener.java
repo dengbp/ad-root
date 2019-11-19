@@ -1,7 +1,17 @@
 package com.yr.net.monitor;
 
+import com.yr.net.ad.dao.MessageInfoLogMapper;
+import com.yr.net.ad.model.MessageInfoLog;
 import com.yr.net.packet.AbstractPacket;
+import com.yr.net.packet.Body;
+import com.yr.net.packet.Head;
+import com.yr.net.util.IPUtil;
+import com.yr.net.util.SpringUtil;
 import lombok.extern.slf4j.Slf4j;
+
+import java.net.SocketException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 /**
  * @author dengbp
@@ -14,7 +24,30 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
 
     @Override
     public void listen(AbstractPacket packet) {
-        //实现入库(只管入库不更新)
+
+        Date date = new Date();
+        SimpleDateFormat dateFormat= new SimpleDateFormat("yyyyMMddhhmmss");
+        MessageInfoLogMapper messageInfoLogMapper = SpringUtil.getBean(MessageInfoLogMapper.class);
+        Head head = packet.getHead();
+        Body body = packet.getBody();
+        MessageInfoLog messageInfoLog = new MessageInfoLog();
+        messageInfoLog.setPayload(body.getPayload() == null? "":body.getPayload().toString());
+        messageInfoLog.setType(head.getType());
+        messageInfoLog.setStatusCode(head.getStatusCode());
+        messageInfoLog.setSessionId(head.getSessionID()+"");
+        messageInfoLog.setPacketId(head.getPacketId()+"");
+        messageInfoLog.setSeq(head.getSeq().toString());
+        messageInfoLog.setContentCode(head.getContentCode());
+        messageInfoLog.setVersion(head.getVersion());
+        messageInfoLog.setPackSize(head.getPacketSize());
+        messageInfoLog.setCreateTime(dateFormat.format(date));
+        messageInfoLog.setSendTime(head.getTime() +"");
+        try {
+            messageInfoLog.setServerIp(IPUtil.getRealIp());
+        } catch (SocketException e) {
+            e.printStackTrace();
+        }
+        messageInfoLogMapper.insertSelective(messageInfoLog);
     }
 
 }
