@@ -29,9 +29,13 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
         SimpleDateFormat dateFormat= new SimpleDateFormat("yyyyMMddhhmmss");
         MessageInfoLogMapper messageInfoLogMapper = SpringUtil.getBean(MessageInfoLogMapper.class);
         Head head = packet.getHead();
-        Body body = packet.getBody();
         MessageInfoLog messageInfoLog = new MessageInfoLog();
-        messageInfoLog.setPayload(body.getPayload() == null? "":body.getPayload().toString());
+        Body body = packet.getBody();
+        if(body==null){
+            messageInfoLog.setPayload("");
+        }else{
+            messageInfoLog.setPayload(body.getPayload() == null? "":body.getPayload().toString());
+        }
         messageInfoLog.setType(head.getType());
         messageInfoLog.setStatusCode(head.getStatusCode());
         messageInfoLog.setSessionId(head.getSessionID()+"");
