@@ -41,21 +41,21 @@ public abstract class AbstractServer {
         EventLoopGroup childGroup = new NioEventLoopGroup();
         try {
             ServerBootstrap b = new ServerBootstrap();
-            DeviceServerInHandler deviceServerInHandler = new DeviceServerInHandler("DeviceServerInHandler");
             b.group(parentGroup, childGroup)
                     .channel(NioServerSocketChannel.class)
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
+                            DeviceServerInHandler deviceServerInHandler = new DeviceServerInHandler("DeviceServerInHandler");
                             ch.pipeline().addLast(new IdleStateHandler(TIME_OUT, 5*60, 5*60, TimeUnit.SECONDS))
                                     .addLast(deviceServerInHandler,new LoggingHandler(LogLevel.INFO))
                                     .addLast(new DeviceServerOutHandler("DeviceServerOutHandler"),new LoggingHandler(LogLevel.INFO))
                                      ;
+                            deviceServerInHandler.register(new TcpCommandListener());
                         }
                     })
                     .option(ChannelOption.SO_BACKLOG, SO_BACKLOG)
                     .childOption(ChannelOption.SO_KEEPALIVE, true);
-            deviceServerInHandler.register(new TcpCommandListener());
             log.info("TCP服务启动成功：监听端口：{}", port);
             // Bind and start to accept incoming connections.
             ChannelFuture f = b.bind(port).sync();
