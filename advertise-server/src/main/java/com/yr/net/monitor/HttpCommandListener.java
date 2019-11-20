@@ -118,6 +118,16 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
                 exclude.add("macAdd");
                 dealWithListen(payload,packet,exclude, PacketType.software);
                 break;
+            case clickMessage:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.clickMessage);
+                break;
+            case sendWifiMessage:
+                exclude.clear();
+                exclude.add("macAdd");
+                dealWithListen(payload,packet,exclude, PacketType.sendWifiMessage);
+                break;
                 default:
                     log.warn("unavailable packet[{}]",packet.toString());
                     break;
@@ -152,7 +162,7 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
      * @param exclude
      * @param type
      */
-    public void getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList,AbstractPacket packet,List<String> exclude, PacketType type){
+    public void getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList, AbstractPacket packet, List<String> exclude, PacketType type){
         AttributeMap sessionIdMapChannelId = SessionFactory.getAttributeMap();
         Long id = deviceInfoList.get(0).getId();
         packet.getHead().setSessionID(id);

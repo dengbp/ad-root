@@ -1854,6 +1854,146 @@ public class DeviceInfoCriteria {
             return (Criteria) this;
         }
 
+        public Criteria andShopCodeIsNull() {
+            addCriterion("shop_code is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeIsNotNull() {
+            addCriterion("shop_code is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeEqualTo(String value) {
+            addCriterion("shop_code =", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeNotEqualTo(String value) {
+            addCriterion("shop_code <>", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeGreaterThan(String value) {
+            addCriterion("shop_code >", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeGreaterThanOrEqualTo(String value) {
+            addCriterion("shop_code >=", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeLessThan(String value) {
+            addCriterion("shop_code <", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeLessThanOrEqualTo(String value) {
+            addCriterion("shop_code <=", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeLike(String value) {
+            addCriterion("shop_code like", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeNotLike(String value) {
+            addCriterion("shop_code not like", value, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeIn(List<String> values) {
+            addCriterion("shop_code in", values, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeNotIn(List<String> values) {
+            addCriterion("shop_code not in", values, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeBetween(String value1, String value2) {
+            addCriterion("shop_code between", value1, value2, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeNotBetween(String value1, String value2) {
+            addCriterion("shop_code not between", value1, value2, "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipIsNull() {
+            addCriterion("tip is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipIsNotNull() {
+            addCriterion("tip is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipEqualTo(String value) {
+            addCriterion("tip =", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipNotEqualTo(String value) {
+            addCriterion("tip <>", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipGreaterThan(String value) {
+            addCriterion("tip >", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipGreaterThanOrEqualTo(String value) {
+            addCriterion("tip >=", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipLessThan(String value) {
+            addCriterion("tip <", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipLessThanOrEqualTo(String value) {
+            addCriterion("tip <=", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipLike(String value) {
+            addCriterion("tip like", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipNotLike(String value) {
+            addCriterion("tip not like", value, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipIn(List<String> values) {
+            addCriterion("tip in", values, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipNotIn(List<String> values) {
+            addCriterion("tip not in", values, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipBetween(String value1, String value2) {
+            addCriterion("tip between", value1, value2, "tip");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipNotBetween(String value1, String value2) {
+            addCriterion("tip not between", value1, value2, "tip");
+            return (Criteria) this;
+        }
+
         public Criteria andBindingTimeLikeInsensitive(String value) {
             addCriterion("upper(binding_time) like", value.toUpperCase(), "bindingTime");
             return (Criteria) this;
@@ -1946,6 +2086,16 @@ public class DeviceInfoCriteria {
 
         public Criteria andWifiNameCanuseePasswordTwoLikeInsensitive(String value) {
             addCriterion("upper(wifi_name_canusee_password_two) like", value.toUpperCase(), "wifiNameCanuseePasswordTwo");
+            return (Criteria) this;
+        }
+
+        public Criteria andShopCodeLikeInsensitive(String value) {
+            addCriterion("upper(shop_code) like", value.toUpperCase(), "shopCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andTipLikeInsensitive(String value) {
+            addCriterion("upper(tip) like", value.toUpperCase(), "tip");
             return (Criteria) this;
         }
     }

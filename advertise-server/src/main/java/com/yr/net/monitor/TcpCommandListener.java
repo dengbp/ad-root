@@ -26,7 +26,7 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
     public void listen(AbstractPacket packet) {
 
         Date date = new Date();
-        SimpleDateFormat dateFormat= new SimpleDateFormat("yyyyMMddhhmmss");
+        SimpleDateFormat dateFormat= new SimpleDateFormat("yyyyMMddHHmmss");
         MessageInfoLogMapper messageInfoLogMapper = SpringUtil.getBean(MessageInfoLogMapper.class);
         Head head = packet.getHead();
         MessageInfoLog messageInfoLog = new MessageInfoLog();
