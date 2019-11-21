@@ -41,92 +41,116 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
             case download:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.download);
                 break;
             case playList:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.playList);
                 break;
             case subtitleList:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.subtitleList);
                 break;
             case background:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.background);
                 break;
             case volume:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.volume);
                 break;
             case play:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.play);
                 break;
             case pause:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.pause);
                 break;
             case reset:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.reset);
                 break;
             case obtainVolume:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.obtainVolume);
                 break;
             case obtainPlayList:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.obtainPlayList);
                 break;
             case obtainVideo:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.obtainVideo);
                 break;
             case deleteVideo:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.deleteVideo);
                 break;
             case obtainSubtitle:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.obtainSubtitle);
                 break;
             case obtainBackground:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.obtainBackground);
                 break;
             case obtainCaptureScreen:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.obtainCaptureScreen);
                 break;
             case software:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.software);
                 break;
             case clickMessage:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.clickMessage);
                 break;
             case sendWifiMessage:
                 exclude.clear();
                 exclude.add("macAdd");
+                exclude.add("type");
                 dealWithListen(payload,packet,exclude, PacketType.sendWifiMessage);
+                break;
+            case QRCode:
+                exclude.clear();
+                exclude.add("macAdd");
+                exclude.add("type");
+                dealWithListen(payload,packet,exclude, PacketType.QRCode);
                 break;
                 default:
                     log.warn("unavailable packet[{}]",packet.toString());

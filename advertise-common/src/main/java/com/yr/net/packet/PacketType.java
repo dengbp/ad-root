@@ -31,9 +31,10 @@ public enum PacketType {
 	obtainSubtitle("015","字幕获取下发"),
 	obtainBackground("017","背光获取下发"),
 	obtainCaptureScreen("019","截屏获取下发"),
-	clickMessage("022","点击报文量"),
+	clickMessage("025","点击报文量"),
 	wifiMessage("020","终端响应wifi信息"),
-	sendWifiMessage("021","主动下发切换wifi"),
+	QRCode("024","二维码设置"),
+	sendWifiMessage("026","二维码设置"),
 
 	/** 设备包 */
 	gps("24","GPS包"),
