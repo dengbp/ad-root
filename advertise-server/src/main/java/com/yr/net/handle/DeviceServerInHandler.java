@@ -75,7 +75,7 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
             byte[] reqByte = new byte[bb.readableBytes()];
             bb.readBytes(reqByte);
             String message = new String(reqByte, "UTF-8");
-            packet = JSONObject.parseObject((String)message,ReceivePacket.class);
+            packet = JSONObject.parseObject(message,ReceivePacket.class);
             auth = DeviceConnectAuth.getInstance.auth(ctx.channel(),packet);
             if(!auth){
                 packet.getHead().setStatusCode(ErrorCode.auth_unregistered_error.getCode());

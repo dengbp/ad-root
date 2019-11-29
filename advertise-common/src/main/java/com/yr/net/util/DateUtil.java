@@ -80,6 +80,10 @@ public class DateUtil {
     return format(date, "yyyy.MM.dd");
   }
 
+  public static String format3( Date date ) {
+    return format(date, "yyyyMMdd");
+  }
+
   public static int getYear( Date date ) {
     Calendar c = Calendar.getInstance();
     c.setTime(date);
@@ -151,7 +155,7 @@ public class DateUtil {
 
   /**
    * 日期相加
-   * 
+   *
    * @param date
    *          Date
    * @param day
@@ -166,7 +170,7 @@ public class DateUtil {
 
   /**
    * 月份相加
-   * 
+   *
    * @param date
    *          Date
    * @param months
@@ -181,7 +185,7 @@ public class DateUtil {
 
   /**
    * 日期相减
-   * 
+   *
    * @param date
    *          Date
    * @param date1
@@ -194,7 +198,7 @@ public class DateUtil {
 
   /**
    * 日期相减（减天数）
-   * 
+   *
    * @param date
    *          Date
    * @return int
@@ -207,7 +211,7 @@ public class DateUtil {
 
   /**
    * 日期相减(返回秒值)
-   * 
+   *
    * @param date
    *          Date
    * @param date1
@@ -218,7 +222,7 @@ public class DateUtil {
   public static Long diffDateTime( Date date, Date date1 ) {
     return (Long) ( ( getMillis(date) - getMillis(date1) ) / 1000 );
   }
-  
+
   /**
    * 日期相减(返回毫秒)
    * @param date
@@ -246,7 +250,7 @@ public class DateUtil {
   }
   /**
    * 获得当前时间
-   * 
+   *
    * @return
    */
   public static Date getCurrentDateTime() {
@@ -300,7 +304,7 @@ public class DateUtil {
 
   /**
    * 获得时间戳
-   * 
+   *
    * @return
    * @throws Exception
    */
@@ -311,7 +315,7 @@ public class DateUtil {
 
   /**
    * 获得时间戳(精确到秒)
-   * 
+   *
    * @return
    * @throws Exception
    */
@@ -347,7 +351,7 @@ public class DateUtil {
 
   /**
    * 将日期转换问星期
-   * 
+   *
    * @param date2
    * @return
    * @throws ParseException
@@ -403,7 +407,7 @@ public class DateUtil {
 
   /**
    * 将长时间格式字符串转换为时间 yyyy-MM-dd HH:mm:ss
-   * 
+   *
    * @param strDate
    * @return
    */
@@ -423,7 +427,7 @@ public class DateUtil {
 
   /**
    * 传入天数获取过期时间
-   * 
+   *
    * @param date
    * @return
    */
@@ -437,7 +441,7 @@ public class DateUtil {
 
   /**
    * 传入MMDDhhmmss格式的日期，补上年份
-   * 
+   *
    * @param time
    * @return
    */
@@ -507,7 +511,7 @@ public class DateUtil {
 
   /**
    * 一天的开始时间
-   * 
+   *
    * @throws ParseException
    */
   public static Date dayStartForDate( Date date ) {
@@ -524,7 +528,7 @@ public class DateUtil {
 
   /**
    * 一天的结束时间
-   * 
+   *
    * @throws ParseException
    */
   public static Date dayEndForDate( Date date ) {
@@ -553,7 +557,7 @@ public class DateUtil {
 
   /**
    * 把毫秒转化成日期
-   * 
+   *
    * @param dateFormat(日期格式，例如：MM/
    *          dd/yyyy HH:mm:ss)
    * @param millSec(毫秒数)
@@ -598,20 +602,20 @@ public class DateUtil {
     boolean b = c1.get(Calendar.DAY_OF_MONTH) == c2.get(Calendar.DAY_OF_MONTH);
     return b;
   }
-  
-  /** 
-   * 得到几天前的时间 
-   *  
-   * @param date 
-   * @param days 
-   * @return 
-   */  
-  public static Date getDateBefore(Date date, int days) {  
-      Calendar c = Calendar.getInstance();  
-      c.setTime(date);  
-      c.set(Calendar.DATE, c.get(Calendar.DATE) - days);  
-      return c.getTime();  
-  } 
+
+  /**
+   * 得到几天前的时间
+   *
+   * @param date
+   * @param days
+   * @return
+   */
+  public static Date getDateBefore(Date date, int days) {
+      Calendar c = Calendar.getInstance();
+      c.setTime(date);
+      c.set(Calendar.DATE, c.get(Calendar.DATE) - days);
+      return c.getTime();
+  }
 
   public static void main( String[] args ) {
     try {
@@ -649,7 +653,7 @@ public class DateUtil {
 
   /**
    * 判断传入的字符串是否能按指定格式转成日期
-   * 
+   *
    * @param format
    *          格式，如"yyyy-MM-dd"
    * @param dateStr
@@ -666,16 +670,16 @@ public class DateUtil {
     }
     return true;
   }
-  
-  /** 
-   * 时间戳转换成日期格式字符串 
-   * @param seconds 精确到秒的字符串 
+
+  /**
+   * 时间戳转换成日期格式字符串
+   * @param seconds 精确到秒的字符串
    * @return
-   */  
-  public static String timeStamp2Date(String seconds,String format) {  
-      if(seconds == null || seconds.isEmpty() || seconds.equals("null")){  
-          return "";  
-      }  
+   */
+  public static String timeStamp2Date(String seconds,String format) {
+      if(seconds == null || seconds.isEmpty() || seconds.equals("null")){
+          return "";
+      }
       if(format == null || format.isEmpty()){
         format = "yyyy-MM-dd HH:mm:ss";
       }
@@ -683,32 +687,32 @@ public class DateUtil {
       if(seconds.length()==10){
     	  seconds+="000";
       }
-      return sdf.format(new Date(Long.valueOf(seconds)));  
-  }  
-  
-  /** 
-   * 日期格式字符串转换成时间戳 
+      return sdf.format(new Date(Long.valueOf(seconds)));
+  }
+
+  /**
+   * 日期格式字符串转换成时间戳
    * @param format 如：yyyy-MM-dd HH:mm:ss
-   * @return 
-   */  
-  public static String date2TimeStamp(String date_str,String format){  
-      try {  
-          SimpleDateFormat sdf = new SimpleDateFormat(format);  
-          return String.valueOf(sdf.parse(date_str).getTime()/1000);  
-      } catch (Exception e) {  
-          e.printStackTrace();  
-      }  
-      return "";  
-  }  
-    
-  /** 
-   * 取得当前时间戳（精确到秒） 
-   * @return 
-   */  
-  public static String timeStamp(){  
-      long time = System.currentTimeMillis();  
-      String t = String.valueOf(time/1000);  
-      return t;  
-  }  
+   * @return
+   */
+  public static String date2TimeStamp(String date_str,String format){
+      try {
+          SimpleDateFormat sdf = new SimpleDateFormat(format);
+          return String.valueOf(sdf.parse(date_str).getTime()/1000);
+      } catch (Exception e) {
+          e.printStackTrace();
+      }
+      return "";
+  }
+
+  /**
+   * 取得当前时间戳（精确到秒）
+   * @return
+   */
+  public static String timeStamp(){
+      long time = System.currentTimeMillis();
+      String t = String.valueOf(time/1000);
+      return t;
+  }
 
 }

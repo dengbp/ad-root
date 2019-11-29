@@ -18,6 +18,7 @@ public class PropertiesConfig {
     private Port port;
     private KafkaInfo kafkaInfo;
     private String http_uri;
+    private String screen_shot_url;
 
     @Data
     public static class Port {

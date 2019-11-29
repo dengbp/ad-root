@@ -11,6 +11,8 @@ import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
+import io.netty.handler.codec.LineBasedFrameDecoder;
+import io.netty.handler.codec.string.StringDecoder;
 import io.netty.handler.logging.LogLevel;
 import io.netty.handler.logging.LoggingHandler;
 import io.netty.handler.timeout.IdleStateHandler;
@@ -47,15 +49,18 @@ public abstract class AbstractServer {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
                             DeviceServerInHandler deviceServerInHandler = new DeviceServerInHandler("DeviceServerInHandler");
-                            ch.pipeline().addLast(new IdleStateHandler(TIME_OUT, 5*60, 5*60, TimeUnit.SECONDS))
+                            ch.pipeline().addLast(new LineBasedFrameDecoder(1345514))
+                                    //.addLast(new StringDecoder())
+                                    .addLast(new IdleStateHandler(TIME_OUT, 5*60, 5*60, TimeUnit.SECONDS))
                                     .addLast(deviceServerInHandler,new LoggingHandler(LogLevel.INFO))
                                     .addLast(new DeviceServerOutHandler("DeviceServerOutHandler"),new LoggingHandler(LogLevel.INFO))
                                      ;
                             deviceServerInHandler.register(new TcpCommandListener());
                         }
                     })
-                    .option(ChannelOption.SO_BACKLOG, SO_BACKLOG)
-                    .childOption(ChannelOption.SO_KEEPALIVE, true);
+                    .option(ChannelOption.SO_BACKLOG, 2*1024)     //设置tcp缓冲区
+                    .option(ChannelOption.SO_RCVBUF, 32*1024); //设置接收缓冲大小
+                    //.option(ChannelOption.SO_KEEPALIVE, true);  //保持连接
             log.info("TCP服务启动成功：监听端口：{}", port);
             // Bind and start to accept incoming connections.
             ChannelFuture f = b.bind(port).sync();

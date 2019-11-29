@@ -89,6 +89,7 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
                 .addLast("HeartBeatFilter",new HeartBeatFilter())
                 .addLast("DownloadFilter",new DownloadFilter())
                 .addLast("SetPlayListFilter",new SetPlayListFilter())
+                .addLast("ScreenshotListFilter",new ScreenshotListFilter())
                 .addLast("KeepAliveFilter",new KeepAliveFilter())
                 .addLast("ExchangeFilter",new ExchangeFilter())
                 .addLast("SendFilter",new DeviceSendFilter())

@@ -55,14 +55,14 @@ public class ClientNetty2 {
         // 客户端开启
         ChannelFuture cf = bs.connect(ip, port).sync();
 
-        String reqStr = "{\"head\":{\"sessionID\":\"\",\"seq\":0,\"packetId\":301753153160876032,\"packetSize\":0,\"time\":\"20190309135600\",\"statusCode\":\"200\",\"type\":\"001\",\"contentCode\":\"UTF-8\",\"version\":\"v1.0\"},\"body\":{\"payload\":{\"device\":\"00:11:22:33:44:55\"}}}";
+        String reqStr = "{\"head\":{\"sessionID\":\"\",\"seq\":0,\"packetId\":301753153160876032,\"packetSize\":0,\"time\":\"20190309135600\",\"statusCode\":\"200\",\"type\":\"001\",\"contentCode\":\"UTF-8\",\"version\":\"v1.0\"},\"body\":{\"payload\":{\"device\":\"74:EE:2A:8D:CD:95\"}}}";
 
 
        // for (int i=0;i<100;i++){
 
             // 发送客户端的请求
-            cf.channel().writeAndFlush(Unpooled.copiedBuffer(reqStr.getBytes("UTF-8")));
-            Thread.sleep(3000);
+            cf.channel().writeAndFlush(Unpooled.copiedBuffer((reqStr+ System.getProperty("line.separator")).getBytes("UTF-8")));
+            Thread.sleep(13000);
        // }
 
 
