@@ -12,6 +12,10 @@ import com.yr.net.session.IoSession;
 import com.yr.net.util.DateUtil;
 import lombok.extern.slf4j.Slf4j;
 
+import javax.imageio.ImageIO;
+import javax.imageio.stream.FileImageOutputStream;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.util.Date;
 
@@ -40,16 +44,19 @@ public class ScreenshotListFilter extends IoFilterAdapter {
         if(PacketType.obtainCaptureScreen == PacketType.getTypeByCode(packet.getHead().getType())){
             if(packet.getBody().getPayload()!=null){
                 JSONObject payload = (JSONObject)packet.getBody().getPayload();
-                byte[] bytes = ((String)payload.get("screenshot")).getBytes();
+                byte[] bytes = payload.getBytes("screenshot");
                 String filename = (String) payload.get("filename");
+                ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
+                BufferedImage bi1 =ImageIO.read(bais);
                 PropertiesConfig propertiesConfig = (PropertiesConfig) ApplicationContextProvider.getBean("propertiesConfig");
                 String path = propertiesConfig.getScreen_shot_url().concat("/").concat(DateUtil.format3(new Date()));
-                File file = new File(path);
-                if (!file.exists()){
-                    file.mkdir();
-
+                File w2 = new File(path); // 创建文件夹
+                File file = new File(path.concat("/").concat(filename)); //
+                if (!w2.exists()){
+                    w2.mkdir();
                 }
-                Files.write(bytes,new File(path.concat("/").concat(filename)));
+                ImageIO.write(bi1, "png", file);//不管输出什么格式图片，此处不需改动
+                bais.close();
             }else {
                 log.warn("Screenshot is null");
             }

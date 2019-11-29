@@ -7,6 +7,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 
 /**
  * @Auther:baiyang
@@ -20,10 +21,14 @@ public class Upload {
         byte[] bytes = null;
         try {
             BufferedImage bi;
-            File file = new File("/Users/dengbp/Downloads/license模型.jpg");
-            bi = ImageIO.read(file);
-            ImageIO.write(bi, "jpg", baos);
-            bytes= baos.toByteArray();
+            File file = new File("/Users/baiyang/Desktop/f783b7eefd5dfb62fb71377aea3250b1.jpg");
+            FileInputStream fileInputStream = new FileInputStream(file);
+            int  i = 0;
+            byte[] temp = new byte[1024];
+            while ((i = fileInputStream.read(temp))!= -1){
+                baos.write(temp,0,i);
+            }
+            bytes = baos.toByteArray();
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
@@ -38,7 +43,7 @@ public class Upload {
 
             JSONObject j = (JSONObject) JSON.parse(reqStr);
             j.getJSONObject("body").getJSONObject("payload").put("screenshot",Conversion());
-            j.getJSONObject("body").getJSONObject("payload").put("filename","2019_11_29_11_19_02_screen.jpg");
+            j.getJSONObject("body").getJSONObject("payload").put("filename","2019_11_29_11_1442_1222_screen.png");
             String commond = j.toJSONString();
             return commond+System.getProperty("line.separator");
         } catch (Exception e) {
