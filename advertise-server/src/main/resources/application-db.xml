@@ -39,7 +39,7 @@
         <!--最大连接数-->
         <property name="maxActive" value="${jdbc.maxActive}"/>
         <!--最大空闲数-->
-        <property name="maxIdle" value="${jdbc.maxIdle}"/>
+       <!-- <property name="maxIdle" value="${jdbc.maxIdle}"/>-->
         <!--初始化连接数-->
         <property name="initialSize" value="${jdbc.initialSize}"/>
     </bean>

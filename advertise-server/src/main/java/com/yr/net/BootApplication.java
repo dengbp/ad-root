@@ -23,7 +23,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 @SpringBootApplication
 @EnableScheduling
-@ImportResource("file:file:${DB_CONF_DIR}/application-db.xml")
+@ImportResource("file://${DB_CONF_DIR}/application-db.xml")
 public class BootApplication {
     /**
      * The Log.
