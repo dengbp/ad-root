@@ -1,5 +1,5 @@
 #! /bin/sh
-name="SEGI-License-2.0"
+name="advertise-server-1.0-SNAPSHOT"
 Xmx=1024m
 Xms=1024m
 Xmn=512m

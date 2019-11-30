@@ -58,9 +58,12 @@ public abstract class AbstractServer {
                             deviceServerInHandler.register(new TcpCommandListener());
                         }
                     })
-                    .option(ChannelOption.SO_BACKLOG, 2*1024)     //设置tcp缓冲区
-                    .option(ChannelOption.SO_RCVBUF, 32*1024); //设置接收缓冲大小
-                    //.option(ChannelOption.SO_KEEPALIVE, true);  //保持连接
+                    /**设置tcp缓冲区 */
+                    .option(ChannelOption.SO_BACKLOG, 2*1024)
+                    /** 设置接收缓冲大小 */
+                    .option(ChannelOption.SO_RCVBUF, 32*1024);
+                    /** 保持连接 */
+                    //.option(ChannelOption.SO_KEEPALIVE, true);
             log.info("TCP服务启动成功：监听端口：{}", port);
             // Bind and start to accept incoming connections.
             ChannelFuture f = b.bind(port).sync();

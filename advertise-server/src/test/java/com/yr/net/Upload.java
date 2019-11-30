@@ -21,7 +21,7 @@ public class Upload {
         byte[] bytes = null;
         try {
             BufferedImage bi;
-            File file = new File("/Users/baiyang/Desktop/f783b7eefd5dfb62fb71377aea3250b1.jpg");
+            File file = new File("/Users/dengbp/Downloads/sysc.jpg");
             FileInputStream fileInputStream = new FileInputStream(file);
             int  i = 0;
             byte[] temp = new byte[1024];

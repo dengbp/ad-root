@@ -38,6 +38,7 @@ public class ClientHandler extends ChannelInboundHandlerAdapter {
             System.err.println("client--收到  ：" + respStr);
 
             String commond = Upload.screenshot();
+            System.out.println("------:"+commond);
             ctx.channel().writeAndFlush(Unpooled.copiedBuffer(commond.getBytes("UTF-8")));
 
         } finally{

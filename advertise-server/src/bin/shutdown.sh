@@ -1,5 +1,5 @@
 #! /bin/sh
-name="SEGI-License-2.0"
+name="advertise-server-1.0-SNAPSHOT"
 pid=${name}".pid"
 echo -n "stop $name ..."
 if [ -f "$pid" ]
