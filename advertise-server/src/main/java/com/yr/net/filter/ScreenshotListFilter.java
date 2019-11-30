@@ -9,6 +9,7 @@ import com.yr.net.filterchain.NextFilter;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.PacketType;
 import com.yr.net.session.IoSession;
+import com.yr.net.util.ConvertUtil;
 import com.yr.net.util.DateUtil;
 import lombok.extern.slf4j.Slf4j;
 
@@ -44,7 +45,8 @@ public class ScreenshotListFilter extends IoFilterAdapter {
         if(PacketType.obtainCaptureScreen == PacketType.getTypeByCode(packet.getHead().getType())){
             if(packet.getBody().getPayload()!=null){
                 JSONObject payload = (JSONObject)packet.getBody().getPayload();
-                byte[] bytes = payload.getBytes("screenshot");
+                String screenshot = payload.getString("screenshot");
+                byte[] bytes = ConvertUtil.hexString2Bytes(screenshot);
                 String filename = (String) payload.get("filename");
                 ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
                 BufferedImage bi1 =ImageIO.read(bais);
