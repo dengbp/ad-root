@@ -45,6 +45,8 @@ public class WifiFilter extends IoFilterAdapter {
             deviceInfo.setWifiNameCanuseePasswordTwo(payload.getString("wifiNameCanuseePasswordTwo"));
             deviceInfoMapper.updateByPrimaryKeySelective(deviceInfo);
             log.info("备用wifi信息成功响应:{}", JSONObject.toJSONString(packet));
+            return;
         }
+        nextFilter.messageReceived(session, packet);
     }
 }

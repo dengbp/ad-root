@@ -23,7 +23,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 @SpringBootApplication
 @EnableScheduling
-@ImportResource("file://${DB_CONF_DIR}/application-db.xml")
+@ImportResource("file://${CONF_DIR}/application-db.xml")
 public class BootApplication {
     /**
      * The Log.
@@ -66,7 +66,7 @@ public class BootApplication {
         for (;;){
             try {
                 Thread.sleep(BeanServer.INTERVAL);
-                log.info("======设备当前连接数={},小程序当前连接数={}", BeanServer.getDeviceConnectNum().get(),BeanServer.getAppConnectNum().get());
+                log.info("======设备当前连接数={}", BeanServer.getDeviceConnectNum().get());
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

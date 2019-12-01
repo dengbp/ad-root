@@ -73,7 +73,8 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
         Attribute attribute = attributeMap.attr(AttributeKey.valueOf(sessionId.toString()));
         if (attribute.get()!=null){
             log.info("旧的绑定channelId={}",channel.id().asLongText());
-            attribute.remove();
+            //attribute.remove();
+            attribute.set(null);
         }
         attribute.setIfAbsent(channel.id().asLongText());
         log.info("session id 绑定成功：sessionId={},channelId={}",sessionId,channel.id().asLongText());
@@ -90,6 +91,7 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
                 .addLast("DownloadFilter",new DownloadFilter())
                 .addLast("SetPlayListFilter",new SetPlayListFilter())
                 .addLast("ScreenshotListFilter",new ScreenshotListFilter())
+                .addLast("WifiFilter",new WifiFilter())
                 .addLast("KeepAliveFilter",new KeepAliveFilter())
                 .addLast("ExchangeFilter",new ExchangeFilter())
                 .addLast("SendFilter",new DeviceSendFilter())

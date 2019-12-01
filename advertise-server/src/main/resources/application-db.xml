@@ -24,7 +24,7 @@
         <property name="dataSource" ref="dataSource" />
     </bean>
     <!-- 加载数据库配置文件-->
-    <context:property-placeholder location="file:${DB_CONF_DIR}/jdbc.properties"/>
+    <context:property-placeholder location="file:${CONF_DIR}/jdbc.properties"/>
 
     <bean id="dataSource" class="com.alibaba.druid.pool.DruidDataSource" init-method="init"
           destroy-method="close">
