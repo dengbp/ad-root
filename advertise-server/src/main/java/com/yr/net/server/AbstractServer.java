@@ -4,6 +4,8 @@ import com.yr.net.handle.DeviceServerInHandler;
 import com.yr.net.handle.DeviceServerOutHandler;
 import com.yr.net.monitor.TcpCommandListener;
 import io.netty.bootstrap.ServerBootstrap;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.ChannelOption;
@@ -11,6 +13,7 @@ import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
+import io.netty.handler.codec.DelimiterBasedFrameDecoder;
 import io.netty.handler.codec.LineBasedFrameDecoder;
 import io.netty.handler.codec.string.StringDecoder;
 import io.netty.handler.logging.LogLevel;
@@ -33,6 +36,7 @@ public abstract class AbstractServer {
     protected final int port;
     private static final int TIME_OUT = 60 * 1;
     private static final int SO_BACKLOG = 128;
+    private static final String PACKAGE_END="$_$";
 
     protected AbstractServer(int port) {
         this.port = port;
@@ -48,8 +52,9 @@ public abstract class AbstractServer {
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         public void initChannel(SocketChannel ch) throws Exception {
+                            ByteBuf delimiter = Unpooled.copiedBuffer(PACKAGE_END.getBytes());
                             DeviceServerInHandler deviceServerInHandler = new DeviceServerInHandler("DeviceServerInHandler");
-                            ch.pipeline().addLast(new LineBasedFrameDecoder(1345514))
+                            ch.pipeline().addLast(new DelimiterBasedFrameDecoder(1345514, delimiter))//new LineBasedFrameDecoder(1345514))
                                     //.addLast(new StringDecoder())
                                     .addLast(new IdleStateHandler(TIME_OUT, 5*60, 5*60, TimeUnit.SECONDS))
                                     .addLast(deviceServerInHandler,new LoggingHandler(LogLevel.INFO))
