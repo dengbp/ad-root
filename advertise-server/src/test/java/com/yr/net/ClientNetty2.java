@@ -19,6 +19,7 @@ import java.io.UnsupportedEncodingException;
  * @date 2019-11-09 15:29
  */
 public class ClientNetty2 {
+    public final static String PACKAGE_END="$_$";
     // 要请求的服务器的ip地址
     private String ip;
     // 服务器的端口
@@ -61,7 +62,7 @@ public class ClientNetty2 {
        // for (int i=0;i<100;i++){
 
             // 发送客户端的请求
-            cf.channel().writeAndFlush(Unpooled.copiedBuffer((reqStr+ System.getProperty("line.separator")).getBytes("UTF-8")));
+            cf.channel().writeAndFlush(Unpooled.copiedBuffer((reqStr+ PACKAGE_END).getBytes("UTF-8")));
             Thread.sleep(13000);
        // }
 
