@@ -22,12 +22,12 @@ import java.util.Locale;
  */
 @Slf4j
 public class DeviceSendFilter extends IoFilterAdapter {
-
+    private static final String PACKAGE_END="$_$";
     @Override
     public void messageSent(NextFilter nextFilter, IoSession session, AbstractPacket packet) throws Exception {
         String message = JSONObject.toJSONString(packet);
         log.info("服务器发送内容：{}",message);
-        session.getChannel().writeAndFlush(Unpooled.copiedBuffer(new String(message), CharsetUtil.UTF_8));
+        session.getChannel().writeAndFlush(Unpooled.copiedBuffer(message.concat(PACKAGE_END), CharsetUtil.UTF_8));
         //nextFilter.messageSent(session,packet);
         TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
         queue.offer(packet);

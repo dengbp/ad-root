@@ -33,6 +33,7 @@ import java.util.concurrent.TimeUnit;
 public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
     private final String name;
     private final ExecutorService executor;
+    private static final String PACKAGE_END="$_$";
 
     public DeviceServerInHandler(String name) {
         this.name = name;
@@ -82,7 +83,7 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
                 packet.getHead().setStatusCode(ErrorCode.auth_unregistered_error.getCode());
                 packet.getBody().setPayload(null);
                 String authResp = JSONObject.toJSONString(packet);
-                ctx.channel().writeAndFlush(Unpooled.copiedBuffer(authResp, CharsetUtil.UTF_8));
+                ctx.channel().writeAndFlush(Unpooled.copiedBuffer(authResp.concat(PACKAGE_END), CharsetUtil.UTF_8));
                 log.info("认证失败响应:{}",authResp);
             }
             TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);

@@ -28,6 +28,7 @@ import java.util.List;
  */
 @Slf4j
 public class HttpCommandListener implements HandleListener<AbstractPacket> {
+    private static final String PACKAGE_END="$_$";
 
     @Override
     public void listen(AbstractPacket packet) {
@@ -143,7 +144,7 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
         }
         AbstractIoSession abstractIoSession = SessionFactory.get((String) channelId);
         Channel channel = abstractIoSession.getChannel();
-        channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,type)), CharsetUtil.UTF_8));
+        channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,type))+PACKAGE_END, CharsetUtil.UTF_8));
         TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
         queue.offer(packet);
     }
