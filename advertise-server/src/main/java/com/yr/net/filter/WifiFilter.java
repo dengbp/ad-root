@@ -37,8 +37,8 @@ public class WifiFilter extends IoFilterAdapter {
             DeviceInfo deviceInfo = new DeviceInfo();
             JSONObject payload = (JSONObject) packet.getBody().getPayload();
             deviceInfo.setId(packet.getHead().getSessionID());
-            deviceInfo.setWifiNameUse("wifiNameUse");
-            deviceInfo.setWifiNameUsePassword("wifiNameUsePassword");
+            deviceInfo.setWifiNameUse(payload.getString("wifiNameUse"));
+            deviceInfo.setWifiNameUsePassword(payload.getString("wifiNameUsePassword"));
             deviceInfo.setWifiNameCanuseeOne(payload.getString("wifiNameCanuseeOne"));
             deviceInfo.setWifiNameCanuseePasswordOne(payload.getString("wifiNameCanuseePasswordOne"));
             deviceInfo.setWifiNameCanuseeTwo(payload.getString("wifiNameCanuseeTwo"));
