@@ -6,7 +6,7 @@ Step 1:
     create MySQL database: ad_root; userName: dbuser password:dbuser123@
     Serial number	        Table name	                Description
       1  	                device_info	                device info
-      2	                    message_info_log	        message info log
+      2	             message_info_log	              message info log
 
 Table creation statement
 
