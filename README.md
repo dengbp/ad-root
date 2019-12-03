@@ -1,7 +1,8 @@
 # ad-root
 Advertising machine service
-
+==
 Step 1:
+--
     create MySQL database: ad_root; userName: dbuser password:dbuser123@
     Serial number	        Table name	                Description
       1  	                device_info	                device info
