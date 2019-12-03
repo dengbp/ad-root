@@ -10,54 +10,54 @@ Step 1:
 
 Table creation statement
 
-CREATE TABLE `device_info` (  <\br>
-  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',<\br>  
-  `binding_status` tinyint(4) NOT NULL DEFAULT '1' COMMENT '1.未绑定,2.已绑定',  <\br>
-  `online_status` tinyint(4) NOT NULL DEFAULT '1' COMMENT '1.离线 2.在线', <\br> 
-  `binding_time` varchar(14) NOT NULL COMMENT '绑定时间', <\br> 
-  `shop_name` varchar(16) NOT NULL COMMENT '设备名称', <\br> 
-  `shop_address` varchar(16) NOT NULL COMMENT '设备地址', <\br> 
-  `device_version` varchar(8) NOT NULL COMMENT '设备编码',  <\br>
-  `equipment_desc` varchar(32) DEFAULT NULL COMMENT '设备描述',  <\br>
-  `actived` tinyint(4) NOT NULL DEFAULT '1' COMMENT '激活标志 2激活，1 未激活',<\br>  
-  `last_online_time` varchar(14) DEFAULT NULL COMMENT '最后在线时间',  <\br>
-  `create_time` varchar(14) NOT NULL COMMENT '创建时间',  <\br>
-  `update_time` varchar(14) NOT NULL COMMENT '更新时间',  <\br>
-  `create_by_id` bigint(20) NOT NULL COMMENT '创建人id', <\br> 
-  `create_by_name` varchar(16) NOT NULL COMMENT '创建人',  <\br>
-  `status` tinyint(4) NOT NULL COMMENT '删除标志 1 删除，0 未删除',  <\br>
-  `enabled` tinyint(4) DEFAULT NULL COMMENT '是否启用 1启用，0禁用', <\br> 
-  `QRcode_name` varchar(16) DEFAULT NULL COMMENT '二维码名称',  <\br>
-  `mac_add` varchar(32) NOT NULL COMMENT 'mac地址',  <\br>
-  `version` varchar(8) NOT NULL COMMENT '版本号',  <\br>
-  `remark` varchar(128) DEFAULT NULL COMMENT '备注', <\br> 
-  `wifi_name_use` varchar(32) DEFAULT NULL COMMENT '正在使用的wifi名',  <\br>
-  `wifi_name_use_password` varchar(300) DEFAULT NULL COMMENT '正在使用的wifi密码',  <\br>
-  `wifi_name_canusee_one` varchar(32) DEFAULT NULL COMMENT '1号备用的wifi名', <\br> 
-  `wifi_name_canusee_password_one` varchar(300) DEFAULT NULL COMMENT '1号备用wifi密码', <\br> 
-  `wifi_name_canusee_two` varchar(32) DEFAULT NULL COMMENT '2号备用的wifi名',  <\br>
-  `wifi_name_canusee_password_two` varchar(300) DEFAULT NULL COMMENT '2号备用wifi密码',<\br>  
-  `shop_code` varchar(16) NOT NULL DEFAULT '',  <\br>
-  `tip` varchar(50) NOT NULL DEFAULT '',  <\br>
-  PRIMARY KEY (`id`)  <\br>
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='设备信息表';  <\br>
-CREATE TABLE `message_info_log` (  <\br>
-  `message_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',  <\br>
-  `payload` varchar(3000) NOT NULL DEFAULT '' COMMENT '传送包主要信息',<\br>  
-  `type` varchar(14) NOT NULL DEFAULT '-1' COMMENT '类型编码',  <\br>
-  `status_code` varchar(16) NOT NULL DEFAULT '-1' COMMENT '状态码. -1状态为主动请求报文',  <\br>
-  `session_id` varchar(8) NOT NULL COMMENT 'sessionId',  <\br>
-  `packet_id` varchar(20) NOT NULL COMMENT '数据包标识，每个包的标识唯一',<\br>
-  `seq` varchar(32) DEFAULT NULL COMMENT '应答包之间的标识',  <\br>
-  `content_code` varchar(32) DEFAULT 'UTF-8' COMMENT '编码格式',  <\br>
-  `version` varchar(8) NOT NULL COMMENT '版本号',  <\br>
-  `pack_size` int(10) NOT NULL DEFAULT '0' COMMENT '数据包大小',  <\br>
-  `create_time` varchar(14) NOT NULL COMMENT '创建时间', <\br> 
-  `send_time` varchar(14) NOT NULL COMMENT '发送时间', <\br> 
-  `remark` varchar(128) DEFAULT NULL COMMENT '备注',  <\br>
-  `server_ip` varchar(30) DEFAULT NULL COMMENT '服务器IP',  <\br>
-  PRIMARY KEY (`message_id`)  <\br>
-) ENGINE=InnoDB AUTO_INCREMENT=54626 DEFAULT CHARSET=utf8 COMMENT='报文记录表';<\br>
+CREATE TABLE `device_info` (  
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID', 
+  `binding_status` tinyint(4) NOT NULL DEFAULT '1' COMMENT '1.未绑定,2.已绑定',  
+  `online_status` tinyint(4) NOT NULL DEFAULT '1' COMMENT '1.离线 2.在线',   
+  `binding_time` varchar(14) NOT NULL COMMENT '绑定时间',  
+  `shop_name` varchar(16) NOT NULL COMMENT '设备名称',    
+  `shop_address` varchar(16) NOT NULL COMMENT '设备地址',  
+  `device_version` varchar(8) NOT NULL COMMENT '设备编码',   
+  `equipment_desc` varchar(32) DEFAULT NULL COMMENT '设备描述',    
+  `actived` tinyint(4) NOT NULL DEFAULT '1' COMMENT '激活标志 2激活，1 未激活',    
+  `last_online_time` varchar(14) DEFAULT NULL COMMENT '最后在线时间',    
+  `create_time` varchar(14) NOT NULL COMMENT '创建时间',    
+  `update_time` varchar(14) NOT NULL COMMENT '更新时间',  
+  `create_by_id` bigint(20) NOT NULL COMMENT '创建人id',    
+  `create_by_name` varchar(16) NOT NULL COMMENT '创建人',\<br>         
+        `status` tinyint(4) NOT NULL COMMENT '删除标志 1 删除，0 未删除',           
+  `enabled` tinyint(4) DEFAULT NULL COMMENT '是否启用 1启用，0禁用',        
+  `QRcode_name` varchar(16) DEFAULT NULL COMMENT '二维码名称',    
+  `mac_add` varchar(32) NOT NULL COMMENT 'mac地址',    
+  `version` varchar(8) NOT NULL COMMENT '版本号',    
+  `remark` varchar(128) DEFAULT NULL COMMENT '备注',   
+  `wifi_name_use` varchar(32) DEFAULT NULL COMMENT '正在使用的wifi名', 
+  `wifi_name_use_password` varchar(300) DEFAULT NULL COMMENT '正在使用的wifi密码',
+  `wifi_name_canusee_one` varchar(32) DEFAULT NULL COMMENT '1号备用的wifi名',
+  `wifi_name_canusee_password_one` varchar(300) DEFAULT NULL COMMENT '1号备用wifi密码', 
+  `wifi_name_canusee_two` varchar(32) DEFAULT NULL COMMENT '2号备用的wifi名',
+  `wifi_name_canusee_password_two` varchar(300) DEFAULT NULL COMMENT '2号备用wifi密码',
+  `shop_code` varchar(16) NOT NULL DEFAULT '',
+  `tip` varchar(50) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`)  
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='设备信息表'; 
+CREATE TABLE `message_info_log` ( 
+  `message_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID', 
+  `payload` varchar(3000) NOT NULL DEFAULT '' COMMENT '传送包主要信息',
+  `type` varchar(14) NOT NULL DEFAULT '-1' COMMENT '类型编码',  
+  `status_code` varchar(16) NOT NULL DEFAULT '-1' COMMENT '状态码. -1状态为主动请求报文',
+  `session_id` varchar(8) NOT NULL COMMENT 'sessionId',  
+  `packet_id` varchar(20) NOT NULL COMMENT '数据包标识，每个包的标识唯一',
+  `seq` varchar(32) DEFAULT NULL COMMENT '应答包之间的标识', 
+  `content_code` varchar(32) DEFAULT 'UTF-8' COMMENT '编码格式', 
+  `version` varchar(8) NOT NULL COMMENT '版本号', 
+  `pack_size` int(10) NOT NULL DEFAULT '0' COMMENT '数据包大小', 
+  `create_time` varchar(14) NOT NULL COMMENT '创建时间', 
+  `send_time` varchar(14) NOT NULL COMMENT '发送时间', 
+  `remark` varchar(128) DEFAULT NULL COMMENT '备注', 
+  `server_ip` varchar(30) DEFAULT NULL COMMENT '服务器IP',  
+  PRIMARY KEY (`message_id`)  
+) ENGINE=InnoDB AUTO_INCREMENT=54626 DEFAULT CHARSET=utf8 COMMENT='报文记录表';
 
 Step 2:
 --
