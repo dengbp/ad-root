@@ -82,8 +82,7 @@ Screen_shot_url: your want save photo server Absolute path;
 
 
 Step 3:
-
------
+----
 
 Package ad-root;
 
