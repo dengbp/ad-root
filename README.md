@@ -63,15 +63,13 @@ Step 2:
 --
  change your JDBC
 
-![image-20191204171952830](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204171952830.png)
+![READMEPHOTO/image-20191204171952830.png](./READMEPHOTO/image-20191204171952830.png style="zoom:50%;")
+
+![image-20191204172109525](./READMEPHOTO/image-20191204172109525.png style="zoom:50%;")
 
 
 
-![image-20191204172109525](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204172109525.png)
-
-
-
-![image-20191204172322085](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204172322085.png)
+![image-20191204172322085](./READMEPHOTO/image-20191204172322085.png style="zoom:50%;")
 
 
 
@@ -92,7 +90,7 @@ Move  ad-root/advertise-server/target/advertise-server-1.0-SNAPSHOT.jar in your 
 tar -zxvf advertise-server-1.0-SNAPSHOT.jar
 ```
 
-![image-20191204173326158](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204173326158.png)
+![image-20191204173326158](./READMEPHOTO/image-20191204173326158.png style="zoom:50%;")
 
 than input the command
 
