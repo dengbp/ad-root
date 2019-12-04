@@ -62,3 +62,42 @@ CREATE TABLE `device_info` (  
 Step 2:
 --
  change your JDBC
+
+![image-20191204171952830](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204171952830.png)
+
+
+
+![image-20191204172109525](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204172109525.png)
+
+
+
+![image-20191204172322085](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204172322085.png)
+
+
+
+KafkaInfo.servers: server IP:port;    
+
+Screen_shot_url: your want save photo server Absolute path;
+
+
+
+Step 3:
+
+-----
+
+Package ad-root;
+
+Move  ad-root/advertise-server/target/advertise-server-1.0-SNAPSHOT.jar in your server;
+
+```linux
+tar -zxvf advertise-server-1.0-SNAPSHOT.jar
+```
+
+![image-20191204173326158](/Users/baiyang/Library/Application Support/typora-user-images/image-20191204173326158.png)
+
+than input the command
+
+```linux
+advertise-server-1.0-SNAPSHOT/bin/startup.sh
+```
+
