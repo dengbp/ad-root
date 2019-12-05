@@ -77,7 +77,7 @@ KafkaInfo.servers: server IP:port;
 
 Screen_shot_url: your want save photo server Absolute path;
 
-you should add Environment varibales: CONF_DIR=/Users/baiyang/Documents/ad-root-v3/advertise-server/src/main/resources
+you should add Environment varibales: CONF_DIR=/Users/baiyang/Documents/ad-root/advertise-server/src/main/resources
 ![img_Environment.png](./READMEPHOTO/img_Environment.png)
 
 Step 3:
