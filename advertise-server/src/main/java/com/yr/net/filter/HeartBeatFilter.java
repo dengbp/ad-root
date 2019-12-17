@@ -22,7 +22,10 @@ public class HeartBeatFilter extends IoFilterAdapter {
     @Override
     public void messageReceived(NextFilter nextFilter, IoSession session, AbstractPacket message) throws Exception {
         if (StringUtils.equals(PacketType.heartBeat.getCode(),message.getHead().getType())){
-            log.info("received heart-beat from client:{}", JSONObject.toJSON(message));
+            Object heartBeat = JSONObject.toJSON(message);
+            log.info("received heart-beat from client:{}", heartBeat);
+            nextFilter.messageSent(session,message);
+            log.info("response heart-beat to client:{}", heartBeat);
             return;
         }
         nextFilter.messageReceived(session, message);

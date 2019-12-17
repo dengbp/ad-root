@@ -139,7 +139,7 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
         Attribute attribute = sessionIdMapChannelId.attr(AttributeKey.valueOf(id.toString()));
         Object channelId = attribute.get();
         if(channelId == null){
-            log.warn("设备[{}]没有上线",macAdd.get(i).toString());
+            log.warn("设备[{}],sessionId[{}]没有上线",macAdd.get(i).toString(),id);
             return;
         }
         AbstractIoSession abstractIoSession = SessionFactory.get((String) channelId);

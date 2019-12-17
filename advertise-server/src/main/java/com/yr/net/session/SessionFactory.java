@@ -27,7 +27,7 @@ public class SessionFactory {
     /** 终端session key:channelId value:session*/
     private static Map<String, AbstractIoSession> sessions = new ConcurrentHashMap<>();
 
-    public static final DefaultAttributeMap sessionIdMapChannelId = new DefaultAttributeMap();;
+    private static final DefaultAttributeMap sessionIdMapChannelId = new DefaultAttributeMap();;
 
     /**
      * Description 创建session

@@ -77,7 +77,11 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
             attribute.set(null);
         }
         attribute.setIfAbsent(channel.id().asLongText());
-        log.info("session id 绑定成功：sessionId={},channelId={}",sessionId,channel.id().asLongText());
+
+        Attribute test = SessionFactory.getAttributeMap().attr(AttributeKey.valueOf(sessionId.toString()));
+        Object channelId = test.get();
+
+        log.info("session id 绑定成功：sessionId={},channelId={}",sessionId,channelId);
         session.setId(sessionId);
         session.setConnected(true);
         session.setClosing(false);
