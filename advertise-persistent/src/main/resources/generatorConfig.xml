@@ -22,7 +22,7 @@
 		<!--connectionURL="jdbc:mysql://192.168.1.110:3306/uhome?characterEncoding=UTF-8"-->
 		<jdbcConnection driverClass="com.mysql.jdbc.Driver"
 						connectionURL="jdbc:mysql://47.101.217.60:3306/ad_root?characterEncoding=UTF-8"
-						userId="dbuser" password="dbuser123@" />
+						userId="dbuser" password="dbuser@134679" />
 
 		<!-- 默认false，把JDBC DECIMAL 和 NUMERIC 类型解析为 Integer true，把JDBC DECIMAL 和
                     NUMERIC 类型解析为java.math.BigDecimal -->
