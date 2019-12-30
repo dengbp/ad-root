@@ -59,6 +59,8 @@ public class DeviceInfo implements Serializable {
 
     private String tip;
 
+    private String appVersion;
+
     private static final long serialVersionUID = 1L;
 
     public Long getId() {
@@ -285,6 +287,14 @@ public class DeviceInfo implements Serializable {
         this.tip = tip == null ? null : tip.trim();
     }
 
+    public String getAppVersion() {
+        return appVersion;
+    }
+
+    public void setAppVersion(String appVersion) {
+        this.appVersion = appVersion == null ? null : appVersion.trim();
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -319,6 +329,7 @@ public class DeviceInfo implements Serializable {
         sb.append(", wifiNameCanuseePasswordTwo=").append(wifiNameCanuseePasswordTwo);
         sb.append(", shopCode=").append(shopCode);
         sb.append(", tip=").append(tip);
+        sb.append(", appVersion=").append(appVersion);
         sb.append("]");
         return sb.toString();
     }

@@ -30,6 +30,7 @@
     <result column="wifi_name_canusee_password_two" property="wifiNameCanuseePasswordTwo" jdbcType="VARCHAR" />
     <result column="shop_code" property="shopCode" jdbcType="VARCHAR" />
     <result column="tip" property="tip" jdbcType="VARCHAR" />
+    <result column="app_version" property="appVersion" jdbcType="VARCHAR" />
   </resultMap>
   <sql id="Example_Where_Clause" >
     <where >
@@ -94,7 +95,7 @@
     equipment_desc, actived, last_online_time, create_time, update_time, create_by_id, 
     create_by_name, status, enabled, QRcode_name, mac_add, version, remark, wifi_name_use, 
     wifi_name_use_password, wifi_name_canusee_one, wifi_name_canusee_password_one, wifi_name_canusee_two, 
-    wifi_name_canusee_password_two, shop_code, tip
+    wifi_name_canusee_password_two, shop_code, tip, app_version
   </sql>
   <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.DeviceInfoCriteria" >
     select
@@ -136,8 +137,8 @@
       version, remark, wifi_name_use, 
       wifi_name_use_password, wifi_name_canusee_one, 
       wifi_name_canusee_password_one, wifi_name_canusee_two, 
-      wifi_name_canusee_password_two, shop_code, tip
-      )
+      wifi_name_canusee_password_two, shop_code, tip, 
+      app_version)
     values (#{id,jdbcType=BIGINT}, #{bindingStatus,jdbcType=TINYINT}, #{onlineStatus,jdbcType=TINYINT}, 
       #{bindingTime,jdbcType=VARCHAR}, #{shopName,jdbcType=VARCHAR}, #{shopAddress,jdbcType=VARCHAR}, 
       #{deviceVersion,jdbcType=VARCHAR}, #{equipmentDesc,jdbcType=VARCHAR}, #{actived,jdbcType=TINYINT}, 
@@ -147,8 +148,8 @@
       #{version,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{wifiNameUse,jdbcType=VARCHAR}, 
       #{wifiNameUsePassword,jdbcType=VARCHAR}, #{wifiNameCanuseeOne,jdbcType=VARCHAR}, 
       #{wifiNameCanuseePasswordOne,jdbcType=VARCHAR}, #{wifiNameCanuseeTwo,jdbcType=VARCHAR}, 
-      #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR}, #{shopCode,jdbcType=VARCHAR}, #{tip,jdbcType=VARCHAR}
-      )
+      #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR}, #{shopCode,jdbcType=VARCHAR}, #{tip,jdbcType=VARCHAR}, 
+      #{appVersion,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="com.yr.net.ad.model.DeviceInfo" >
     insert into device_info
@@ -237,6 +238,9 @@
       <if test="tip != null" >
         tip,
       </if>
+      <if test="appVersion != null" >
+        app_version,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -322,6 +326,9 @@
       </if>
       <if test="tip != null" >
         #{tip,jdbcType=VARCHAR},
+      </if>
+      <if test="appVersion != null" >
+        #{appVersion,jdbcType=VARCHAR},
       </if>
     </trim>
   </insert>
@@ -418,6 +425,9 @@
       <if test="record.tip != null" >
         tip = #{record.tip,jdbcType=VARCHAR},
       </if>
+      <if test="record.appVersion != null" >
+        app_version = #{record.appVersion,jdbcType=VARCHAR},
+      </if>
     </set>
     <if test="_parameter != null" >
       <include refid="Update_By_Example_Where_Clause" />
@@ -452,7 +462,8 @@
       wifi_name_canusee_two = #{record.wifiNameCanuseeTwo,jdbcType=VARCHAR},
       wifi_name_canusee_password_two = #{record.wifiNameCanuseePasswordTwo,jdbcType=VARCHAR},
       shop_code = #{record.shopCode,jdbcType=VARCHAR},
-      tip = #{record.tip,jdbcType=VARCHAR}
+      tip = #{record.tip,jdbcType=VARCHAR},
+      app_version = #{record.appVersion,jdbcType=VARCHAR}
     <if test="_parameter != null" >
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -541,6 +552,9 @@
       <if test="tip != null" >
         tip = #{tip,jdbcType=VARCHAR},
       </if>
+      <if test="appVersion != null" >
+        app_version = #{appVersion,jdbcType=VARCHAR},
+      </if>
     </set>
     where id = #{id,jdbcType=BIGINT}
   </update>
@@ -572,7 +586,8 @@
       wifi_name_canusee_two = #{wifiNameCanuseeTwo,jdbcType=VARCHAR},
       wifi_name_canusee_password_two = #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR},
       shop_code = #{shopCode,jdbcType=VARCHAR},
-      tip = #{tip,jdbcType=VARCHAR}
+      tip = #{tip,jdbcType=VARCHAR},
+      app_version = #{appVersion,jdbcType=VARCHAR}
     where id = #{id,jdbcType=BIGINT}
   </update>
   <select resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.DeviceInfoCriteria" id="selectByExampleWithRowbounds" >
