@@ -1,6 +1,9 @@
 package com.yr.net.filter;
 
 import com.alibaba.fastjson.JSONObject;
+import com.yr.net.ad.dao.DeviceInfoMapper;
+import com.yr.net.ad.model.DeviceInfo;
+import com.yr.net.ad.model.DeviceInfoCriteria;
 import com.yr.net.device.codec.MsgDecoder;
 import com.yr.net.entity.DeviceGpsLog;
 import com.yr.net.filterchain.IoFilterAdapter;
@@ -9,6 +12,7 @@ import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.ErrorCode;
 import com.yr.net.packet.PacketType;
 import com.yr.net.session.IoSession;
+import com.yr.net.util.SpringUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 
@@ -40,8 +44,20 @@ public class DeviceLoginFilter extends IoFilterAdapter {
     public void messageReceived(NextFilter nextFilter, IoSession session, AbstractPacket packet) throws Exception {
         if (StringUtils.equals(PacketType.auth.getCode(),packet.getHead().getType())){
             packet.getHead().setStatusCode(ErrorCode.success.getCode());
+            if(packet.getBody().getPayload() == null){
+                log.error("认证失败，未传入相应设备的mac地址");
+                return;
+            }
+            JSONObject payload = (JSONObject) packet.getBody().getPayload();
             packet.getBody().setPayload(null);
             String authResp = JSONObject.toJSONString(packet);
+            DeviceInfoMapper bean = SpringUtil.getBean(DeviceInfoMapper.class);
+            DeviceInfo deviceInfo = new DeviceInfo();
+            deviceInfo.setAppVersion(packet.getHead().getAppVersion());
+            DeviceInfoCriteria deviceInfoCriteria = new DeviceInfoCriteria();
+            DeviceInfoCriteria.Criteria criteria = deviceInfoCriteria.createCriteria();
+            criteria.andMacAddEqualTo(payload.getString("device"));
+            bean.updateByExampleSelective(deviceInfo,deviceInfoCriteria);
             nextFilter.messageSent(session,packet);
             log.info("认证成功响应:{}",authResp);
             return;
