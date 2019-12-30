@@ -72,6 +72,7 @@ public class ClientNetty2 {
     }
 
     public static void main(String[] args) throws UnsupportedEncodingException, InterruptedException {
-        new ClientNetty2("106.52.92.47", 10086).action();
+        //new ClientNetty2("106.52.92.47", 10086).action();
+        new ClientNetty2("127.0.0.1", 10086).action();
     }
 }

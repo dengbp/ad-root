@@ -8,6 +8,10 @@ import com.yr.net.packet.ErrorCode;
 import com.yr.net.packet.PacketType;
 import com.yr.net.session.IoSession;
 import com.yr.net.session.SessionFactory;
+import io.netty.channel.ChannelId;
+import io.netty.util.Attribute;
+import io.netty.util.AttributeKey;
+import io.netty.util.AttributeMap;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 
@@ -24,10 +28,27 @@ public class HeartBeatFilter extends IoFilterAdapter {
         if (StringUtils.equals(PacketType.heartBeat.getCode(),message.getHead().getType())){
             Object heartBeat = JSONObject.toJSON(message);
             log.info("received heart-beat from client:{}", heartBeat);
+            this.sessionCheck(message,session.getChannel().id());
             nextFilter.messageSent(session,message);
             log.info("response heart-beat to client:{}", heartBeat);
             return;
         }
         nextFilter.messageReceived(session, message);
+    }
+
+    private void sessionCheck(AbstractPacket packet, ChannelId channelId){
+        AttributeMap sessionIdMapChannelId = SessionFactory.getAttributeMap();
+        Long id = packet.getHead().getSessionID();
+        Attribute attribute = sessionIdMapChannelId.attr(AttributeKey.valueOf(id.toString()));
+        if(attribute.get() == null){
+            log.warn("sessionId[{}],session维护丢失",id);
+            attribute.setIfAbsent(channelId.asLongText());
+            Attribute test = SessionFactory.getAttributeMap().attr(AttributeKey.valueOf(id.toString()));
+            Object temp = test.get();
+            if (temp != null){
+                log.info("sessionId[{}],session丢失修复成功",id);
+            }
+            return;
+        }
     }
 }

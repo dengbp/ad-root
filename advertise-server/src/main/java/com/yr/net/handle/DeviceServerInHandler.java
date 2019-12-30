@@ -126,9 +126,18 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
         super.channelActive(ctx);
     }
 
+    /**
+     * Description 有连接断开被移除的时候调用(先于handlerRemoved)
+     * @param ctx
+     * @return void
+     * @Author dengbp
+     * @Date 21:46 2019-12-30
+     **/
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
         super.channelInactive(ctx);
+        long sessionId = SessionFactory.get(ctx.channel().id().asLongText())==null?-1:SessionFactory.get(ctx.channel().id().asLongText()).getId();
+        this.setOffLine(sessionId);
         SessionFactory.cleanSessionInfo(ctx);
     }
 
@@ -143,9 +152,14 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
         log.info("移除Channel ,ChannelId = " + ctx.channel().id().asLongText());
         SessionFactory.remove(ctx.channel().id().asLongText());
         ctx.close();
+
+
+    }
+
+    private void setOffLine(long sessionId){
         DeviceInfoMapper bean = SpringUtil.getBean(DeviceInfoMapper.class);
         DeviceInfo deviceInfo = new DeviceInfo();
-        deviceInfo.setId(Long.getLong(ctx.channel().id().asLongText()));
+        deviceInfo.setId(sessionId);
         deviceInfo.setOnlineStatus(new Byte("1"));
         bean.updateByPrimaryKeySelective(deviceInfo);
     }
