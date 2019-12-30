@@ -47,6 +47,8 @@ public class Head {
     private Long seq;
     /** 对应设备主键 */
     private Long sessionID;
+    /** apk 当前使用版本 */
+    private String appVersion;
 
     public Head(long packetId, int packetSize, String contentCode, Long createTime, Long id, String type, String from, String to, long time,  int length, String payloadEndTag, String statusCode) {
         this.packetId = packetId;
