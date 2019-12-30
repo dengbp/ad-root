@@ -1,6 +1,8 @@
 package com.yr.net.handle;
 
 import com.alibaba.fastjson.JSONObject;
+import com.yr.net.ad.dao.DeviceInfoMapper;
+import com.yr.net.ad.model.DeviceInfo;
 import com.yr.net.authority.DeviceConnectAuth;
 import com.yr.net.monitor.BeanServer;
 import com.yr.net.packet.AbstractPacket;
@@ -9,6 +11,7 @@ import com.yr.net.packet.ReceivePacket;
 import com.yr.net.queue.QueueManager;
 import com.yr.net.queue.TcpCommandQueue;
 import com.yr.net.session.SessionFactory;
+import com.yr.net.util.SpringUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelHandlerContext;
@@ -140,6 +143,11 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
         log.info("移除Channel ,ChannelId = " + ctx.channel().id().asLongText());
         SessionFactory.remove(ctx.channel().id().asLongText());
         ctx.close();
+        DeviceInfoMapper bean = SpringUtil.getBean(DeviceInfoMapper.class);
+        DeviceInfo deviceInfo = new DeviceInfo();
+        deviceInfo.setId(Long.getLong(ctx.channel().id().asLongText()));
+        deviceInfo.setOnlineStatus(new Byte("1"));
+        bean.updateByPrimaryKeySelective(deviceInfo);
     }
 
     /**
