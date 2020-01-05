@@ -35,6 +35,10 @@ public enum PacketType {
 	wifiMessage("020","终端响应wifi信息"),
 	QRCode("024","二维码设置"),
 	sendWifiMessage("026","二维码设置"),
+	setPlayList("027","播放列表设置"),
+	getPlayList("028","获取播放列表"),
+	reDocList("029","回读文件列表"),
+
 
 	/** 设备包 */
 	gps("24","GPS包"),

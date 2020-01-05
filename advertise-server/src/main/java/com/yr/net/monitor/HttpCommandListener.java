@@ -98,6 +98,15 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
             case QRCode:
                 dealWithListen(payload,packet,exclude, PacketType.QRCode);
                 break;
+            case setPlayList:
+                dealWithListen(payload,packet,exclude, PacketType.setPlayList);
+                break;
+            case getPlayList:
+                dealWithListen(payload,packet,exclude, PacketType.getPlayList);
+                break;
+            case reDocList:
+                dealWithListen(payload,packet,exclude, PacketType.reDocList);
+                break;
                 default:
                     log.warn("unavailable packet[{}]",packet.toString());
                     break;
