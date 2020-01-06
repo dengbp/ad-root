@@ -4,8 +4,8 @@ package com.yr.net.packet;
  * Description doto
  * @Author dengbp
  * @Date 11:19 PM 2019/2/21
- * @param 
- * @return 
+ * @param
+ * @return
  **/
 public enum PacketType {
 	/** app包 */
@@ -35,8 +35,8 @@ public enum PacketType {
 	wifiMessage("020","终端响应wifi信息"),
 	QRCode("024","二维码设置"),
 	sendWifiMessage("026","二维码设置"),
-	setPlayList("027","播放列表设置"),
-	getPlayList("028","获取播放列表"),
+	setPlayList("027"," 半屏播列表设置"),
+	getPlayList("028","获取半屏播放列表"),
 	reDocList("029","回读文件列表"),
 
 

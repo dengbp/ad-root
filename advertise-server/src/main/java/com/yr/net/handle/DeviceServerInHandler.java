@@ -138,7 +138,7 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
         super.channelInactive(ctx);
         long sessionId = SessionFactory.get(ctx.channel().id().asLongText())==null?-1:SessionFactory.get(ctx.channel().id().asLongText()).getId();
         this.setOffLine(sessionId);
-        SessionFactory.cleanSessionInfo(ctx);
+        SessionFactory.cleanSessionByCid(ctx);
     }
 
     /**

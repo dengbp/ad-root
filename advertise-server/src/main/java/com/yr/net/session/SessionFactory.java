@@ -80,7 +80,7 @@ public class SessionFactory {
         return sessionIdMapChannelId;
     }
 
-    public static void cleanSessionInfo(final ChannelHandlerContext ctx){
+    public static void cleanSessionByCid(final ChannelHandlerContext ctx){
         AbstractIoSession session = SessionFactory.get(ctx.channel().id().asLongText());
         if (session==null){
             ctx.channel().close();

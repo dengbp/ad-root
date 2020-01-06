@@ -28,7 +28,7 @@ public abstract class AbstractChannelInboundHandlerAdapter extends ChannelInboun
             if (event.state() == IdleState.READER_IDLE) {
                 long sessionId = SessionFactory.get(ctx.channel().id().asLongText())==null?-1:SessionFactory.get(ctx.channel().id().asLongText()).getId();
                 log.warn("关闭设备不活跃通道,session id={}",sessionId);
-                SessionFactory.cleanSessionInfo(ctx);
+                SessionFactory.cleanSessionByCid(ctx);
             }
         } else {
             super.userEventTriggered(ctx,evt);
