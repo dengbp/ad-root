@@ -34,7 +34,7 @@ public enum PacketType {
 	clickMessage("025","点击报文量"),
 	wifiMessage("020","终端响应wifi信息"),
 	QRCode("024","二维码设置"),
-	sendWifiMessage("026","二维码设置"),
+	sendWifiMessage("026","发送WI-FI信息"),
 	setPlayList("027"," 半屏播列表设置"),
 	getPlayList("028","获取半屏播放列表"),
 	reDocList("029","回读文件列表"),
