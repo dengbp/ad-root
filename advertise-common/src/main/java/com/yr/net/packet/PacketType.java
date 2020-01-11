@@ -38,7 +38,7 @@ public enum PacketType {
 	setPlayList("027"," 半屏播列表设置"),
 	getPlayList("028","获取半屏播放列表"),
 	reDocList("029","回读文件列表"),
-
+s
 
 	/** 设备包 */
 	gps("24","GPS包"),
