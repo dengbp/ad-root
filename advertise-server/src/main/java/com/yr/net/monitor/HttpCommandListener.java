@@ -128,7 +128,17 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
                 log.warn("设备[{}]不存在或已弃用",macAdd.get(i).toString());
                 continue;
             }
-         getChanel(macAdd,i,list,packet,exclude,type);
+            Integer tempFlag = 0;
+            tempFlag += getChanel(macAdd,i,list,packet,exclude,type,tempFlag);
+         if(tempFlag == 1){
+             try {
+                 Thread.sleep(60000);
+                 log.warn("尝试第二次请求获取Chanel");
+                 getChanel(macAdd,i,list,packet,exclude,type,tempFlag);
+             } catch (InterruptedException e) {
+                 e.printStackTrace();
+             }
+         }
         }
     }
 
@@ -141,7 +151,7 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
      * @param exclude
      * @param type
      */
-    public void getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList, AbstractPacket packet, List<String> exclude, PacketType type){
+    public Integer getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList, AbstractPacket packet, List<String> exclude, PacketType type, Integer tempFlag){
         AttributeMap sessionIdMapChannelId = SessionFactory.getAttributeMap();
         Long id = deviceInfoList.get(0).getId();
         packet.getHead().setSessionID(id);
@@ -149,12 +159,13 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
         Object channelId = attribute.get();
         if(channelId == null){
             log.warn("设备[{}],sessionId[{}]没有上线",macAdd.get(i).toString(),id);
-            return;
+            return ++tempFlag;
         }
         AbstractIoSession abstractIoSession = SessionFactory.get((String) channelId);
         Channel channel = abstractIoSession.getChannel();
         channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,type))+PACKAGE_END, CharsetUtil.UTF_8));
         TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
         queue.offer(packet);
+        return 0;
     }
 }
