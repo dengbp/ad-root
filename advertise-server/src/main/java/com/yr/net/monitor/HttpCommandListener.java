@@ -2,8 +2,8 @@ package com.yr.net.monitor;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.yr.net.ad.finalModel.FinalModel;
 import com.yr.net.ad.model.DeviceInfo;
-import com.yr.net.model.FinalModel;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.queue.QueueManager;
 import com.yr.net.queue.TcpCommandQueue;

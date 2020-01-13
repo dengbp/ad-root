@@ -1,10 +1,6 @@
-package com.yr.net.model;
+package com.yr.net.ad.finalModel;
 
-import com.yr.net.ad.model.AdCodeDictionary;
-
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
