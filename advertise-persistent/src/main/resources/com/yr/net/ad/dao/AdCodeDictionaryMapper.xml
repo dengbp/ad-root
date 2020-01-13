@@ -3,7 +3,7 @@
 <mapper namespace="com.yr.net.ad.dao.AdCodeDictionaryMapper" >
   <resultMap id="BaseResultMap" type="com.yr.net.ad.model.AdCodeDictionary" >
     <id column="id" property="id" jdbcType="BIGINT" />
-    <result column="fun_code" property="funCode" jdbcType="INTEGER" />
+    <result column="fun_code" property="funCode" jdbcType="VARCHAR" />
     <result column="description" property="description" jdbcType="VARCHAR" />
     <result column="state" property="state" jdbcType="INTEGER" />
     <result column="create_time" property="createTime" jdbcType="BIGINT" />
@@ -110,7 +110,7 @@
       state, create_time, user_id, 
       user_name, update_time, update_user_id, 
       update_user_name)
-    values (#{id,jdbcType=BIGINT}, #{funCode,jdbcType=INTEGER}, #{description,jdbcType=VARCHAR}, 
+    values (#{id,jdbcType=BIGINT}, #{funCode,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, 
       #{state,jdbcType=INTEGER}, #{createTime,jdbcType=BIGINT}, #{userId,jdbcType=BIGINT}, 
       #{userName,jdbcType=VARCHAR}, #{updateTime,jdbcType=BIGINT}, #{updateUserId,jdbcType=BIGINT}, 
       #{updateUserName,jdbcType=VARCHAR})
@@ -154,7 +154,7 @@
         #{id,jdbcType=BIGINT},
       </if>
       <if test="funCode != null" >
-        #{funCode,jdbcType=INTEGER},
+        #{funCode,jdbcType=VARCHAR},
       </if>
       <if test="description != null" >
         #{description,jdbcType=VARCHAR},
@@ -195,7 +195,7 @@
         id = #{record.id,jdbcType=BIGINT},
       </if>
       <if test="record.funCode != null" >
-        fun_code = #{record.funCode,jdbcType=INTEGER},
+        fun_code = #{record.funCode,jdbcType=VARCHAR},
       </if>
       <if test="record.description != null" >
         description = #{record.description,jdbcType=VARCHAR},
@@ -229,7 +229,7 @@
   <update id="updateByExample" parameterType="map" >
     update ad_code_dictionary
     set id = #{record.id,jdbcType=BIGINT},
-      fun_code = #{record.funCode,jdbcType=INTEGER},
+      fun_code = #{record.funCode,jdbcType=VARCHAR},
       description = #{record.description,jdbcType=VARCHAR},
       state = #{record.state,jdbcType=INTEGER},
       create_time = #{record.createTime,jdbcType=BIGINT},
@@ -246,7 +246,7 @@
     update ad_code_dictionary
     <set >
       <if test="funCode != null" >
-        fun_code = #{funCode,jdbcType=INTEGER},
+        fun_code = #{funCode,jdbcType=VARCHAR},
       </if>
       <if test="description != null" >
         description = #{description,jdbcType=VARCHAR},
@@ -277,7 +277,7 @@
   </update>
   <update id="updateByPrimaryKey" parameterType="com.yr.net.ad.model.AdCodeDictionary" >
     update ad_code_dictionary
-    set fun_code = #{funCode,jdbcType=INTEGER},
+    set fun_code = #{funCode,jdbcType=VARCHAR},
       description = #{description,jdbcType=VARCHAR},
       state = #{state,jdbcType=INTEGER},
       create_time = #{createTime,jdbcType=BIGINT},

@@ -174,52 +174,62 @@ public class AdCodeDictionaryCriteria {
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeEqualTo(Integer value) {
+        public Criteria andFunCodeEqualTo(String value) {
             addCriterion("fun_code =", value, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeNotEqualTo(Integer value) {
+        public Criteria andFunCodeNotEqualTo(String value) {
             addCriterion("fun_code <>", value, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeGreaterThan(Integer value) {
+        public Criteria andFunCodeGreaterThan(String value) {
             addCriterion("fun_code >", value, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeGreaterThanOrEqualTo(Integer value) {
+        public Criteria andFunCodeGreaterThanOrEqualTo(String value) {
             addCriterion("fun_code >=", value, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeLessThan(Integer value) {
+        public Criteria andFunCodeLessThan(String value) {
             addCriterion("fun_code <", value, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeLessThanOrEqualTo(Integer value) {
+        public Criteria andFunCodeLessThanOrEqualTo(String value) {
             addCriterion("fun_code <=", value, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeIn(List<Integer> values) {
+        public Criteria andFunCodeLike(String value) {
+            addCriterion("fun_code like", value, "funCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andFunCodeNotLike(String value) {
+            addCriterion("fun_code not like", value, "funCode");
+            return (Criteria) this;
+        }
+
+        public Criteria andFunCodeIn(List<String> values) {
             addCriterion("fun_code in", values, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeNotIn(List<Integer> values) {
+        public Criteria andFunCodeNotIn(List<String> values) {
             addCriterion("fun_code not in", values, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeBetween(Integer value1, Integer value2) {
+        public Criteria andFunCodeBetween(String value1, String value2) {
             addCriterion("fun_code between", value1, value2, "funCode");
             return (Criteria) this;
         }
 
-        public Criteria andFunCodeNotBetween(Integer value1, Integer value2) {
+        public Criteria andFunCodeNotBetween(String value1, String value2) {
             addCriterion("fun_code not between", value1, value2, "funCode");
             return (Criteria) this;
         }
@@ -731,6 +741,11 @@ public class AdCodeDictionaryCriteria {
 
         public Criteria andUpdateUserNameNotBetween(String value1, String value2) {
             addCriterion("update_user_name not between", value1, value2, "updateUserName");
+            return (Criteria) this;
+        }
+
+        public Criteria andFunCodeLikeInsensitive(String value) {
+            addCriterion("upper(fun_code) like", value.toUpperCase(), "funCode");
             return (Criteria) this;
         }
 

@@ -5,7 +5,7 @@ import java.io.Serializable;
 public class AdCodeDictionary implements Serializable {
     private Long id;
 
-    private Integer funCode;
+    private String funCode;
 
     private String description;
 
@@ -33,12 +33,12 @@ public class AdCodeDictionary implements Serializable {
         this.id = id;
     }
 
-    public Integer getFunCode() {
+    public String getFunCode() {
         return funCode;
     }
 
-    public void setFunCode(Integer funCode) {
-        this.funCode = funCode;
+    public void setFunCode(String funCode) {
+        this.funCode = funCode == null ? null : funCode.trim();
     }
 
     public String getDescription() {
