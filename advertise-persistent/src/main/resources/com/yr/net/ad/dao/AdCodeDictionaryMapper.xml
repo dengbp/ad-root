@@ -302,4 +302,9 @@
       order by ${orderByClause}
     </if>
   </select>
+  <select id="selectAllDictionary" resultType="com.yr.net.ad.model.AdCodeDictionary">
+    select fun_code as funCode, description as description from
+     ad_code_dictionary
+     where  state = 0
+  </select>
 </mapper>

@@ -33,8 +33,6 @@ public class DeviceInfo implements Serializable {
 
     private Byte status;
 
-    private Byte enabled;
-
     private String qrcodeName;
 
     private String macAdd;
@@ -46,18 +44,6 @@ public class DeviceInfo implements Serializable {
     private String wifiNameUse;
 
     private String wifiNameUsePassword;
-
-    private String wifiNameCanuseeOne;
-
-    private String wifiNameCanuseePasswordOne;
-
-    private String wifiNameCanuseeTwo;
-
-    private String wifiNameCanuseePasswordTwo;
-
-    private String shopCode;
-
-    private String tip;
 
     private String appVersion;
 
@@ -183,14 +169,6 @@ public class DeviceInfo implements Serializable {
         this.status = status;
     }
 
-    public Byte getEnabled() {
-        return enabled;
-    }
-
-    public void setEnabled(Byte enabled) {
-        this.enabled = enabled;
-    }
-
     public String getQrcodeName() {
         return qrcodeName;
     }
@@ -239,54 +217,6 @@ public class DeviceInfo implements Serializable {
         this.wifiNameUsePassword = wifiNameUsePassword == null ? null : wifiNameUsePassword.trim();
     }
 
-    public String getWifiNameCanuseeOne() {
-        return wifiNameCanuseeOne;
-    }
-
-    public void setWifiNameCanuseeOne(String wifiNameCanuseeOne) {
-        this.wifiNameCanuseeOne = wifiNameCanuseeOne == null ? null : wifiNameCanuseeOne.trim();
-    }
-
-    public String getWifiNameCanuseePasswordOne() {
-        return wifiNameCanuseePasswordOne;
-    }
-
-    public void setWifiNameCanuseePasswordOne(String wifiNameCanuseePasswordOne) {
-        this.wifiNameCanuseePasswordOne = wifiNameCanuseePasswordOne == null ? null : wifiNameCanuseePasswordOne.trim();
-    }
-
-    public String getWifiNameCanuseeTwo() {
-        return wifiNameCanuseeTwo;
-    }
-
-    public void setWifiNameCanuseeTwo(String wifiNameCanuseeTwo) {
-        this.wifiNameCanuseeTwo = wifiNameCanuseeTwo == null ? null : wifiNameCanuseeTwo.trim();
-    }
-
-    public String getWifiNameCanuseePasswordTwo() {
-        return wifiNameCanuseePasswordTwo;
-    }
-
-    public void setWifiNameCanuseePasswordTwo(String wifiNameCanuseePasswordTwo) {
-        this.wifiNameCanuseePasswordTwo = wifiNameCanuseePasswordTwo == null ? null : wifiNameCanuseePasswordTwo.trim();
-    }
-
-    public String getShopCode() {
-        return shopCode;
-    }
-
-    public void setShopCode(String shopCode) {
-        this.shopCode = shopCode == null ? null : shopCode.trim();
-    }
-
-    public String getTip() {
-        return tip;
-    }
-
-    public void setTip(String tip) {
-        this.tip = tip == null ? null : tip.trim();
-    }
-
     public String getAppVersion() {
         return appVersion;
     }
@@ -316,19 +246,12 @@ public class DeviceInfo implements Serializable {
         sb.append(", createById=").append(createById);
         sb.append(", createByName=").append(createByName);
         sb.append(", status=").append(status);
-        sb.append(", enabled=").append(enabled);
         sb.append(", qrcodeName=").append(qrcodeName);
         sb.append(", macAdd=").append(macAdd);
         sb.append(", version=").append(version);
         sb.append(", remark=").append(remark);
         sb.append(", wifiNameUse=").append(wifiNameUse);
         sb.append(", wifiNameUsePassword=").append(wifiNameUsePassword);
-        sb.append(", wifiNameCanuseeOne=").append(wifiNameCanuseeOne);
-        sb.append(", wifiNameCanuseePasswordOne=").append(wifiNameCanuseePasswordOne);
-        sb.append(", wifiNameCanuseeTwo=").append(wifiNameCanuseeTwo);
-        sb.append(", wifiNameCanuseePasswordTwo=").append(wifiNameCanuseePasswordTwo);
-        sb.append(", shopCode=").append(shopCode);
-        sb.append(", tip=").append(tip);
         sb.append(", appVersion=").append(appVersion);
         sb.append("]");
         return sb.toString();

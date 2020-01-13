@@ -17,19 +17,12 @@
     <result column="create_by_id" property="createById" jdbcType="BIGINT" />
     <result column="create_by_name" property="createByName" jdbcType="VARCHAR" />
     <result column="status" property="status" jdbcType="TINYINT" />
-    <result column="enabled" property="enabled" jdbcType="TINYINT" />
     <result column="QRcode_name" property="qrcodeName" jdbcType="VARCHAR" />
     <result column="mac_add" property="macAdd" jdbcType="VARCHAR" />
     <result column="version" property="version" jdbcType="VARCHAR" />
     <result column="remark" property="remark" jdbcType="VARCHAR" />
     <result column="wifi_name_use" property="wifiNameUse" jdbcType="VARCHAR" />
     <result column="wifi_name_use_password" property="wifiNameUsePassword" jdbcType="VARCHAR" />
-    <result column="wifi_name_canusee_one" property="wifiNameCanuseeOne" jdbcType="VARCHAR" />
-    <result column="wifi_name_canusee_password_one" property="wifiNameCanuseePasswordOne" jdbcType="VARCHAR" />
-    <result column="wifi_name_canusee_two" property="wifiNameCanuseeTwo" jdbcType="VARCHAR" />
-    <result column="wifi_name_canusee_password_two" property="wifiNameCanuseePasswordTwo" jdbcType="VARCHAR" />
-    <result column="shop_code" property="shopCode" jdbcType="VARCHAR" />
-    <result column="tip" property="tip" jdbcType="VARCHAR" />
     <result column="app_version" property="appVersion" jdbcType="VARCHAR" />
   </resultMap>
   <sql id="Example_Where_Clause" >
@@ -93,9 +86,8 @@
   <sql id="Base_Column_List" >
     id, binding_status, online_status, binding_time, shop_name, shop_address, device_version, 
     equipment_desc, actived, last_online_time, create_time, update_time, create_by_id, 
-    create_by_name, status, enabled, QRcode_name, mac_add, version, remark, wifi_name_use, 
-    wifi_name_use_password, wifi_name_canusee_one, wifi_name_canusee_password_one, wifi_name_canusee_two, 
-    wifi_name_canusee_password_two, shop_code, tip, app_version
+    create_by_name, status, QRcode_name, mac_add, version, remark, wifi_name_use, wifi_name_use_password, 
+    app_version
   </sql>
   <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.yr.net.ad.model.DeviceInfoCriteria" >
     select
@@ -133,22 +125,16 @@
       device_version, equipment_desc, actived, 
       last_online_time, create_time, update_time, 
       create_by_id, create_by_name, status, 
-      enabled, QRcode_name, mac_add, 
-      version, remark, wifi_name_use, 
-      wifi_name_use_password, wifi_name_canusee_one, 
-      wifi_name_canusee_password_one, wifi_name_canusee_two, 
-      wifi_name_canusee_password_two, shop_code, tip, 
+      QRcode_name, mac_add, version, 
+      remark, wifi_name_use, wifi_name_use_password, 
       app_version)
     values (#{id,jdbcType=BIGINT}, #{bindingStatus,jdbcType=TINYINT}, #{onlineStatus,jdbcType=TINYINT}, 
       #{bindingTime,jdbcType=VARCHAR}, #{shopName,jdbcType=VARCHAR}, #{shopAddress,jdbcType=VARCHAR}, 
       #{deviceVersion,jdbcType=VARCHAR}, #{equipmentDesc,jdbcType=VARCHAR}, #{actived,jdbcType=TINYINT}, 
       #{lastOnlineTime,jdbcType=VARCHAR}, #{createTime,jdbcType=VARCHAR}, #{updateTime,jdbcType=VARCHAR}, 
       #{createById,jdbcType=BIGINT}, #{createByName,jdbcType=VARCHAR}, #{status,jdbcType=TINYINT}, 
-      #{enabled,jdbcType=TINYINT}, #{qrcodeName,jdbcType=VARCHAR}, #{macAdd,jdbcType=VARCHAR}, 
-      #{version,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{wifiNameUse,jdbcType=VARCHAR}, 
-      #{wifiNameUsePassword,jdbcType=VARCHAR}, #{wifiNameCanuseeOne,jdbcType=VARCHAR}, 
-      #{wifiNameCanuseePasswordOne,jdbcType=VARCHAR}, #{wifiNameCanuseeTwo,jdbcType=VARCHAR}, 
-      #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR}, #{shopCode,jdbcType=VARCHAR}, #{tip,jdbcType=VARCHAR}, 
+      #{qrcodeName,jdbcType=VARCHAR}, #{macAdd,jdbcType=VARCHAR}, #{version,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{wifiNameUse,jdbcType=VARCHAR}, #{wifiNameUsePassword,jdbcType=VARCHAR}, 
       #{appVersion,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="com.yr.net.ad.model.DeviceInfo" >
@@ -199,9 +185,6 @@
       <if test="status != null" >
         status,
       </if>
-      <if test="enabled != null" >
-        enabled,
-      </if>
       <if test="qrcodeName != null" >
         QRcode_name,
       </if>
@@ -219,24 +202,6 @@
       </if>
       <if test="wifiNameUsePassword != null" >
         wifi_name_use_password,
-      </if>
-      <if test="wifiNameCanuseeOne != null" >
-        wifi_name_canusee_one,
-      </if>
-      <if test="wifiNameCanuseePasswordOne != null" >
-        wifi_name_canusee_password_one,
-      </if>
-      <if test="wifiNameCanuseeTwo != null" >
-        wifi_name_canusee_two,
-      </if>
-      <if test="wifiNameCanuseePasswordTwo != null" >
-        wifi_name_canusee_password_two,
-      </if>
-      <if test="shopCode != null" >
-        shop_code,
-      </if>
-      <if test="tip != null" >
-        tip,
       </if>
       <if test="appVersion != null" >
         app_version,
@@ -288,9 +253,6 @@
       <if test="status != null" >
         #{status,jdbcType=TINYINT},
       </if>
-      <if test="enabled != null" >
-        #{enabled,jdbcType=TINYINT},
-      </if>
       <if test="qrcodeName != null" >
         #{qrcodeName,jdbcType=VARCHAR},
       </if>
@@ -308,24 +270,6 @@
       </if>
       <if test="wifiNameUsePassword != null" >
         #{wifiNameUsePassword,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseeOne != null" >
-        #{wifiNameCanuseeOne,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseePasswordOne != null" >
-        #{wifiNameCanuseePasswordOne,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseeTwo != null" >
-        #{wifiNameCanuseeTwo,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseePasswordTwo != null" >
-        #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR},
-      </if>
-      <if test="shopCode != null" >
-        #{shopCode,jdbcType=VARCHAR},
-      </if>
-      <if test="tip != null" >
-        #{tip,jdbcType=VARCHAR},
       </if>
       <if test="appVersion != null" >
         #{appVersion,jdbcType=VARCHAR},
@@ -386,9 +330,6 @@
       <if test="record.status != null" >
         status = #{record.status,jdbcType=TINYINT},
       </if>
-      <if test="record.enabled != null" >
-        enabled = #{record.enabled,jdbcType=TINYINT},
-      </if>
       <if test="record.qrcodeName != null" >
         QRcode_name = #{record.qrcodeName,jdbcType=VARCHAR},
       </if>
@@ -406,24 +347,6 @@
       </if>
       <if test="record.wifiNameUsePassword != null" >
         wifi_name_use_password = #{record.wifiNameUsePassword,jdbcType=VARCHAR},
-      </if>
-      <if test="record.wifiNameCanuseeOne != null" >
-        wifi_name_canusee_one = #{record.wifiNameCanuseeOne,jdbcType=VARCHAR},
-      </if>
-      <if test="record.wifiNameCanuseePasswordOne != null" >
-        wifi_name_canusee_password_one = #{record.wifiNameCanuseePasswordOne,jdbcType=VARCHAR},
-      </if>
-      <if test="record.wifiNameCanuseeTwo != null" >
-        wifi_name_canusee_two = #{record.wifiNameCanuseeTwo,jdbcType=VARCHAR},
-      </if>
-      <if test="record.wifiNameCanuseePasswordTwo != null" >
-        wifi_name_canusee_password_two = #{record.wifiNameCanuseePasswordTwo,jdbcType=VARCHAR},
-      </if>
-      <if test="record.shopCode != null" >
-        shop_code = #{record.shopCode,jdbcType=VARCHAR},
-      </if>
-      <if test="record.tip != null" >
-        tip = #{record.tip,jdbcType=VARCHAR},
       </if>
       <if test="record.appVersion != null" >
         app_version = #{record.appVersion,jdbcType=VARCHAR},
@@ -450,19 +373,12 @@
       create_by_id = #{record.createById,jdbcType=BIGINT},
       create_by_name = #{record.createByName,jdbcType=VARCHAR},
       status = #{record.status,jdbcType=TINYINT},
-      enabled = #{record.enabled,jdbcType=TINYINT},
       QRcode_name = #{record.qrcodeName,jdbcType=VARCHAR},
       mac_add = #{record.macAdd,jdbcType=VARCHAR},
       version = #{record.version,jdbcType=VARCHAR},
       remark = #{record.remark,jdbcType=VARCHAR},
       wifi_name_use = #{record.wifiNameUse,jdbcType=VARCHAR},
       wifi_name_use_password = #{record.wifiNameUsePassword,jdbcType=VARCHAR},
-      wifi_name_canusee_one = #{record.wifiNameCanuseeOne,jdbcType=VARCHAR},
-      wifi_name_canusee_password_one = #{record.wifiNameCanuseePasswordOne,jdbcType=VARCHAR},
-      wifi_name_canusee_two = #{record.wifiNameCanuseeTwo,jdbcType=VARCHAR},
-      wifi_name_canusee_password_two = #{record.wifiNameCanuseePasswordTwo,jdbcType=VARCHAR},
-      shop_code = #{record.shopCode,jdbcType=VARCHAR},
-      tip = #{record.tip,jdbcType=VARCHAR},
       app_version = #{record.appVersion,jdbcType=VARCHAR}
     <if test="_parameter != null" >
       <include refid="Update_By_Example_Where_Clause" />
@@ -513,9 +429,6 @@
       <if test="status != null" >
         status = #{status,jdbcType=TINYINT},
       </if>
-      <if test="enabled != null" >
-        enabled = #{enabled,jdbcType=TINYINT},
-      </if>
       <if test="qrcodeName != null" >
         QRcode_name = #{qrcodeName,jdbcType=VARCHAR},
       </if>
@@ -533,24 +446,6 @@
       </if>
       <if test="wifiNameUsePassword != null" >
         wifi_name_use_password = #{wifiNameUsePassword,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseeOne != null" >
-        wifi_name_canusee_one = #{wifiNameCanuseeOne,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseePasswordOne != null" >
-        wifi_name_canusee_password_one = #{wifiNameCanuseePasswordOne,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseeTwo != null" >
-        wifi_name_canusee_two = #{wifiNameCanuseeTwo,jdbcType=VARCHAR},
-      </if>
-      <if test="wifiNameCanuseePasswordTwo != null" >
-        wifi_name_canusee_password_two = #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR},
-      </if>
-      <if test="shopCode != null" >
-        shop_code = #{shopCode,jdbcType=VARCHAR},
-      </if>
-      <if test="tip != null" >
-        tip = #{tip,jdbcType=VARCHAR},
       </if>
       <if test="appVersion != null" >
         app_version = #{appVersion,jdbcType=VARCHAR},
@@ -574,19 +469,12 @@
       create_by_id = #{createById,jdbcType=BIGINT},
       create_by_name = #{createByName,jdbcType=VARCHAR},
       status = #{status,jdbcType=TINYINT},
-      enabled = #{enabled,jdbcType=TINYINT},
       QRcode_name = #{qrcodeName,jdbcType=VARCHAR},
       mac_add = #{macAdd,jdbcType=VARCHAR},
       version = #{version,jdbcType=VARCHAR},
       remark = #{remark,jdbcType=VARCHAR},
       wifi_name_use = #{wifiNameUse,jdbcType=VARCHAR},
       wifi_name_use_password = #{wifiNameUsePassword,jdbcType=VARCHAR},
-      wifi_name_canusee_one = #{wifiNameCanuseeOne,jdbcType=VARCHAR},
-      wifi_name_canusee_password_one = #{wifiNameCanuseePasswordOne,jdbcType=VARCHAR},
-      wifi_name_canusee_two = #{wifiNameCanuseeTwo,jdbcType=VARCHAR},
-      wifi_name_canusee_password_two = #{wifiNameCanuseePasswordTwo,jdbcType=VARCHAR},
-      shop_code = #{shopCode,jdbcType=VARCHAR},
-      tip = #{tip,jdbcType=VARCHAR},
       app_version = #{appVersion,jdbcType=VARCHAR}
     where id = #{id,jdbcType=BIGINT}
   </update>

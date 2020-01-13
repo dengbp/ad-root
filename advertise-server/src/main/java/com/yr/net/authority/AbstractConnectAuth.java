@@ -49,7 +49,7 @@ public abstract class AbstractConnectAuth {
      * @param terminalType 终端类型
      * @return boolean
      **/
-    protected boolean authorization(String sessionKey,String macAddr,TerminalType terminalType,DeviceInfo temp){
+    protected boolean authorization(String sessionKey, String macAddr, TerminalType terminalType, DeviceInfo temp){
         /**根据id查数据库是否有该用户，没有则关闭连接，有则如下操作,设置属性等 */
 //        if(terminalType.equals(TerminalType.USER)){
 //            CustomerRepository customerRepository = SpringUtil.getBean(CustomerRepository.class);
@@ -61,8 +61,8 @@ public abstract class AbstractConnectAuth {
             DeviceInfoMapper deviceInfoMapper = SpringUtil.getBean(DeviceInfoMapper.class);
             DeviceInfoCriteria deviceInfoCriteria = new DeviceInfoCriteria();
             DeviceInfoCriteria.Criteria criteria = deviceInfoCriteria.createCriteria();
-            criteria.andMacAddEqualTo(macAddr.toString());
-            criteria.andEnabledEqualTo(new Byte("1"));
+            criteria.andMacAddEqualTo(macAddr);
+            criteria.andActivedEqualTo(new Byte("2"));
             List<DeviceInfo> list =  deviceInfoMapper.selectByExample(deviceInfoCriteria);
             if (list==null || list.isEmpty()){
                 return false;

@@ -44,7 +44,7 @@ public class ClientHandler extends ChannelInboundHandlerAdapter {
             System.err.println("client--收到  ：" + respStr);
 
             ClientHandler.ctx = ctx;
-            this.wifiSetting();
+//            this.wifiSetting();
             Executors.newSingleThreadExecutor().execute(ClientHandler::sendHeartBeat);
 //            String commond = Upload.screenshot();
 //            System.out.println("------:"+commond);
@@ -69,17 +69,6 @@ public class ClientHandler extends ChannelInboundHandlerAdapter {
     }
 
     public static void sendHeartBeat(){
-        for (;;){
-            try {
-                Thread.sleep(10*1000);
-                String heartBeat = "{\"head\":{\"contentCode\":\"UTF-8\",\"packetId\":201912161706173,\"length\":0,\"packetSize\":0,\"sessionID\":6,\"type\":\"002\",\"version\":\"1.0\",\"time\":20191216170617,\"seq\":1,\"statusCode\":\"\"}}"+"$_$";
-                ctx.channel().writeAndFlush(Unpooled.copiedBuffer(heartBeat.getBytes("UTF-8")));
-                System.out.println("发心跳："+heartBeat);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            } catch (UnsupportedEncodingException e) {
-                e.printStackTrace();
-            }
-        }
+
     }
 }

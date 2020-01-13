@@ -3,8 +3,8 @@ package com.yr.net.monitor;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.yr.net.ad.model.DeviceInfo;
+import com.yr.net.model.FinalModel;
 import com.yr.net.packet.AbstractPacket;
-import com.yr.net.packet.PacketType;
 import com.yr.net.queue.QueueManager;
 import com.yr.net.queue.TcpCommandQueue;
 import com.yr.net.session.AbstractIoSession;
@@ -16,6 +16,7 @@ import io.netty.util.AttributeKey;
 import io.netty.util.AttributeMap;
 import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,83 +35,15 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
     public void listen(AbstractPacket packet) {
         List<String> exclude = new ArrayList<>();
         JSONObject payload = (JSONObject)packet.getBody().getPayload();
-        if(PacketType.getTypeByCode(packet.getHead().getType()) == null){
+        String funCode = packet.getHead().getType();
+        String description = (String) FinalModel.dictionaryMap.get(funCode);
+        if(StringUtils.isEmpty(description)){
             log.warn("不识别报文类型 {}",packet.toString());
             return;
         }
         exclude.add("macAdd");
         exclude.add("type");
-        switch (PacketType.getTypeByCode(packet.getHead().getType())) {
-            case download:
-                dealWithListen(payload,packet,exclude, PacketType.download);
-                break;
-            case playList:
-                dealWithListen(payload,packet,exclude, PacketType.playList);
-                break;
-            case subtitleList:
-                dealWithListen(payload,packet,exclude, PacketType.subtitleList);
-                break;
-            case background:
-                dealWithListen(payload,packet,exclude, PacketType.background);
-                break;
-            case volume:
-                dealWithListen(payload,packet,exclude, PacketType.volume);
-                break;
-            case play:
-                dealWithListen(payload,packet,exclude, PacketType.play);
-                break;
-            case pause:
-                dealWithListen(payload,packet,exclude, PacketType.pause);
-                break;
-            case reset:
-                dealWithListen(payload,packet,exclude, PacketType.reset);
-                break;
-            case obtainVolume:
-                dealWithListen(payload,packet,exclude, PacketType.obtainVolume);
-                break;
-            case obtainPlayList:
-                dealWithListen(payload,packet,exclude, PacketType.obtainPlayList);
-                break;
-            case obtainVideo:
-                dealWithListen(payload,packet,exclude, PacketType.obtainVideo);
-                break;
-            case deleteVideo:
-                dealWithListen(payload,packet,exclude, PacketType.deleteVideo);
-                break;
-            case obtainSubtitle:
-                dealWithListen(payload,packet,exclude, PacketType.obtainSubtitle);
-                break;
-            case obtainBackground:
-                dealWithListen(payload,packet,exclude, PacketType.obtainBackground);
-                break;
-            case obtainCaptureScreen:
-                dealWithListen(payload,packet,exclude, PacketType.obtainCaptureScreen);
-                break;
-            case software:
-                dealWithListen(payload,packet,exclude, PacketType.software);
-                break;
-            case clickMessage:
-                dealWithListen(payload,packet,exclude, PacketType.clickMessage);
-                break;
-            case sendWifiMessage:
-                dealWithListen(payload,packet,exclude, PacketType.sendWifiMessage);
-                break;
-            case QRCode:
-                dealWithListen(payload,packet,exclude, PacketType.QRCode);
-                break;
-            case setPlayList:
-                dealWithListen(payload,packet,exclude, PacketType.setPlayList);
-                break;
-            case getPlayList:
-                dealWithListen(payload,packet,exclude, PacketType.getPlayList);
-                break;
-            case reDocList:
-                dealWithListen(payload,packet,exclude, PacketType.reDocList);
-                break;
-                default:
-                    log.warn("unavailable packet[{}]",packet.toString());
-                    break;
-        }
+        dealWithListen(payload,packet,exclude, funCode);
     }
 
 
@@ -118,9 +51,9 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
      * @param payload body信息
      * @param packet  packet信息包
      * @param exclude 需要被移除的key信息 不希望设备接收的信息
-     * @param type 对应编码
+     * @param funCode 对应编码
      */
-    public void dealWithListen(JSONObject payload,AbstractPacket packet,List<String> exclude, PacketType type){
+    public void dealWithListen(JSONObject payload,AbstractPacket packet,List<String> exclude, String funCode){
         JSONArray macAdd = payload.getJSONArray("macAdd");
         for(int i = 0; i < macAdd.size();i++ ) {
             List<DeviceInfo> list = this.getDevices(macAdd,i);
@@ -129,12 +62,12 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
                 continue;
             }
             Integer tempFlag = 0;
-            tempFlag += getChanel(macAdd,i,list,packet,exclude,type,tempFlag);
+            tempFlag += getChanel(macAdd,i,list,packet,exclude,funCode,tempFlag);
          if(tempFlag == 1){
              try {
                  Thread.sleep(60000);
                  log.warn("尝试第二次请求获取Chanel");
-                 getChanel(macAdd,i,list,packet,exclude,type,tempFlag);
+                 getChanel(macAdd,i,list,packet,exclude,funCode,tempFlag);
              } catch (InterruptedException e) {
                  e.printStackTrace();
              }
@@ -149,9 +82,9 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
      * @param deviceInfoList
      * @param packet
      * @param exclude
-     * @param type
+     * @param funCode
      */
-    public Integer getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList, AbstractPacket packet, List<String> exclude, PacketType type, Integer tempFlag){
+    public Integer getChanel(JSONArray macAdd, int i, List<DeviceInfo> deviceInfoList, AbstractPacket packet, List<String> exclude, String funCode, Integer tempFlag){
         AttributeMap sessionIdMapChannelId = SessionFactory.getAttributeMap();
         Long id = deviceInfoList.get(0).getId();
         packet.getHead().setSessionID(id);
@@ -163,7 +96,7 @@ public class HttpCommandListener implements HandleListener<AbstractPacket> {
         }
         AbstractIoSession abstractIoSession = SessionFactory.get((String) channelId);
         Channel channel = abstractIoSession.getChannel();
-        channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,type))+PACKAGE_END, CharsetUtil.UTF_8));
+        channel.writeAndFlush(Unpooled.copiedBuffer(JSONObject.toJSONString(buildPacket(packet,exclude,funCode))+PACKAGE_END, CharsetUtil.UTF_8));
         TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
         queue.offer(packet);
         return 0;

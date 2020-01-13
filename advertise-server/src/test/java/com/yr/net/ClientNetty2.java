@@ -56,7 +56,7 @@ public class ClientNetty2 {
         // 客户端开启
         ChannelFuture cf = bs.connect(ip, port).sync();
 
-        String register = "{\"body\":{\"payload\":{\"device\":\"02:00:00:00:00:00\"}},\"head\":{\"appVersion\":\"1.3:48\",\"contentCode\":\"UTF-8\",\"length\":0,\"packetId\":\"201912162226460\",\"packetSize\":0,\"seq\":0,\"sessionID\":\"\",\"statusCode\":\"\",\"time\":20191216222646,\"type\":\"001\",\"version\":\"1.0\"}}";
+        String register = "{\"body\":{\"payload\":{\"device\":\"74:EE:2A:8D:CD:95\"}},\"head\":{\"appVersion\":\"1.3:48\",\"contentCode\":\"UTF-8\",\"length\":0,\"packetId\":\"201912162226460\",\"packetSize\":0,\"seq\":0,\"sessionID\":\"\",\"statusCode\":\"\",\"time\":20191216222646,\"type\":\"001\",\"version\":\"1.0\"}}";
 
 
        // for (int i=0;i<100;i++){

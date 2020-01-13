@@ -32,14 +32,14 @@ public interface HandleListener<T> {
     /**
      * @param packet 数据包
      * @param exclude 需要被移除的key信息 不希望设备接收的信息
-     * @param type  对应编码
+     * @param funCode  对应编码
      * @return
      */
-    default Packet buildPacket(AbstractPacket packet, List<String> exclude, PacketType type){
+    default Packet buildPacket(AbstractPacket packet, List<String> exclude, String funCode){
         for ( String t: exclude) {
             ((JSONObject)packet.getBody().getPayload()).remove(t);
         }
-        packet.getHead().setType(type.getCode());
+        packet.getHead().setType(funCode);
         return packet;
     }
 
@@ -54,7 +54,7 @@ public interface HandleListener<T> {
         DeviceInfoCriteria deviceInfoCriteria = new DeviceInfoCriteria();
         DeviceInfoCriteria.Criteria criteria = deviceInfoCriteria.createCriteria();
         criteria.andMacAddEqualTo(macAdd.get(i).toString());
-        criteria.andEnabledEqualTo(new Byte("1"));
+        criteria.andActivedEqualTo(new Byte("2"));
         return deviceInfoMapper.selectByExample(deviceInfoCriteria);
     }
 }

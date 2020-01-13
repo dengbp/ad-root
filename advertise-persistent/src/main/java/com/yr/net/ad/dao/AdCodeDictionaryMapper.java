@@ -30,4 +30,6 @@ public interface AdCodeDictionaryMapper {
     int updateByPrimaryKeySelective(AdCodeDictionary record);
 
     int updateByPrimaryKey(AdCodeDictionary record);
+
+    List<AdCodeDictionary> selectAllDictionary();
 }
