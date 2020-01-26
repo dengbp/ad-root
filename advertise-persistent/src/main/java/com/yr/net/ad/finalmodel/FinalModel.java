@@ -1,4 +1,4 @@
-package com.yr.net.ad.finalModel;
+package com.yr.net.ad.finalmodel;
 
 import java.util.HashMap;
 import java.util.Map;

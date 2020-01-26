@@ -1,7 +1,7 @@
 package com.yr.net.ad.service.impl;
 
 import com.yr.net.ad.dao.AdCodeDictionaryMapper;
-import com.yr.net.ad.finalModel.FinalModel;
+import com.yr.net.ad.finalmodel.FinalModel;
 import com.yr.net.ad.model.AdCodeDictionary;
 import com.yr.net.ad.service.AdCodeDictionaryService;
 import com.yr.net.util.SpringUtil;
