@@ -47,7 +47,7 @@
 
 		<!--<table schema="uhome" tableName="BILL_RATING_RULE_DEF" domainObjectName="BillingRatingRule"/>
 		<table schema="uhome" tableName="bill_pay_rule_def" domainObjectName="BillingPayRule"/>-->
-		<table schema="uhome" tableName="device_info" domainObjectName="DeviceInfo"/>
+		<table schema="uhome" tableName="click_statistics" domainObjectName="ClickStatistics"/>
 
 	</context>
 </generatorConfiguration>

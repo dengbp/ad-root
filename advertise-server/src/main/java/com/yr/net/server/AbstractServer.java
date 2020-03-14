@@ -2,6 +2,7 @@ package com.yr.net.server;
 
 import com.yr.net.handle.DeviceServerInHandler;
 import com.yr.net.handle.DeviceServerOutHandler;
+import com.yr.net.monitor.ClickTotalListener;
 import com.yr.net.monitor.TcpCommandListener;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.buffer.ByteBuf;
@@ -61,6 +62,7 @@ public abstract class AbstractServer {
                                     .addLast(new DeviceServerOutHandler("DeviceServerOutHandler"),new LoggingHandler(LogLevel.INFO))
                                      ;
                             deviceServerInHandler.register(new TcpCommandListener());
+                            deviceServerInHandler.register(new ClickTotalListener());
                         }
                     })
                     /**设置tcp缓冲区 */
