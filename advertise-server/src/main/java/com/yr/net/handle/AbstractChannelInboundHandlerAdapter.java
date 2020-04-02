@@ -1,8 +1,11 @@
 package com.yr.net.handle;
 
+import com.yr.net.ad.dao.DeviceInfoMapper;
+import com.yr.net.ad.model.DeviceInfo;
 import com.yr.net.monitor.HandleListener;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.session.SessionFactory;
+import com.yr.net.util.SpringUtil;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.handler.timeout.IdleState;
@@ -28,11 +31,21 @@ public abstract class AbstractChannelInboundHandlerAdapter extends ChannelInboun
             if (event.state() == IdleState.READER_IDLE) {
                 long sessionId = SessionFactory.get(ctx.channel().id().asLongText())==null?-1:SessionFactory.get(ctx.channel().id().asLongText()).getId();
                 log.warn("关闭设备不活跃通道,session id={}",sessionId);
+                this.setOffLine(sessionId);
                 SessionFactory.cleanSessionByCid(ctx);
             }
         } else {
             super.userEventTriggered(ctx,evt);
         }
+    }
+
+    private void setOffLine(long sessionId){
+        DeviceInfoMapper bean = SpringUtil.getBean(DeviceInfoMapper.class);
+        DeviceInfo deviceInfo = new DeviceInfo();
+        deviceInfo.setId(sessionId);
+        deviceInfo.setOnlineStatus(new Byte("1"));
+        bean.updateByPrimaryKeySelective(deviceInfo);
+        log.info("设备id[{}]更新成离线状态",sessionId);
     }
 
     @Override

@@ -150,8 +150,6 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
     @Override
     public void handlerRemoved(ChannelHandlerContext ctx) throws Exception {
         log.info("移除Channel ,ChannelId = " + ctx.channel().id().asLongText());
-        long sessionId = SessionFactory.get(ctx.channel().id().asLongText())==null?-1:SessionFactory.get(ctx.channel().id().asLongText()).getId();
-        this.setOffLine(sessionId);
         SessionFactory.remove(ctx.channel().id().asLongText());
         ctx.close();
 
