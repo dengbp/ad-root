@@ -150,6 +150,8 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
     @Override
     public void handlerRemoved(ChannelHandlerContext ctx) throws Exception {
         log.info("移除Channel ,ChannelId = " + ctx.channel().id().asLongText());
+        long sessionId = SessionFactory.get(ctx.channel().id().asLongText())==null?-1:SessionFactory.get(ctx.channel().id().asLongText()).getId();
+        this.setOffLine(sessionId);
         SessionFactory.remove(ctx.channel().id().asLongText());
         ctx.close();
 
@@ -162,6 +164,7 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
         deviceInfo.setId(sessionId);
         deviceInfo.setOnlineStatus(new Byte("1"));
         bean.updateByPrimaryKeySelective(deviceInfo);
+        log.info("设备id[{}]更新成离线状态",sessionId);
     }
 
     /**
