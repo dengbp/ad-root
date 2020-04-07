@@ -31,12 +31,23 @@ public class HttpResponse implements Serializable {
      */
     private Object result;
 
+    private transient boolean flag = false;
+
     private static final String SUCCESS = "200";
     private static final String FAIL = "400";
 
     private HttpResponse() {
     }
 
+
+    public boolean isFlag() {
+        return flag;
+    }
+
+    public HttpResponse setFlag(boolean flag) {
+        this.flag = flag;
+        return this;
+    }
 
     public static HttpResponse success(){
         HttpResponse rpcResponse = new HttpResponse();
@@ -60,7 +71,7 @@ public class HttpResponse implements Serializable {
         return code;
     }
 
-    private HttpResponse setCode(String code) {
+    public HttpResponse setCode(String code) {
         this.code = code;
         return this;
     }

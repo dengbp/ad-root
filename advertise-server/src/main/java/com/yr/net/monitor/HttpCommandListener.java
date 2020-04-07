@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * @author dengbp
  * @ClassName AdHttpMessgeListener
- * @Description TODO
+ * @Description http 指令下发到设备
  * @date 2019-11-13 11:57
  */
 @Slf4j

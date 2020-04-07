@@ -5,18 +5,24 @@ import com.yr.net.ApplicationContextProvider;
 import com.yr.net.ad.dao.MessageInfoLogMapper;
 import com.yr.net.ad.model.MessageInfoLog;
 import com.yr.net.config.PropertiesConfig;
+import com.yr.net.handle.HttpRequestHandler;
+import com.yr.net.handle.HttpServerInitializer;
+import com.yr.net.http.HttpResponse;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.Body;
 import com.yr.net.packet.Head;
 import com.yr.net.packet.PacketType;
+import com.yr.net.pojo.HttpSyncEvent;
 import com.yr.net.util.DateUtil;
 import com.yr.net.util.IPUtil;
 import com.yr.net.util.SpringUtil;
+import io.netty.handler.codec.http.HttpResponseStatus;
 import lombok.extern.slf4j.Slf4j;
 
 import java.net.SocketException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.concurrent.locks.LockSupport;
 
 /**
  * @author dengbp
@@ -63,7 +69,30 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
             String filename = (String) payload.get("filename");
             messageInfoLog.setPayload(path.concat("/").concat(filename));
         }
+        this.sinkToHttp(head.getSessionID(),head.getType(),head.getStatusCode());
         messageInfoLogMapper.insertSelective(messageInfoLog);
+    }
+
+    /**
+     * Description 可以放到转换器里去做
+     * @param sessionID
+ * @param type
+ * @param status
+     * @return void
+     * @Author dengbp
+     * @Date 16:07 2020-04-07
+     **/
+    private void sinkToHttp(Long sessionID,String type,String status){
+        String key = sessionID.toString().concat("-").concat(type);
+        log.info("查找http指令下发key={}",key);
+        HttpSyncEvent event = HttpServerInitializer.cache().getIfPresent(key);
+        if (event != null){
+            HttpResponse response = HttpServerInitializer.threadLocal().get(event.getThread());
+            response.setCode(status);
+            response.setFlag(true);
+            LockSupport.unpark(event.getThread());
+
+        }
     }
 
 }

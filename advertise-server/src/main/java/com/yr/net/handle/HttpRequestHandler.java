@@ -1,13 +1,22 @@
 package com.yr.net.handle;
 
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
+import com.yr.net.ad.dao.DeviceInfoMapper;
+import com.yr.net.ad.model.DeviceInfo;
+import com.yr.net.ad.model.DeviceInfoCriteria;
+import com.yr.net.http.HttpResponse;
 import com.yr.net.monitor.HandleListener;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.Body;
 import com.yr.net.packet.Head;
+import com.yr.net.pojo.HttpSyncEvent;
 import com.yr.net.queue.HttpReqQueue;
 import com.yr.net.queue.QueueManager;
 import com.yr.net.util.DateUtil;
+import com.yr.net.util.SpringUtil;
 import com.yr.net.util.UUIdGenerator;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -23,6 +32,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 
 /**
  * @author dengbp
@@ -35,8 +45,9 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
 
     private final List<HandleListener> listeners = new Vector<>();
     private final ExecutorService executor;
-    /* /index **/
     private final String uri;
+    private static String CONTENT_TYPE = "text/json;charset=UTF-8";
+
 
     @Override
     public void channelReadComplete(ChannelHandlerContext ctx) {
@@ -55,7 +66,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
         String reqUri = req.uri();
         if(!uri.equalsIgnoreCase(uri)){
             responseData = "illegal request："+reqUri;
-            response(com.yr.net.http.HttpResponse.fail().setMsg(responseData),ctx,"text/json;charset=UTF-8", HttpResponseStatus.BAD_REQUEST);
+            response(com.yr.net.http.HttpResponse.fail().setMsg(responseData),ctx,CONTENT_TYPE, HttpResponseStatus.BAD_REQUEST);
             return;
         }
         Map<String,String> resMap = new HashMap<>();
@@ -81,22 +92,58 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
             packet.setBody(body);
             HttpReqQueue queue = (HttpReqQueue)QueueManager.getQueue(QueueManager.QueueType.HTTP_QUEUE);
             queue.offer(packet);
-            response(com.yr.net.http.HttpResponse.success(),ctx,"text/json;charset=UTF-8", HttpResponseStatus.OK);
+            JSONArray macAdd = payload.getJSONArray("macAdd");
+            String mac = macAdd.get(0).toString();
+            DeviceInfo deviceInfo = this.getDeviceInfo(mac);
+            if (deviceInfo == null){
+                HttpResponse response = com.yr.net.http.HttpResponse.fail().setMsg("设备不存在或不在线");
+                response(response,ctx,CONTENT_TYPE, HttpResponseStatus.METHOD_NOT_ALLOWED);
+                return;
+            }
+            Thread thread = Thread.currentThread();
+            HttpServerInitializer.threadLocal().put(thread,HttpResponse.fail().setFlag(false));
+            HttpSyncEvent event = new HttpSyncEvent(null,thread);
+            String key = deviceInfo.getId().toString().concat("-").concat(head.getType());
+            log.info("查找http下发指令key={}",key);
+            HttpServerInitializer.cache().put(key,event);
+            LockSupport.parkNanos(60*1000000000);
+            HttpResponse response = HttpServerInitializer.threadLocal().remove(thread);
+            if (response.isFlag()){
+                log.info("设备响应http指令，指令key={}",key);
+                response(response,ctx,CONTENT_TYPE, HttpResponseStatus.OK);
+            }else{
+                log.info("设备超时响应http指令，指令key={}",key);
+                response(response.setCode(HttpResponseStatus.GATEWAY_TIMEOUT.toString()).setMsg("设备响应超时"),ctx,CONTENT_TYPE, HttpResponseStatus.OK);
+            }
         }else{
             responseData = "only support post request："+uri;
-            response(com.yr.net.http.HttpResponse.fail().setMsg(responseData),ctx,"text/json;charset=UTF-8", HttpResponseStatus.METHOD_NOT_ALLOWED);
+            response(com.yr.net.http.HttpResponse.fail().setMsg(responseData),ctx,CONTENT_TYPE, HttpResponseStatus.METHOD_NOT_ALLOWED);
             return;
         }
     }
 
-    private void response(com.yr.net.http.HttpResponse resp, ChannelHandlerContext ctx,String contentType,
+    private DeviceInfo getDeviceInfo(String mac){
+        DeviceInfoCriteria deviceInfoCriteria = new DeviceInfoCriteria();
+        DeviceInfoCriteria.Criteria criteria = deviceInfoCriteria.createCriteria();
+        criteria.andMacAddEqualTo(mac);
+        criteria.andOnlineStatusEqualTo(new Byte("2"));
+        DeviceInfoMapper mapper = SpringUtil.getBean(DeviceInfoMapper.class);
+        List<DeviceInfo> list = mapper.selectByExample(deviceInfoCriteria);
+        if (!list.isEmpty()){
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    public static void response(HttpResponse resp,Object ctx, String contentType,
                           HttpResponseStatus status){
         FullHttpResponse response = new DefaultFullHttpResponse(
                 HttpVersion.HTTP_1_1,
                 status,
                 Unpooled.copiedBuffer(JSONObject.toJSONString(resp), CharsetUtil.UTF_8));
         response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
-        ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
+        ((ChannelHandlerContext)ctx).writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
 
     }
 
