@@ -5,6 +5,7 @@ import com.yr.net.ApplicationContextProvider;
 import com.yr.net.ad.dao.MessageInfoLogMapper;
 import com.yr.net.ad.model.MessageInfoLog;
 import com.yr.net.ad.service.MessageInfoLogService;
+import com.yr.net.ad.service.serviceimpl.MessageInfoLogServiceImpl;
 import com.yr.net.config.PropertiesConfig;
 import com.yr.net.handle.HttpServerInitializer;
 import com.yr.net.http.HttpResponse;
@@ -35,7 +36,7 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
     @Override
     public void listen(AbstractPacket packet) {
         if(PacketType.download == PacketType.getTypeByCode(packet.getHead().getType())){
-            MessageInfoLogService bean = SpringUtil.getBean(MessageInfoLogService.class);
+            MessageInfoLogService bean = SpringUtil.getBean(MessageInfoLogServiceImpl.class);
             MessageInfoLog messageInfoLog = bean.selectBySeq(packet.getHead().getSeq().toString());
             if(messageInfoLog != null) {
                 Body body = packet.getBody();
