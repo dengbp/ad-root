@@ -103,6 +103,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
                 return;
             }
             if (PacketType.download.getCode().equals(head.getType()) || PacketType.obtainCaptureScreen.getCode().equals(head.getType())){
+                log.info("文件下载、logo更新、截屏上传指令结果请查表,type={}",head.getType());
                 response(com.yr.net.http.HttpResponse.success().setMsg("文件下载、logo更新、截屏上传指令结果请查表"),ctx,CONTENT_TYPE, HttpResponseStatus.OK);
                 return;
             }
