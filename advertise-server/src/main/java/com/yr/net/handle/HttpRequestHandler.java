@@ -2,8 +2,6 @@ package com.yr.net.handle;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
 import com.yr.net.ad.dao.DeviceInfoMapper;
 import com.yr.net.ad.model.DeviceInfo;
 import com.yr.net.ad.model.DeviceInfoCriteria;
@@ -12,6 +10,7 @@ import com.yr.net.monitor.HandleListener;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.Body;
 import com.yr.net.packet.Head;
+import com.yr.net.packet.PacketType;
 import com.yr.net.pojo.HttpSyncEvent;
 import com.yr.net.queue.HttpReqQueue;
 import com.yr.net.queue.QueueManager;
@@ -27,7 +26,10 @@ import io.netty.handler.codec.http.*;
 import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Vector;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -100,6 +102,12 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
                 response(response,ctx,CONTENT_TYPE, HttpResponseStatus.METHOD_NOT_ALLOWED);
                 return;
             }
+            if (PacketType.download.getCode().equals(head.getType()) || PacketType.obtainCaptureScreen.getCode().equals(head.getType())){
+                response(com.yr.net.http.HttpResponse.success().setMsg("文件下载、logo更新、截屏上传指令结果请查表"),ctx,CONTENT_TYPE, HttpResponseStatus.OK);
+                return;
+            }
+
+
             Thread thread = Thread.currentThread();
             HttpServerInitializer.threadLocal().put(thread,HttpResponse.fail().setFlag(false));
             HttpSyncEvent event = new HttpSyncEvent(null,thread);

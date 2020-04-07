@@ -15,7 +15,7 @@ public enum PacketType {
 	commandRes("004", "指令响应"),
 	gpsReqB("005","订阅gps数据包请求"),
 	gpsReqBE("030","取消订阅gps数据包请求"),
-	download("013","下载文件下发"),
+	download("013","logo更新、文件下载等下载"),
 	playList("009","设置播放列表下发"),
 	subtitleList("014","字幕设置下发"),
 	background("016","背光设置下发"),
@@ -38,7 +38,7 @@ public enum PacketType {
 	setPlayList("027"," 半屏播列表设置"),
 	getPlayList("028","获取半屏播放列表"),
 	reDocList("029","回读文件列表"),
-
+//013
 
 	/** 设备包 */
 	gps("24","GPS包"),
