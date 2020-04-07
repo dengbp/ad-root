@@ -4,8 +4,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.yr.net.ApplicationContextProvider;
 import com.yr.net.ad.dao.MessageInfoLogMapper;
 import com.yr.net.ad.model.MessageInfoLog;
+import com.yr.net.ad.service.MessageInfoLogService;
 import com.yr.net.config.PropertiesConfig;
-import com.yr.net.handle.HttpRequestHandler;
 import com.yr.net.handle.HttpServerInitializer;
 import com.yr.net.http.HttpResponse;
 import com.yr.net.packet.AbstractPacket;
@@ -16,7 +16,6 @@ import com.yr.net.pojo.HttpSyncEvent;
 import com.yr.net.util.DateUtil;
 import com.yr.net.util.IPUtil;
 import com.yr.net.util.SpringUtil;
-import io.netty.handler.codec.http.HttpResponseStatus;
 import lombok.extern.slf4j.Slf4j;
 
 import java.net.SocketException;
@@ -35,7 +34,20 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
 
     @Override
     public void listen(AbstractPacket packet) {
-
+        if(PacketType.download == PacketType.getTypeByCode(packet.getHead().getType())){
+            MessageInfoLogService bean = SpringUtil.getBean(MessageInfoLogService.class);
+            MessageInfoLog messageInfoLog = bean.selectBySeq(packet.getHead().getSeq().toString());
+            if(messageInfoLog != null) {
+                Body body = packet.getBody();
+                if (body == null) {
+                    messageInfoLog.setPayload("");
+                } else {
+                    messageInfoLog.setPayload(body.getPayload() == null ? "" : body.getPayload().toString());
+                }
+                bean.updateMessageInfoLog(messageInfoLog);
+                return;
+            }
+        }
         Date date = new Date();
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMddHHmmss");
         MessageInfoLogMapper messageInfoLogMapper = SpringUtil.getBean(MessageInfoLogMapper.class);
