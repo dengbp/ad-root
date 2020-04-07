@@ -114,7 +114,7 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
             String key = deviceInfo.getId().toString().concat("-").concat(head.getType());
             log.info("查找http下发指令key={}",key);
             HttpServerInitializer.cache().put(key,event);
-            LockSupport.parkNanos(60*1000000000);
+            LockSupport.parkNanos(TimeUnit.SECONDS.toNanos(60));
             HttpResponse response = HttpServerInitializer.threadLocal().remove(thread);
             if (response.isFlag()){
                 log.info("设备响应http指令，指令key={}",key);
