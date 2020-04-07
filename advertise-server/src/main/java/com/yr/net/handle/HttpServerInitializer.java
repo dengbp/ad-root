@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 public class HttpServerInitializer extends ChannelInitializer<SocketChannel> {
     private final String uri;
     private static Cache<String, HttpSyncEvent> cache;
-    private static final Map<Thread, HttpResponse> threadLocal = new ConcurrentHashMap<>();
+    private static final Map<Long, HttpResponse> threadLocal = new ConcurrentHashMap<>();
 
     static{
         cache = CacheBuilder.newBuilder()
@@ -38,7 +38,7 @@ public class HttpServerInitializer extends ChannelInitializer<SocketChannel> {
         return cache;
     }
 
-    public static Map<Thread, HttpResponse> threadLocal(){
+    public static Map<Long, HttpResponse> threadLocal(){
         return threadLocal;
     }
 

@@ -4,10 +4,12 @@ import com.alibaba.fastjson.JSONObject;
 import com.yr.net.ad.dao.DeviceInfoMapper;
 import com.yr.net.ad.model.DeviceInfo;
 import com.yr.net.authority.DeviceConnectAuth;
+import com.yr.net.http.HttpResponse;
 import com.yr.net.monitor.BeanServer;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.ErrorCode;
 import com.yr.net.packet.ReceivePacket;
+import com.yr.net.pojo.HttpSyncEvent;
 import com.yr.net.queue.QueueManager;
 import com.yr.net.queue.TcpCommandQueue;
 import com.yr.net.session.SessionFactory;
@@ -23,6 +25,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 
 /**
  * The type Device server handler.
@@ -89,6 +92,7 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
                 ctx.channel().writeAndFlush(Unpooled.copiedBuffer(authResp.concat(PACKAGE_END), CharsetUtil.UTF_8));
                 log.info("认证失败响应:{}",authResp);
             }
+            this.sinkToHttp(packet.getHead().getSessionID(),packet.getHead().getType(),packet.getHead().getStatusCode());
             TcpCommandQueue queue = (TcpCommandQueue) QueueManager.getQueue(QueueManager.QueueType.TCP_COMMAND_QUEUE);
             queue.offer(packet);
         }catch (Exception e){
@@ -105,6 +109,29 @@ public class DeviceServerInHandler extends AbstractChannelInboundHandlerAdapter{
                 ctx.channel().close();
                 ctx.close();
             }
+        }
+    }
+
+    /**
+     * Description 可以放到转换器里去做
+     * @param sessionID
+     * @param type
+     * @param status
+     * @return void
+     * @Author dengbp
+     * @Date 16:07 2020-04-07
+     **/
+    private synchronized void sinkToHttp(Long sessionID,String type,String status){
+        String key = sessionID.toString().concat("-").concat(type);
+        HttpSyncEvent event = HttpServerInitializer.cache().getIfPresent(key);
+        HttpServerInitializer.cache().invalidate(key);
+        if (event != null){
+            log.info("查找线程keyId={}",event.getThread().getId());
+            HttpResponse response = HttpServerInitializer.threadLocal().get(new Long(event.getThread().getId()));
+            response.setCode(status);
+            response.setFlag(true);
+            LockSupport.unpark(event.getThread());
+
         }
     }
 

@@ -110,13 +110,14 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
 
 
             Thread thread = Thread.currentThread();
-            HttpServerInitializer.threadLocal().put(thread,HttpResponse.fail().setFlag(false));
+            log.info("放入线程keyId={}",thread.getId());
+            HttpServerInitializer.threadLocal().put(new Long(thread.getId()),HttpResponse.fail().setFlag(false));
             HttpSyncEvent event = new HttpSyncEvent(null,thread);
             String key = deviceInfo.getId().toString().concat("-").concat(head.getType());
-            log.info("查找http下发指令key={}",key);
+            log.info("放入http下发指令key={}",key);
             HttpServerInitializer.cache().put(key,event);
             LockSupport.parkNanos(TimeUnit.SECONDS.toNanos(60));
-            HttpResponse response = HttpServerInitializer.threadLocal().remove(thread);
+            HttpResponse response = HttpServerInitializer.threadLocal().remove(new Long(thread.getId()));
             if (response.isFlag()){
                 log.info("设备响应http指令，指令key={}",key);
                 response(response,ctx,CONTENT_TYPE, HttpResponseStatus.OK);
@@ -147,10 +148,12 @@ public class HttpRequestHandler  extends SimpleChannelInboundHandler<FullHttpReq
 
     public static void response(HttpResponse resp,Object ctx, String contentType,
                           HttpResponseStatus status){
+        String result = JSONObject.toJSONString(resp);
+        log.info("http响应内容:{}",result);
         FullHttpResponse response = new DefaultFullHttpResponse(
                 HttpVersion.HTTP_1_1,
                 status,
-                Unpooled.copiedBuffer(JSONObject.toJSONString(resp), CharsetUtil.UTF_8));
+                Unpooled.copiedBuffer(result, CharsetUtil.UTF_8));
         response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
         ((ChannelHandlerContext)ctx).writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
 

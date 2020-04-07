@@ -82,30 +82,9 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
             String filename = (String) payload.get("filename");
             messageInfoLog.setPayload(path.concat("/").concat(filename));
         }
-        this.sinkToHttp(head.getSessionID(),head.getType(),head.getStatusCode());
         messageInfoLogMapper.insertSelective(messageInfoLog);
     }
 
-    /**
-     * Description 可以放到转换器里去做
-     * @param sessionID
- * @param type
- * @param status
-     * @return void
-     * @Author dengbp
-     * @Date 16:07 2020-04-07
-     **/
-    private void sinkToHttp(Long sessionID,String type,String status){
-        String key = sessionID.toString().concat("-").concat(type);
-        log.info("查找http指令下发key={}",key);
-        HttpSyncEvent event = HttpServerInitializer.cache().getIfPresent(key);
-        if (event != null){
-            HttpResponse response = HttpServerInitializer.threadLocal().get(event.getThread());
-            response.setCode(status);
-            response.setFlag(true);
-            LockSupport.unpark(event.getThread());
 
-        }
-    }
 
 }
