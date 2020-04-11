@@ -7,13 +7,10 @@ import com.yr.net.ad.model.MessageInfoLog;
 import com.yr.net.ad.service.MessageInfoLogService;
 import com.yr.net.ad.service.serviceimpl.MessageInfoLogServiceImpl;
 import com.yr.net.config.PropertiesConfig;
-import com.yr.net.handle.HttpServerInitializer;
-import com.yr.net.http.HttpResponse;
 import com.yr.net.packet.AbstractPacket;
 import com.yr.net.packet.Body;
 import com.yr.net.packet.Head;
 import com.yr.net.packet.PacketType;
-import com.yr.net.pojo.HttpSyncEvent;
 import com.yr.net.util.DateUtil;
 import com.yr.net.util.IPUtil;
 import com.yr.net.util.SpringUtil;
@@ -22,7 +19,6 @@ import lombok.extern.slf4j.Slf4j;
 import java.net.SocketException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.concurrent.locks.LockSupport;
 
 /**
  * @author dengbp
@@ -43,6 +39,7 @@ public class TcpCommandListener  implements HandleListener<AbstractPacket> {
                 if (body == null) {
                     messageInfoLog.setPayload("");
                 } else {
+                    messageInfoLog.setStatusCode(packet.getHead().getStatusCode());
                     messageInfoLog.setPayload(body.getPayload() == null ? "" : body.getPayload().toString());
                 }
                 bean.updateMessageInfoLog(messageInfoLog);
