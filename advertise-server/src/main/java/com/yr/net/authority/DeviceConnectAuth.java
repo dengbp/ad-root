@@ -57,7 +57,7 @@ public class DeviceConnectAuth extends AbstractConnectAuth {
             return true;
         } else {
             channel.close();
-            log.warn("设备连接绑定失败,没有该设备id={}...",macAddr);
+            log.warn("设备连接绑定失败,没有该设备mac={}...",macAddr);
             return false;
         }
     }
