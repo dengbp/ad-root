@@ -16,7 +16,7 @@
         <spring-aop>5.0.6.RELEASE</spring-aop>
         <spring-beans>5.0.6.RELEASE</spring-beans>
         <spring-core>5.0.6.RELEASE</spring-core>
-        <spring-context>5.0.6.RELEASE</spring-context>
+        <spring-context>6.1.20</spring-context>
         <spring-test>5.0.6.RELEASE</spring-test>
         <spring-jdbc>5.0.6.RELEASE</spring-jdbc>
         <spring-orm>5.0.6.RELEASE</spring-orm>
