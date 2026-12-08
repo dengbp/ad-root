@@ -20,7 +20,7 @@
         <spring-test>5.0.6.RELEASE</spring-test>
         <spring-jdbc>5.0.6.RELEASE</spring-jdbc>
         <spring-orm>5.0.6.RELEASE</spring-orm>
-        <spring-expression>5.0.6.RELEASE</spring-expression>
+        <spring-expression>6.0.8</spring-expression>
         <spring-aspects>5.0.6.RELEASE</spring-aspects>
         <mybatis-generator-core>1.3.2</mybatis-generator-core>
         <mybatis>3.2.6</mybatis>
